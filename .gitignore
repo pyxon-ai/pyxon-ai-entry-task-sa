@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Node
+node_modules/
+frontend/dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.log
+backend/app/routers/__pycache__/__init__.cpython-311.pyc
+backend/app/routers/__pycache__/benchmark.cpython-311.pyc
+backend/app/routers/__pycache__/documents.cpython-311.pyc
+backend/app/routers/__pycache__/query.cpython-311.pyc
+backend/app/routers/__pycache__/upload.cpython-311.pyc
+backend/app/db/__pycache__/__init__.cpython-311.pyc
+backend/app/db/__pycache__/milvus.cpython-311.pyc
+backend/app/db/__pycache__/supabase.cpython-311.pyc
+backend/app/models/__pycache__/__init__.cpython-311.pyc
+backend/app/models/__pycache__/schemas.cpython-311.pyc
+backend/app/routers/__pycache__/__init__.cpython-311.pyc
+backend/app/routers/__pycache__/documents.cpython-311.pyc
+backend/app/routers/__pycache__/benchmark.cpython-311.pyc
+backend/app/routers/__pycache__/query.cpython-311.pyc
+backend/app/routers/__pycache__/upload.cpython-311.pyc

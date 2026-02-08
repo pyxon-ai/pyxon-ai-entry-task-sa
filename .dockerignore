@@ -1,0 +1,44 @@
+# Backend
+backend/__pycache__
+backend/*.pyc
+backend/.env
+backend/.venv
+backend/venv
+backend/*.egg-info
+backend/dist
+backend/build
+backend/.pytest_cache
+backend/.git
+backend/*.md
+
+# Frontend (node_modules not needed in build context - installed in container)
+frontend/node_modules
+frontend/dist
+frontend/dist-ssr
+frontend/.env
+frontend/.env.local
+frontend/*.log
+
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation
+README.md
+*.md
+docs/
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
