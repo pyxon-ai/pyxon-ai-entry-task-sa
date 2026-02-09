@@ -79,7 +79,7 @@ export function DocumentList({ refreshKey, selectedDocId, onSelectDoc }: Documen
     <div className="flex flex-col gap-0.5 px-2">
       <button
         onClick={() => onSelectDoc(null)}
-        className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors ${
+        className={`flex min-h-[44px] items-center gap-2 rounded-md px-2 py-2 text-left text-xs transition-colors md:min-h-0 md:py-1.5 ${
           selectedDocId === null
             ? "bg-primary/10 text-primary"
             : "hover:bg-muted text-muted-foreground"
@@ -93,12 +93,13 @@ export function DocumentList({ refreshKey, selectedDocId, onSelectDoc }: Documen
         <div
           key={doc.id}
           onClick={() => onSelectDoc(doc.id)}
-          className={`group flex items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors cursor-pointer ${
+          className={`group flex min-h-[44px] items-center gap-2 rounded-md px-2 py-2 text-xs transition-colors cursor-pointer md:min-h-0 md:py-1.5 ${
             selectedDocId === doc.id
               ? "bg-primary/10 text-primary"
               : "hover:bg-muted"
           }`}
         >
+
           <FileText className="size-3.5 shrink-0 text-muted-foreground" />
           <div className="min-w-0 flex-1">
             <p className="truncate font-medium">{doc.name}</p>
@@ -119,10 +120,11 @@ export function DocumentList({ refreshKey, selectedDocId, onSelectDoc }: Documen
           <Button
             variant="ghost"
             size="icon-xs"
-            className="opacity-0 group-hover:opacity-100 shrink-0"
+            className="opacity-100 md:opacity-0 md:group-hover:opacity-100 shrink-0 h-8 w-8"
             onClick={(e) => handleDelete(doc.id, e)}
             disabled={deletingId === doc.id}
           >
+
             {deletingId === doc.id ? (
               <Loader2 className="size-3 animate-spin" />
             ) : (

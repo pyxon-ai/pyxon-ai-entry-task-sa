@@ -5,7 +5,8 @@ export function BenchmarkPage() {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-8">
+    <div className="mx-auto max-w-4xl px-4 md:px-6 py-8">
+
       <div className="mb-6">
         <h1 className="text-xl font-semibold">RAGAS Evaluation</h1>
         <p className="mt-1 text-sm text-muted-foreground">
