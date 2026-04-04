@@ -1,0 +1,10 @@
+pdfplumber
+python-docx
+sentence-transformers
+faiss-cpu
+transformers
+torch
+numpy
+gradio
+
+
