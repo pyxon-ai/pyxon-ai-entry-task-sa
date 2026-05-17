@@ -5,13 +5,20 @@ import streamlit as st
 from typing import Any, Dict, List, Optional
 import tempfile
 
-GROQ_API_KEY = None
-if "GROQ_API_KEY" in st.secrets:
-    GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
-else:
+groq_api_key = None
+
+# Try loading from Streamlit Secrets first (for Cloud Deployment)
+try:
+    if "GROQ_API_KEY" in st.secrets:
+        groq_api_key = st.secrets["GROQ_API_KEY"]
+except Exception:
+    pass
+
+# Fallback to local .env if Secrets are not found locally
+if not groq_api_key:
     from dotenv import load_dotenv
     load_dotenv(dotenv_path=Path(__file__).parent / ".env")
-    GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+    groq_api_key = os.getenv("GROQ_API_KEY")
 
 from langchain_community.document_loaders import PyPDFLoader, TextLoader, Docx2txtLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -129,14 +136,14 @@ class RAGSystem:
 
     def build_llm(self) -> None:
         """Initialize the Groq LLM for manual prompt invocation."""
-        groq_api_key = GROQ_API_KEY
+        global groq_api_key
         if not groq_api_key:
             raise ValueError("GROQ_API_KEY not configured. Please set it in Streamlit Secrets or .env.")
 
         self.llm = ChatGroq(
-            model=self.GROQ_MODEL,
-            groq_api_key=groq_api_key,
-            temperature=0.7,
+            model="llama-3.3-70b-versatile",
+            api_key=groq_api_key,
+            temperature=0,
         )
 
     def ask(self, question: str) -> tuple:
@@ -327,8 +334,8 @@ def show_rag_chat(rag: RAGSystem) -> None:
                     st.markdown("### 📚 المصادر")
                     for idx, source in enumerate(sources[:2]):
                         with st.expander(f"المصدر {idx + 1}"):
-                            st.markdown(f"<div class='harakat'>{source.page_content[:400]}</div>", unsafe_allow_html=True)
-                            st.caption(f"من: {source.metadata.get('source', 'Unknown')}")
+                            st.markdown(f"<div class='harakat'>{source}</div>", unsafe_allow_html=True)
+                            st.caption(f"من: {source}")
 
 
 def main() -> None:
