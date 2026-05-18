@@ -1,0 +1,8 @@
+venv/
+chroma_db/
+__pycache__/
+*.pyc
+.env
+rag_metadata.db
+.DS_Store
+.pytest_cache/
