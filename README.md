@@ -16,10 +16,12 @@ An advanced document processing and Retrieval-Augmented Generation (RAG) system 
 ---
 
 ## 📧 Contact Information
-* **Developer Name**: Mathayil Al-Jeraisy
+* **Developer Name**: Mathayil Al-otaibi
 * **Email**: Mathayil.alj@gmail.com
 * **Phone**: +966555257509
-* **Demo**: [your-live-streamlit-demo-link]
+* **Demo**: ## Demo Link
+🔗 [siyaq-arabic-rag](https://huggingface.co/spaces/mataX1/siyaq-arabic-rag)
+
 
 ---
 
