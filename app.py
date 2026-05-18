@@ -113,10 +113,11 @@ if 'pipeline' not in st.session_state:
 
 # 2. Sidebar Control Panel
 with st.sidebar:
-    st.markdown("### ⚙️ لوحة التحكم (System Status)")
+    st.markdown('### <span class="material-symbols-rounded" style="font-size: 1.8rem; vertical-align: middle; margin-left: 8px;">settings</span> لوحة التحكم (System Status)', unsafe_allow_html=True)
     
     # السماح للمستخدمين (المراجعين) بإضافة التوكن الخاص بهم (Gemini أو Groq)
-    ui_api_key = st.text_input("🔑 أدخل مفتاح API الخاص بك (Gemini أو Groq):", type="password")
+    st.markdown('<span class="material-symbols-rounded" style="vertical-align: middle; margin-left: 5px;">key</span> أدخل مفتاح API الخاص بك (Gemini أو Groq):', unsafe_allow_html=True)
+    ui_api_key = st.text_input("أدخل مفتاح API", type="password", label_visibility="collapsed")
     
     if ui_api_key:
         st.session_state.pipeline.set_api_key(ui_api_key)
@@ -132,7 +133,7 @@ with st.sidebar:
     st.markdown("---")
     
     # زر اختبار الاتصال بالـ LLM (Gemini أو Groq)
-    if st.button("🔌 اختبر الاتصال بالنموذج اللغوي (LLM)", use_container_width=True):
+    if st.button("اختبر الاتصال بالنموذج اللغوي (LLM)", icon=":material/power:", use_container_width=True):
         if st.session_state.pipeline.llm is not None:
             try:
                 with st.spinner("جاري فحص الاتصال..."):
@@ -146,7 +147,7 @@ with st.sidebar:
             st.warning("الرجاء إدخال مفتاح API أولاً لتتمكن من فحص الاتصال.", icon="⚠️")
             
     st.markdown("---")
-    st.markdown("### 🛠️ Technical Stack")
+    st.markdown('### <span class="material-symbols-rounded" style="font-size: 1.8rem; vertical-align: middle; margin-left: 8px;">build</span> Technical Stack', unsafe_allow_html=True)
     st.markdown("""
     - **Parsing**: `PyMuPDF`
     - **Embeddings**: `Multilingual-E5`
@@ -155,7 +156,7 @@ with st.sidebar:
     """)
     
     st.markdown("---")
-    st.markdown("### 📊 SQL Database Stats")
+    st.markdown('### <span class="material-symbols-rounded" style="font-size: 1.8rem; vertical-align: middle; margin-left: 8px;">database</span> SQL Database Stats', unsafe_allow_html=True)
     # استدعاء الإحصائيات من SQL لإثبات استخدام قاعدة البيانات الهيكلية
     try:
         stats = st.session_state.pipeline.sql_store.get_database_stats()
@@ -172,7 +173,7 @@ with st.sidebar:
 col1, col2 = st.columns([1, 1], gap="large")
 
 with col1:
-    st.markdown("### 📥 1. رفع ومعالجة المستندات")
+    st.markdown('### <span class="material-symbols-rounded" style="font-size: 1.8rem; vertical-align: middle; margin-left: 8px;">download</span> 1. رفع ومعالجة المستندات', unsafe_allow_html=True)
     st.markdown("يدعم النظام (PDF, DOCX, TXT) مع استخراج دقيق للنصوص وتحديد ذكي لاستراتيجية التقسيم.")
     
     uploaded_file = st.file_uploader("رفع المستندات", type=["pdf", "docx", "txt"], label_visibility="collapsed")
@@ -206,13 +207,13 @@ with col1:
         m3.metric(label="اللغة (Language)", value="عربي + حركات")
         
         # 4. Transparency & Preview
-        with st.expander("🔍 معاينة الأقسام (Chunking Preview)"):
+        with st.expander("معاينة الأقسام (Chunking Preview)", icon=":material/search:"):
             st.markdown("إثبات الحفاظ على التشكيل (Harakat) في عملية التقسيم:")
             for i, chunk in enumerate(result['sample_chunks']):
                 st.info(f"**قسم {i+1}:**\n\n{chunk}")
 
 with col2:
-    st.markdown("### 🤖 2. اسأل (Siyaq AI)")
+    st.markdown('### <span class="material-symbols-rounded" style="font-size: 1.8rem; vertical-align: middle; margin-left: 8px;">smart_toy</span> 2. اسأل (Siyaq AI)', unsafe_allow_html=True)
     st.markdown("اسأل أي شيء حول المستندات وسيقوم نظام RAG باستخراج أدق الإجابات.")
     
     # Guard: only allow queries if a document has been processed in this session
@@ -223,7 +224,7 @@ with col2:
     
     query = st.text_input("اطرح سؤالك", placeholder="اطرح سؤالك هنا (مثال: لخص أهم ما ورد في المستند؟)", disabled=not doc_ready, label_visibility="collapsed")
     
-    if st.button("🚀 اسأل الآن", use_container_width=True, disabled=not doc_ready):
+    if st.button("اسأل الآن", icon=":material/rocket_launch:", use_container_width=True, disabled=not doc_ready):
         if query:
             with st.spinner("جاري توليد الإجابة من السياق..."):
                 response = st.session_state.pipeline.query(query)
@@ -231,7 +232,7 @@ with col2:
                 # 5. Advanced RAG UI
                 st.success("**الإجابة:**\n\n" + response["answer"], icon="💡")
                 
-                with st.expander("📚 المصادر المسترجعة (Retrieved Sources)"):
+                with st.expander("المصادر المسترجعة (Retrieved Sources)", icon=":material/library_books:"):
                     st.markdown("النصوص الدقيقة التي استند عليها الذكاء الاصطناعي (لضمان عدم الهلوسة):")
                     for i, source in enumerate(response["sources"]):
                         st.markdown(f"**مصدر {i+1}:**")
