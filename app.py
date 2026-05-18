@@ -6,7 +6,7 @@ load_dotenv()
 from app.rag.rag_pipeline import RAGPipeline
 
 # 1. Visual Identity & Branding
-st.set_page_config(page_title="Siyaq AI | Arabic Document Parser", layout="wide", page_icon=":material/psychology:")
+st.set_page_config(page_title="Siyaq AI | Arabic Document Parser", layout="wide", page_icon="🧠")
 
 # 6. RTL Support & Advanced Styling
 st.markdown("""
@@ -113,40 +113,40 @@ if 'pipeline' not in st.session_state:
 
 # 2. Sidebar Control Panel
 with st.sidebar:
-    st.markdown("### :material/settings: لوحة التحكم (System Status)")
+    st.markdown("### ⚙️ لوحة التحكم (System Status)")
     
     # السماح للمستخدمين (المراجعين) بإضافة التوكن الخاص بهم (Gemini أو Groq)
-    ui_api_key = st.text_input(":material/key: أدخل مفتاح API الخاص بك (Gemini أو Groq):", type="password")
+    ui_api_key = st.text_input("🔑 أدخل مفتاح API الخاص بك (Gemini أو Groq):", type="password")
     
     if ui_api_key:
         st.session_state.pipeline.set_api_key(ui_api_key)
         provider = st.session_state.pipeline.get_active_provider()
-        st.success(f"Connected: {provider} (User Key Active)", icon=":material/check_circle:")
+        st.success(f"Connected: {provider} (User Key Active)", icon="✅")
     elif st.session_state.pipeline.llm is not None:
         provider = st.session_state.pipeline.get_active_provider()
-        st.success(f"Connected: {provider} (Env Key Active)", icon=":material/check_circle:")
+        st.success(f"Connected: {provider} (Env Key Active)", icon="✅")
     else:
-        st.info("Vector Search Mode (No API Key)", icon=":material/search:")
+        st.info("Vector Search Mode (No API Key)", icon="🔍")
         st.caption("أضف مفتاح Gemini أو Groq للحصول على إجابات كاملة من النموذج اللغوي. حالياً يعمل النظام بالبحث الدلالي فقط.")
         
     st.markdown("---")
     
     # زر اختبار الاتصال بالـ LLM (Gemini أو Groq)
-    if st.button(":material/power: اختبر الاتصال بالنموذج اللغوي (LLM)", use_container_width=True):
+    if st.button("🔌 اختبر الاتصال بالنموذج اللغوي (LLM)", use_container_width=True):
         if st.session_state.pipeline.llm is not None:
             try:
                 with st.spinner("جاري فحص الاتصال..."):
                     # استدعاء النموذج اللغوي مباشرة للتحقق من المفتاح
                     test_response = st.session_state.pipeline.llm.invoke("مرحباً، أجب بكلمة واحدة: سياق")
-                    st.success("اتصال النموذج سليم ونشط بالكامل!", icon=":material/check_circle:")
+                    st.success("اتصال النموذج سليم ونشط بالكامل!", icon="✅")
                     st.caption(f"الرد: {test_response.content}")
             except Exception as e:
-                st.error(f"فشل الاتصال: {str(e)}", icon=":material/error:")
+                st.error(f"فشل الاتصال: {str(e)}", icon="❌")
         else:
-            st.warning("الرجاء إدخال مفتاح API أولاً لتتمكن من فحص الاتصال.", icon=":material/warning:")
+            st.warning("الرجاء إدخال مفتاح API أولاً لتتمكن من فحص الاتصال.", icon="⚠️")
             
     st.markdown("---")
-    st.markdown("### :material/build: Technical Stack")
+    st.markdown("### 🛠️ Technical Stack")
     st.markdown("""
     - **Parsing**: `PyMuPDF`
     - **Embeddings**: `Multilingual-E5`
@@ -155,7 +155,7 @@ with st.sidebar:
     """)
     
     st.markdown("---")
-    st.markdown("### :material/database: SQL Database Stats")
+    st.markdown("### 📊 SQL Database Stats")
     # استدعاء الإحصائيات من SQL لإثبات استخدام قاعدة البيانات الهيكلية
     try:
         stats = st.session_state.pipeline.sql_store.get_database_stats()
@@ -172,7 +172,7 @@ with st.sidebar:
 col1, col2 = st.columns([1, 1], gap="large")
 
 with col1:
-    st.markdown("### :material/download: 1. رفع ومعالجة المستندات")
+    st.markdown("### 📥 1. رفع ومعالجة المستندات")
     st.markdown("يدعم النظام (PDF, DOCX, TXT) مع استخراج دقيق للنصوص وتحديد ذكي لاستراتيجية التقسيم.")
     
     uploaded_file = st.file_uploader("رفع المستندات", type=["pdf", "docx", "txt"], label_visibility="collapsed")
@@ -197,7 +197,7 @@ with col1:
                 
         result = st.session_state.last_result
             
-        st.success("تم الفهم والتقسيم بنجاح!", icon=":material/check_circle:")
+        st.success("تم الفهم والتقسيم بنجاح!", icon="✅")
         
         # 3. Interactive Metrics (The 'Wow' Factor)
         m1, m2, m3 = st.columns(3)
@@ -206,32 +206,32 @@ with col1:
         m3.metric(label="اللغة (Language)", value="عربي + حركات")
         
         # 4. Transparency & Preview
-        with st.expander(":material/search: معاينة الأقسام (Chunking Preview)"):
+        with st.expander("🔍 معاينة الأقسام (Chunking Preview)"):
             st.markdown("إثبات الحفاظ على التشكيل (Harakat) في عملية التقسيم:")
             for i, chunk in enumerate(result['sample_chunks']):
                 st.info(f"**قسم {i+1}:**\n\n{chunk}")
 
 with col2:
-    st.markdown("### :material/smart_toy: 2. اسأل (Siyaq AI)")
+    st.markdown("### 🤖 2. اسأل (Siyaq AI)")
     st.markdown("اسأل أي شيء حول المستندات وسيقوم نظام RAG باستخراج أدق الإجابات.")
     
     # Guard: only allow queries if a document has been processed in this session
     doc_ready = st.session_state.get('last_uploaded_file') is not None
     
     if not doc_ready:
-        st.warning("ارفع مستنداً أولاً من القسم على اليمين، ثم اطرح سؤالك هنا.", icon=":material/info:")
+        st.warning("ارفع مستنداً أولاً من القسم على اليمين، ثم اطرح سؤالك هنا.", icon="⚠️")
     
     query = st.text_input("اطرح سؤالك", placeholder="اطرح سؤالك هنا (مثال: لخص أهم ما ورد في المستند؟)", disabled=not doc_ready, label_visibility="collapsed")
     
-    if st.button(":material/rocket_launch: اسأل الآن", use_container_width=True, disabled=not doc_ready):
+    if st.button("🚀 اسأل الآن", use_container_width=True, disabled=not doc_ready):
         if query:
             with st.spinner("جاري توليد الإجابة من السياق..."):
                 response = st.session_state.pipeline.query(query)
                 
                 # 5. Advanced RAG UI
-                st.success("**الإجابة:**\n\n" + response["answer"], icon=":material/lightbulb:")
+                st.success("**الإجابة:**\n\n" + response["answer"], icon="💡")
                 
-                with st.expander(":material/library_books: المصادر المسترجعة (Retrieved Sources)"):
+                with st.expander("📚 المصادر المسترجعة (Retrieved Sources)"):
                     st.markdown("النصوص الدقيقة التي استند عليها الذكاء الاصطناعي (لضمان عدم الهلوسة):")
                     for i, source in enumerate(response["sources"]):
                         st.markdown(f"**مصدر {i+1}:**")
