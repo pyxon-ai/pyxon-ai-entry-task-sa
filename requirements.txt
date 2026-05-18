@@ -12,4 +12,5 @@ streamlit
 pytest
 python-dotenv
 langchain-groq
+langchain-text-splitters
 
