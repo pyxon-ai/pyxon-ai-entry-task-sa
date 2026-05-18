@@ -1,3 +1,14 @@
+---
+title: Siyaq Arabic RAG
+emoji: 🧠
+colorFrom: green
+colorTo: blue
+sdk: streamlit
+sdk_version: 1.35.0
+app_file: app.py
+pinned: false
+---
+
 # 🧠 Siyaq AI (سِياق) - Advanced Arabic RAG & Document Parser
 
 An advanced document processing and Retrieval-Augmented Generation (RAG) system tailored specifically to address the unique challenges of the Arabic language—including full diacritics (Harakat) preservation, computational memory optimization, dual-storage integrity, and high-performance semantic retrieval benchmarking.
