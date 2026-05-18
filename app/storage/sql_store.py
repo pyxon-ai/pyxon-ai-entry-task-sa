@@ -36,7 +36,10 @@ class SQLStore:
 
     def __init__(self, db_path="sqlite:///rag_metadata.db"):
         self.engine = create_engine(db_path)
-        Base.metadata.create_all(self.engine)
+        try:
+            Base.metadata.create_all(self.engine)
+        except Exception:
+            pass
         self.Session = sessionmaker(bind=self.engine)
 
     def add_document(self, filename: str, chunk_strategy: str) -> int:
