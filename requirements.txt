@@ -1,0 +1,15 @@
+PyMuPDF
+python-docx
+pyarabic
+langchain
+langchain-huggingface
+langchain-google-genai
+langchain-experimental
+chromadb
+SQLAlchemy
+sentence-transformers
+streamlit
+pytest
+python-dotenv
+langchain-groq
+
