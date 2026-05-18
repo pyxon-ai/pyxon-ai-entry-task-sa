@@ -133,7 +133,7 @@ with st.sidebar:
     st.markdown("---")
     
     # زر اختبار الاتصال بالـ LLM (Gemini أو Groq)
-    if st.button("اختبر الاتصال بالنموذج اللغوي (LLM)", icon=":material/power:", use_container_width=True):
+    if st.button("🔌 اختبر الاتصال بالنموذج اللغوي (LLM)", use_container_width=True):
         if st.session_state.pipeline.llm is not None:
             try:
                 with st.spinner("جاري فحص الاتصال..."):
@@ -207,7 +207,7 @@ with col1:
         m3.metric(label="اللغة (Language)", value="عربي + حركات")
         
         # 4. Transparency & Preview
-        with st.expander("معاينة الأقسام (Chunking Preview)", icon=":material/search:"):
+        with st.expander("🔍 معاينة الأقسام (Chunking Preview)"):
             st.markdown("إثبات الحفاظ على التشكيل (Harakat) في عملية التقسيم:")
             for i, chunk in enumerate(result['sample_chunks']):
                 st.info(f"**قسم {i+1}:**\n\n{chunk}")
@@ -224,7 +224,7 @@ with col2:
     
     query = st.text_input("اطرح سؤالك", placeholder="اطرح سؤالك هنا (مثال: لخص أهم ما ورد في المستند؟)", disabled=not doc_ready, label_visibility="collapsed")
     
-    if st.button("اسأل الآن", icon=":material/rocket_launch:", use_container_width=True, disabled=not doc_ready):
+    if st.button("🚀 اسأل الآن", use_container_width=True, disabled=not doc_ready):
         if query:
             with st.spinner("جاري توليد الإجابة من السياق..."):
                 response = st.session_state.pipeline.query(query)
@@ -232,7 +232,7 @@ with col2:
                 # 5. Advanced RAG UI
                 st.success("**الإجابة:**\n\n" + response["answer"], icon="💡")
                 
-                with st.expander("المصادر المسترجعة (Retrieved Sources)", icon=":material/library_books:"):
+                with st.expander("📚 المصادر المسترجعة (Retrieved Sources)"):
                     st.markdown("النصوص الدقيقة التي استند عليها الذكاء الاصطناعي (لضمان عدم الهلوسة):")
                     for i, source in enumerate(response["sources"]):
                         st.markdown(f"**مصدر {i+1}:**")
