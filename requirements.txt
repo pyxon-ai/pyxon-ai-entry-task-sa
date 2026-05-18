@@ -1,0 +1,10 @@
+streamlit
+langchain==0.2.16
+langchain-community==0.2.12
+langchain-chroma
+pypdf
+python-docx
+pandas
+sentence-transformers==2.7.0
+transformers==4.41.2
+protobuf==3.20.3
