@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+chroma_data/
+bench_chroma_data/
+metadata.db
+bench_metadata.db
+.venv/
+venv/
+*.egg-info/
+.DS_Store
+
+# Never commit real secrets
+.env
+.streamlit/secrets.toml
