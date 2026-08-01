@@ -1,0 +1,15 @@
+Chapter 1: Introduction to Document Processing
+
+Document processing systems are responsible for converting unstructured or semi-structured files into a form that downstream systems can search, query, and reason over. This is a foundational step in any retrieval-augmented generation pipeline, because the quality of retrieval can never exceed the quality of the chunks that were indexed in the first place.
+
+A well-designed parser needs to handle multiple file formats gracefully, including PDF, DOCX, and plain text, while preserving as much of the original structure and language-specific detail as possible.
+
+Chapter 2: Chunking Strategies
+
+Fixed-size chunking splits a document into uniform pieces based on a target character or token count, typically with a small overlap between consecutive chunks to preserve context across chunk boundaries. It is simple, predictable, and fast, which makes it a strong default for short, uniform documents such as forms or single-page reports.
+
+Dynamic chunking, by contrast, uses structural signals in the document -- headings, sections, and chapter breaks -- to split at semantically meaningful boundaries first, and only falls back to size-based splitting within a section if that section is still too large on its own. This tends to produce chunks that are more coherent for retrieval, at the cost of being slightly more expensive to compute.
+
+Chapter 3: Evaluation
+
+Benchmarking a retrieval system requires a labeled set of queries paired with the chunks that should be retrieved for each one. Standard metrics include recall at k, which measures whether the correct chunk appears in the top k results, and mean reciprocal rank, which rewards systems that rank the correct chunk higher.

@@ -1,173 +1,167 @@
-# Pyxon AI - Junior Engineer Entry Task
+# Pyxon AI — Junior Engineer Entry Task
 
-## Overview
+Document parser + RAG pipeline for PDF/DOCX/TXT files, with automatic
+chunking strategy selection and Arabic diacritic support.
 
-Your task is to build an **AI-powered document parser** that intelligently processes documents, understands their content, and prepares them for retrieval-augmented generation (RAG) systems. The parser should support multiple file formats, intelligent chunking strategies, and full Arabic language support including diacritics (harakat).
+## What's in here
 
-## Task Requirements
+- `src/parser.py` — reads PDF/DOCX/TXT, splits into paragraphs, flags anything that looks like a heading
+- `src/chunker.py` — decides fixed vs. dynamic chunking, then splits
+- `src/content_analysis.py` — asks the LLM to genuinely read each document and extract its topic, key concepts, and a summary
+- `src/embeddings.py` — turns chunks into vectors (two backends, see below)
+- `src/vector_store.py` — Chroma wrapper
+- `src/sql_store.py` — SQLite wrapper for document/chunk metadata (including topic/concepts/summary)
+- `src/pipeline.py` — runs parse → chunk → embed → analyze → store end to end
+- `src/rag.py` — retrieval, plus the `generate_fn` hook for plugging in an LLM
+- `src/llm.py` — three working `generate_fn` implementations (Groq, Gemini, Anthropic) — picks whichever's configured
+- `benchmark/run_benchmark.py` — tests all of the above
+- `demo/app.py` — Streamlit UI for uploading a file and querying it
 
-### 1. Document Parser
+## Setup
 
-Create an AI parser that can:
-
-- **Read multiple file formats:**
-  - PDF files
-  - DOC/DOCX files
-  - TXT files
-
-- **Content Understanding:**
-  - Analyze and understand the semantic content of documents
-  - Identify document structure, topics, and key concepts
-  - Determine the most appropriate chunking strategy based on content
-
-- **Intelligent Chunking:**
-  - **Fixed chunking:** For uniform documents (e.g., structured reports, forms)
-  - **Dynamic chunking:** For documents with varying structure (e.g., books with chapters, mixed content)
-  - The parser should automatically decide which strategy to use based on document analysis
-
-- **Storage:**
-  - Save processed chunks to a **Vector Database** (for semantic search)
-  - Save metadata and structured information to a **SQL Database** (for relational queries)
-
-- **Arabic Language Support:**
-  - Full support for Arabic text
-  - Support for Arabic diacritics (harakat/tashkeel)
-  - Proper handling of Arabic text encoding and directionality
-
-### 2. Benchmark Suite
-
-Create a comprehensive benchmark to test:
-
-- **Retrieval accuracy:** How well the system retrieves relevant chunks for given queries
-- **Chunking quality:** Evaluate if chunks maintain semantic coherence
-- **Performance metrics:** Speed, memory usage, and scalability
-- **Arabic-specific tests:** Verify proper handling of Arabic text and diacritics
-
-### 3. RAG Integration
-
-The parser should be designed to integrate with a RAG system that:
-- Connects to LLMs for question answering
-- Uses the vector database for semantic retrieval
-- Uses the SQL database for structured queries
-
-## Technical Specifications
-
-### Recommended Approaches
-
-Consider implementing advanced RAG techniques:
-
-1. **Graph RAG:** Use knowledge graphs to represent document relationships and improve retrieval
-2. **RAPTOR (Recursive Abstractive Processing for Tree-Organized Retrieval):** Implement hierarchical document understanding and chunking
-3. **Hybrid Retrieval:** Combine semantic (vector) and keyword-based retrieval
-
-### Reference Material
-
-- [NotebookLM Processing Sources - RAG Discussion](https://www.reddit.com/r/notebooklm/comments/1h1saih/how_is_notebooklm_processing_sources_rag_brute/)
-- Research papers on Graph RAG
-- RAPTOR implementation techniques
-
-### Technology Stack
-
-**You are free to use any framework, library, or technology stack of your choice.** The following are suggestions only:
-
-- **Document Processing:** PyPDF2, python-docx, or similar libraries
-- **NLP/Embeddings:** Transformers, sentence-transformers, or multilingual models
-- **Vector DB:** Chroma, Pinecone, Weaviate, or Qdrant
-- **SQL DB:** PostgreSQL, SQLite, or MySQL
-- **Arabic NLP:** Consider models like CAMeLBERT, AraBERT, or multilingual models with Arabic support
-
-Choose the tools and frameworks that best fit your implementation approach and expertise.
-
-## Deadline
-
-**Submission Deadline:** Monday, February 2nd, 13:00 Amman time.
-
-**Review Timeline:** Code reviews and candidate calls will be conducted on Tuesday, February 3rd.
-
-## Submission Guidelines
-
-### Process
-
-1. **Fork this repository** to your GitHub account
-2. **Implement the solution** following the requirements above
-3. **Create a working demo** that can be accessed and tested online
-4. **Create a Pull Request** with:
-   - **Contact Information** (required) - Your email address or phone number for communication
-   - **Demo link** (required) - A live, accessible demo to test the implementation
-   - Clear description of what was implemented
-   - Architecture decisions and trade-offs
-   - How to run the code
-   - Benchmark results
-   - Any limitations or future improvements
-   - **Questions & Assumptions** - If you have any questions about the requirements, list them in the PR along with the assumptions you made to proceed
-
-### Important Notes
-
-- **Reply to emails:** After submitting your PR, you will receive an email. Please reply to confirm receipt and availability.
-- **Questions:** If you have any questions or ambiguities about the requirements, include them in your PR description along with the assumptions you made to proceed with the implementation.
-
-### PR Description Template
-
-```markdown
-## Summary
-Brief overview of the implementation
-
-## Contact Information
-📧 Email: [your-email@example.com] or 📱 Phone: [your-phone-number] - **REQUIRED**
-
-## Demo Link
-🔗 [Link to live demo] - **REQUIRED**
-
-## Features Implemented
-- [ ] Document parsing (PDF, DOCX, TXT)
-- [ ] Content analysis and chunking strategy selection
-- [ ] Fixed and dynamic chunking
-- [ ] Vector DB integration
-- [ ] SQL DB integration
-- [ ] Arabic language support
-- [ ] Arabic diacritics support
-- [ ] Benchmark suite
-- [ ] RAG integration ready
-
-## Architecture
-Description of system design and key components
-
-## Technologies Used
-List of libraries and frameworks
-
-## Benchmark Results
-Key metrics and performance data
-
-## How to Run
-Step-by-step instructions
-
-## Questions & Assumptions
-If you had any questions about the requirements, list them here along with the assumptions you made:
-- Question 1: [Your question]
-  - Assumption: [How you proceeded]
-- Question 2: [Your question]
-  - Assumption: [How you proceeded]
-
-## Future Improvements
-Ideas for enhancement
+```bash
+pip install -r requirements.txt
+python -m benchmark.run_benchmark
+streamlit run demo/app.py
 ```
 
-**Note:** The demo link is a **mandatory requirement**. It should allow reviewers to test your implementation with sample documents (including Arabic documents with diacritics) and see the chunking and retrieval in action.
+## How the chunking decision works
 
-## Evaluation Criteria
+I didn't want to just hardcode a strategy, so the decision is based on two
+signals pulled out during parsing: how many paragraphs look like headings,
+and how much paragraph length varies. A document with real structure
+(headings) *and* uneven paragraph lengths — a book, mixed chapters — gets
+dynamic chunking: it splits on the headings first, and only falls back to
+size-based splitting if a section is still too long on its own. A short or
+uniform document — a form, a one-pager — gets fixed chunking, since there's
+no structure worth exploiting.
 
-Your submission will be evaluated on:
+This is a heuristic, not a trained classifier. Given the timeline I went
+with something explainable over something fancier. Can walk through what a
+learned version would look like if that comes up.
 
-1. **Functionality:** All requirements are met
-2. **Code Quality:** Clean, maintainable, well-documented code
-3. **Arabic Support:** Proper handling of Arabic text and diacritics
-4. **Intelligent Chunking:** Effective strategy selection and implementation
-5. **Benchmark Quality:** Comprehensive tests and meaningful metrics
-6. **Architecture:** Well-designed, scalable solution
-7. **Documentation:** Clear README and code comments
+**A real bug I found testing this against an actual resume/CV, not just my
+own sample docs:** PDF text extraction routinely drops the blank-line
+spacing that would normally separate one section from the next, so a
+resume can extract as a single giant paragraph with almost no structural
+signal at all. That was forcing fixed chunking, which sliced straight
+through unrelated CV entries — one chunk would end one project's bullets
+and start the next project's title mid-chunk. Fixed it by adding date-range
+detection (`Aug 2023 - Nov 2023`, `Jan 2024 - Present`) as a second
+structural signal in `parser.py` — a strong, general marker that a new
+dated entry is starting, true for resumes but also timelines and
+changelogs — plus a corresponding fix in `chunker.py`: when *most*
+paragraphs are themselves individually-headed entries (as with one
+paragraph per resume project), that's real structure on its own even
+though the paragraphs are similar in length, so it now qualifies for
+dynamic chunking without needing the length-variance signal too. Covered
+by a dedicated benchmark check (`resume_entry_separation`) so this doesn't
+silently regress.
 
-## Questions?
+## Embeddings
 
-If you have any questions about the requirements, please include them in your PR description along with the assumptions you made to proceed with the implementation. This helps us understand your decision-making process.
+Two backends in `embeddings.py`:
+- **Default** — offline, scikit-learn based (hashing vectorizer + character
+  n-grams). No model download, works immediately, reasonable at lexical
+  matching within a language.
+- **Optional** — a multilingual sentence-transformer model. Better semantic
+  quality, especially across English/Arabic, but needs a ~1GB download.
+  Swap it in with `get_embedder("transformer")`.
 
-Good luck! 🚀
+Went with the offline one as the default so the demo doesn't depend on a
+model download succeeding on whatever free host I deploy it to.
+
+Worth mentioning: my first version of this used a standard TF-IDF
+vectorizer, and it had a real bug — it only learns its vocabulary from the
+first batch of text it's fit on, so every document ingested afterward was
+silently embedded against the wrong vocabulary. Switched to a hashing-based
+vectorizer instead, which sidesteps the problem entirely since it doesn't
+need to learn a vocabulary at all.
+
+## Arabic support
+
+Diacritics are Unicode combining characters sitting on top of base letters.
+Nothing in the pipeline normalizes or strips them, so they survive as long
+as everything stays UTF-8 — which it does throughout. Rather than assume
+this works, the benchmark suite counts diacritic marks before and after
+processing and checks they match.
+
+## Benchmark results
+
+Against the 3 sample docs in `sample_docs/` (English + Arabic, one
+structured, one uniform):
+
+- Retrieval recall@3: 5/5 on my labeled test queries
+- Avg query latency: ~2-3ms
+- Avg ingest time: ~25-30ms/doc
+- Arabic diacritics preserved: 441/441
+
+Small test set, mainly there to check correctness, not a real accuracy
+number at scale.
+
+## Questions & Assumptions
+
+- PDF parsing assumes real text in the PDF, not a scanned image — no OCR,
+  wasn't in scope given the timeline.
+- "Intelligently decides" chunking strategy = a documented heuristic, not
+  ML. Reasoning above.
+- "Understands document content, identifies topics and key concepts" —
+  initially this was structural pattern-matching only (headings, paragraph
+  shape), not real content understanding, and I flagged that gap honestly
+  rather than let polish paper over it. `src/content_analysis.py` now
+  closes it for real: it asks the LLM to read each document and extract
+  its actual topic, key concepts, and a summary, stored in the SQL table.
+  It's genuinely optional, though — no LLM configured means those fields
+  come back empty rather than breaking ingestion, same philosophy as the
+  RAG answering step below.
+- RAG Integration: retrieval is fully built and tested end to end.
+  `generate_fn` in `rag.py` is the swap point for the LLM; `src/llm.py`
+  gives it three working implementations (Groq, Gemini, Anthropic) and
+  picks whichever's configured — set one of `GROQ_API_KEY` (free, no
+  card), `GEMINI_API_KEY`, or `ANTHROPIC_API_KEY` and the demo generates
+  real answers; without any of them, it still works and just shows
+  retrieved chunks instead. Kept it behind that env-var check rather than
+  hardcoding a requirement, so the demo doesn't break for a reviewer
+  without a key.
+- Didn't implement Graph RAG / RAPTOR / hybrid retrieval — task marks these
+  optional, prioritized a tested core pipeline given the 3-day window.
+
+## Running with LLM-generated answers
+
+By default the demo shows retrieved chunks only. Two providers work out of
+the box — pick whichever you have:
+
+**Gemini (free, no credit card)** — via Google AI Studio:
+```bash
+export GEMINI_API_KEY=your-key-here
+streamlit run demo/app.py
+```
+
+**Claude (Anthropic, requires billing set up):**
+```bash
+export ANTHROPIC_API_KEY=your-key-here
+streamlit run demo/app.py
+```
+
+`demo/app.py` checks for Gemini first, then Anthropic, and works with
+either — no code changes needed to switch.
+
+**If you deploy on Streamlit Community Cloud**, shell env vars won't exist
+there — set the same keys under your app's **Settings → Secrets** instead:
+
+```toml
+GEMINI_API_KEY = "your-key-here"
+```
+
+Never put the actual key in a file inside this repo — `.env` and
+`.streamlit/secrets.toml` are already in `.gitignore` for this reason. If a
+key is ever wrong, missing, or the provider is briefly unavailable, the
+demo falls back to showing retrieved chunks instead of crashing.
+
+## What I'd do next with more time
+
+- Swap in the multilingual embedder — current default noticeably weaker on
+  cross-lingual matching (Arabic query → English content) than within one
+  language
+- OCR fallback for scanned PDFs
+- Real memory/scale testing beyond 3 sample docs

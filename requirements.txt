@@ -1,0 +1,20 @@
+# Core pipeline
+pypdf>=4.0
+python-docx>=1.1
+scikit-learn>=1.4
+chromadb>=0.5
+
+# Demo app
+streamlit>=1.35
+
+# LLM answer generation -- either provider works, demo picks whichever
+# is configured. Gemini's free tier needs no credit card (see src/llm.py).
+anthropic>=0.40
+google-genai>=1.0
+groq>=0.9
+
+# Optional: higher-quality multilingual embeddings.
+# Heavier install (~1-2GB with torch) -- uncomment if your environment
+# can support it. The pipeline works fully without this (see
+# src/embeddings.py for the TF-IDF / hashing default).
+# sentence-transformers>=3.0
