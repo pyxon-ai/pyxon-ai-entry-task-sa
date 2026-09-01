@@ -9,6 +9,20 @@ mangle Arabic diacritics during preprocessing. This project treats Arabic as a
 first-class citizen: normalization is diacritics-preserving by default, and the
 benchmark suite explicitly measures retrieval quality on diacritized text.
 
+## Live Demo
+
+🔗 **[https://arabic-rag-app.onrender.com](https://arabic-rag-app.onrender.com/)**
+
+> Hosted on Render's free tier — the service spins down after 15 minutes of
+> inactivity, so the first request after a period of idle time may take
+> 30–60 seconds to wake up. Subsequent requests are fast.
+>
+> Uploaded documents and their embeddings are stored on the container's local
+> filesystem, which is **not persistent** on the free tier — data may reset after
+> a period of inactivity or a redeploy. This demo is best explored in a single
+> session (upload a document, then query it) rather than relied on as permanent
+> storage. See [Deployment](#deployment) below for details.
+
 ## Why this exists
 
 Document parsing is the part of a RAG system everyone skips past to get to the "fun"
@@ -20,8 +34,9 @@ is bottlenecked by parsing. This project focuses on that unglamorous middle laye
   picks between fixed-size and structure-aware dynamic chunking, rather than
   applying one strategy to every document
 - **Dual storage** — embeddings go to a vector store (Chroma) for semantic search,
-  structured metadata goes to a relational store (Postgres/SQLite) for filtering
-  and analytics queries that vector search alone can't answer
+  structured metadata goes to a relational store (SQLAlchemy, SQLite by default
+  and Postgres-compatible) for filtering and analytics queries that vector search
+  alone can't answer
 - **Arabic-first normalization** — configurable diacritic handling instead of the
   usual silent stripping, plus bidirectional text handling
 - **A real benchmark suite** — retrieval precision/recall, chunk coherence, and
@@ -30,37 +45,37 @@ is bottlenecked by parsing. This project focuses on that unglamorous middle laye
 ## Architecture
 
 ```
-                 ┌─────────────┐
-   PDF/DOCX/TXT →│   Parsers   │
-                 └──────┬──────┘
-                        ▼
-                 ┌─────────────────┐
-                 │ Document         │  structure & language detection,
-                 │ Analyzer         │  decides fixed vs. dynamic strategy
-                 └──────┬───────────┘
-                        ▼
-                 ┌─────────────┐
-                 │  Chunker    │  fixed-size  |  structure-aware dynamic
-                 └──────┬──────┘
-                        ▼
-             ┌──────────┴───────────┐
-             ▼                      ▼
-     ┌───────────────┐     ┌────────────────┐
-     │ Vector Store   │     │  SQL Store      │
-     │ (Chroma)       │     │  (Postgres/     │
-     │ embeddings     │     │   SQLite)       │
-     └───────┬────────┘     │  metadata,      │
-             │              │  chunk records  │
-             │              └────────┬────────┘
-             ▼                       │
-     ┌────────────────────┐         │
-     │  Hybrid Retriever   │◄────────┘
-     │  (vector + keyword) │
-     └──────────┬──────────┘
-                ▼
-        ┌───────────────┐
-        │  RAG API        │  FastAPI: /ingest, /query, /documents
-        └───────────────┘
+              ┌─────────────┐
+PDF/DOCX/TXT →│   Parsers   │
+              └──────┬──────┘
+                     ▼
+              ┌─────────────────┐
+              │ Document         │  structure & language detection,
+              │ Analyzer         │  decides fixed vs. dynamic strategy
+              └──────┬───────────┘
+                     ▼
+              ┌─────────────┐
+              │  Chunker    │  fixed-size  |  structure-aware dynamic
+              └──────┬──────┘
+                     ▼
+          ┌──────────┴───────────┐
+          ▼                      ▼
+  ┌───────────────┐     ┌────────────────┐
+  │ Vector Store   │     │  SQL Store      │
+  │ (Chroma)       │     │  (SQLite/       │
+  │ embeddings     │     │   Postgres)     │
+  └───────┬────────┘     │  metadata,      │
+          │              │  chunk records  │
+          │              └────────┬────────┘
+          ▼                       │
+  ┌────────────────────┐         │
+  │  Hybrid Retriever   │◄────────┘
+  │  (vector + keyword) │
+  └──────────┬──────────┘
+             ▼
+     ┌───────────────┐
+     │  RAG API        │  FastAPI: /ingest, /query, /documents
+     └───────────────┘
 ```
 
 ## Chunking strategy selection
@@ -77,6 +92,7 @@ detected boundaries so a chunk doesn't cut a section in half. See
 ## Arabic handling
 
 `app/processing/arabic_utils.py` implements:
+
 - Unicode-range-based diacritic (tashkeel) detection and optional stripping —
   **preserving by default**, since removing diacritics can change meaning
 - Arabic-Indic digit normalization
@@ -87,16 +103,23 @@ detected boundaries so a chunk doesn't cut a section in half. See
 ## Running it
 
 ```bash
-docker compose up --build
+docker build -t arabic-rag-app .
+docker run -d -p 8000:8000 --env-file .env --name arabic-rag arabic-rag-app
 ```
 
-This starts the API (`localhost:8000`) and a Postgres instance. Chroma persists to
-a local volume. Interactive API docs: `localhost:8000/docs`.
+This starts the API on `localhost:8000`. Chroma and SQLite both persist to a local
+directory inside the container. Interactive API docs: `localhost:8000/docs`.
+
+You'll need a `.env` file (not committed — see `.gitignore`) with:
+```
+GROQ_API_KEY=your_key_here
+GROQ_MODEL=openai/gpt-oss-120b
+```
 
 > **First run note:** the embedding model (`paraphrase-multilingual-mpnet-base-v2`)
-> downloads from Hugging Face on first startup — expect a short delay and make
-> sure the machine running this has normal internet access. After the first run
-> it's cached and startup is fast.
+> is downloaded from Hugging Face during the Docker build, so it's cached inside
+> the image and there's no download delay on first use. Expect the *build* itself
+> to take a few extra minutes the first time as a result.
 
 Without Docker:
 
@@ -116,6 +139,25 @@ curl -X POST localhost:8000/ingest -F "file=@sample.pdf"
 curl -X POST localhost:8000/query -H "Content-Type: application/json" \
   -d '{"question": "What are the key findings?", "top_k": 5}'
 ```
+
+## Deployment
+
+The live demo above is deployed on [Render](https://render.com) as a single
+Docker-based web service, configured declaratively via `render.yaml` at the repo
+root.
+
+- **Runtime:** `docker` — Render builds directly from the `Dockerfile`
+- **Environment variables:** `GROQ_API_KEY` (set as a secret in the Render
+  dashboard, never committed) and `GROQ_MODEL`
+- **Persistence:** none on the free tier — uploaded documents, Chroma embeddings,
+  and SQLite data live on the container's local filesystem and reset on redeploy
+  or after extended inactivity. A paid plan with a persistent disk would be a
+  straightforward next step if this needed to hold data long-term.
+- **Cold starts:** the free tier spins the service down after 15 minutes of
+  inactivity; the next request wakes it back up, which takes some tens of seconds
+
+To deploy your own copy: fork the repo, connect it in the Render dashboard via
+**New + → Blueprint**, and supply your own `GROQ_API_KEY` when prompted.
 
 ## Benchmarks
 
@@ -150,10 +192,7 @@ than half-implemented:
 ## Tech stack
 
 FastAPI · LangChain-style modular pipeline (no framework lock-in) ·
-`sentence-transformers` (multilingual embeddings) · Chroma · SQLAlchemy +
-PostgreSQL/SQLite · `pdfplumber` (font-size-based heading detection), `python-docx` ·
-Docker / Docker Compose
-
-## License
-
-MIT
+`sentence-transformers` (multilingual embeddings) · Groq (LLM answer generation,
+with an extractive fallback) · Chroma · SQLAlchemy + SQLite (Postgres-compatible) ·
+`pdfplumber` (font-size-based heading detection), `python-docx` · Docker ·
+deployed on Render
