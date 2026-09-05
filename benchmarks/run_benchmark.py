@@ -15,6 +15,7 @@ import time
 import tracemalloc
 from pathlib import Path
 
+
 # Point the app at an isolated benchmark store BEFORE importing app modules,
 # since settings are read once at import time.
 _BENCH_DIR = Path(__file__).parent / "data" / "_bench_store"
@@ -34,7 +35,12 @@ from benchmarks.metrics import (  # noqa: E402
     recall_at_k,
 )
 
+from app.storage.vector_store import embed_texts
+
 TOP_K = 3
+
+test_vec = embed_texts(["test churn text"], is_query=True)[0]
+print(f"\n  DEBUG embedding length: {len(test_vec)}, first 5 values: {test_vec[:5]}")
 
 
 def _reset_store():
@@ -70,10 +76,10 @@ def run():
     # --- Ingestion ---
     filename_to_doc_id = {}
     ingest_latencies = []
-    for doc in eval_set["documents"]:
+    for i, doc in enumerate(eval_set["documents"]):
         path = _write_temp_doc(tmp_dir, doc["filename"], doc["text"])
         start = time.perf_counter()
-        result = ingest_file(path)
+        result = ingest_file(path, replace_existing=(i == 0))
         ingest_latencies.append(time.perf_counter() - start)
         filename_to_doc_id[doc["filename"]] = result.document.id
         print(
@@ -103,7 +109,9 @@ def run():
         mrrs.append(mrr)
 
         hit = "✓" if q["expected_filename"] in retrieved_filenames else "✗"
-        print(f"  [{hit}] {q['question']!r} -> top match: {retrieved_filenames[:1]}")
+        print(f"  [{hit}] {q['question']!r}")
+        for rank, r in enumerate(results, 1):
+            print(f"      #{rank} {r.metadata.get('filename')} -> {vars(r)}")
 
     print(f"\n  Precision@{TOP_K}: {sum(precisions)/len(precisions):.2f}")
     print(f"  Recall@{TOP_K}:    {sum(recalls)/len(recalls):.2f}")
@@ -115,7 +123,7 @@ def run():
     sample_text = eval_set["documents"][0]["text"]
     sentences = [s.strip() for s in sample_text.split(".") if s.strip()]
     if len(sentences) >= 2:
-        embeddings = embedder.encode(sentences, normalize_embeddings=True)
+        embeddings = list(embedder.embed(sentences))
         score = chunk_coherence_score(list(embeddings))
         print(f"  coherence score (sample doc): {score:.3f}  (higher = more internally coherent)")
 
@@ -135,7 +143,7 @@ def run():
     stripped_path = _write_temp_doc(
         tmp_dir, ar_doc["filename"].replace("diacritized", "stripped"), stripped_text
     )
-    ingest_file(stripped_path)
+    ingest_file(stripped_path, replace_existing=False)
 
     ar_query = next(q for q in eval_set["queries"] if "معدل" in q["question"] or "أداء" in q["question"])
     results = retrieve(ar_query["question"], top_k=3)

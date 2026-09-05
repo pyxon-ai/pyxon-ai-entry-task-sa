@@ -8,8 +8,10 @@ returned by the vector search — good enough to noticeably help precision on
 short, keyword-heavy queries without adding another moving part.
 """
 
+import re
 from dataclasses import dataclass
 
+from app.processing.arabic_utils import strip_diacritics
 from app.storage import vector_store
 
 
@@ -24,7 +26,8 @@ class RetrievedChunk:
 
 
 def _tokenize(text: str) -> set[str]:
-    return {tok.lower() for tok in text.split() if len(tok) > 1}
+    normalized = strip_diacritics(text)
+    return {tok.lower() for tok in re.findall(r"\w+", normalized, re.UNICODE) if len(tok) > 1}
 
 
 def _keyword_overlap(query_tokens: set[str], text: str) -> float:

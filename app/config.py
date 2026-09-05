@@ -8,7 +8,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 # os.getenv so the Groq integration stays fully optional), so without this
 # explicit load, a .env file containing GROQ_API_KEY would silently never
 # be seen by that lookup.
-load_dotenv()
+load_dotenv(override=True)
 
 
 class Settings(BaseSettings):
@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     chroma_collection: str = "documents"
 
     # Embeddings — multilingual model so English and Arabic share one vector space
-    embedding_model: str = "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
+    embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
     # Chunking
     fixed_chunk_size: int = 800          # characters
