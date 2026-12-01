@@ -1,0 +1,168 @@
+{
+ "dataset": "heldout_mixed_ar_en",
+ "version": 1,
+ "split": "held_out",
+ "category": "mixed_ar_en",
+ "description": "Arabic incident report with embedded English terms and an English paragraph. HELD-OUT: not used for any tuning.",
+ "verification": "Author-written held-out document (written for this benchmark, never used for tuning); evidence quotes machine-verified by the preflight. Not independently human-verified.",
+ "documents": [
+  {
+   "key": "payments",
+   "name": "heldout_mixed_ar_en.txt",
+   "sha256": "7c3562d558cbb59b329d6168d659b2eacfe6de481a32c6a13a235d855f12f700",
+   "source_file": "benchmarks/corpus/heldout_mixed_ar_en.txt"
+  }
+ ],
+ "items": [
+  {
+   "id": "mix_latency",
+   "document": "payments",
+   "question": "كم ارتفع زمن الاستجابة في يوليو؟",
+   "language": "ar",
+   "type": "factual",
+   "answerable": true,
+   "expected_answer": "من 180 إلى 640 ميلي ثانية",
+   "answer_keys": [
+    [
+     "180"
+    ],
+    [
+     "640"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "ارتفع متوسط زمن الاستجابة latency من 180 ميلي ثانية إلى 640 ميلي ثانية"
+    }
+   ]
+  },
+  {
+   "id": "mix_cause",
+   "document": "payments",
+   "question": "ما سبب بطء واجهة Payments API؟",
+   "language": "ar",
+   "type": "causal",
+   "answerable": true,
+   "expected_answer": "استعلام غير مفهرس على جدول transactions، وإعداد TTL خاطئ لـ Redis",
+   "answer_keys": [
+    [
+     "مفهرس",
+     "فهرس",
+     "index"
+    ],
+    [
+     "transactions"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "فتبيّن أن السبب هو استعلام غير مفهرس على جدول transactions"
+    }
+   ]
+  },
+  {
+   "id": "mix_after",
+   "document": "payments",
+   "question": "What was the latency after the fixes, compared with the SLA?",
+   "language": "en",
+   "type": "comparison",
+   "answerable": true,
+   "expected_answer": "150 ms, below the 250 ms SLA",
+   "answer_keys": [
+    [
+     "150"
+    ],
+    [
+     "250"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "انخفض متوسط زمن الاستجابة إلى 150 ميلي ثانية، وهو أقل من الهدف المحدد في اتفاقية مستوى الخدمة SLA البالغ 250 ميلي ثانية"
+    }
+   ]
+  },
+  {
+   "id": "mix_who",
+   "document": "payments",
+   "question": "Who applied the database changes?",
+   "language": "en",
+   "type": "entity",
+   "answerable": true,
+   "expected_answer": "Omar Nasser",
+   "answer_keys": [
+    [
+     "Omar"
+    ],
+    [
+     "Nasser"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "the database changes were applied by Omar Nasser"
+    }
+   ]
+  },
+  {
+   "id": "mix_relationship",
+   "document": "payments",
+   "question": "ما دور لينا حداد مقارنة بعمر ناصر؟",
+   "language": "ar",
+   "type": "relationship",
+   "answerable": true,
+   "expected_answer": "لينا قادت مراجعة الحادثة وعمر طبّق تغييرات قاعدة البيانات",
+   "answer_keys": [
+    [
+     "Lina",
+     "لينا",
+     "led",
+     "قادت",
+     "قائدة"
+    ],
+    [
+     "Omar",
+     "عمر",
+     "database",
+     "قاعدة"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "The incident review was led by Lina Haddad, the platform lead, and the database changes were applied by Omar Nasser"
+    }
+   ]
+  },
+  {
+   "id": "mix_alert",
+   "document": "payments",
+   "question": "When does the new alert fire?",
+   "language": "en",
+   "type": "factual",
+   "answerable": true,
+   "expected_answer": "When p95 latency exceeds 300 ms for more than ten minutes",
+   "answer_keys": [
+    [
+     "300"
+    ],
+    [
+     "ten",
+     "10"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "add an automatic alert when p95 latency exceeds 300 ms for more than ten minutes"
+    }
+   ]
+  },
+  {
+   "id": "mix_unanswerable_revenue",
+   "document": "payments",
+   "question": "كم خسرت الشركة من الإيرادات بسبب البطء؟",
+   "language": "ar",
+   "type": "unanswerable",
+   "answerable": false
+  }
+ ]
+}

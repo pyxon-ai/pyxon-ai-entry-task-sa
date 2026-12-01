@@ -1,0 +1,158 @@
+{
+ "dataset": "heldout_ar_educational",
+ "version": 1,
+ "split": "held_out",
+ "category": "arabic_educational",
+ "description": "Arabic primary-math lesson on decimal fractions. HELD-OUT: not used for any tuning.",
+ "verification": "Author-written held-out document (written for this benchmark, never used for tuning); evidence quotes machine-verified by the preflight. Not independently human-verified.",
+ "documents": [
+  {
+   "key": "decimals",
+   "name": "heldout_ar_educational.txt",
+   "sha256": "815eb8538e29d35c4d547acec65223b2cde6fdcdf67e40b07e1bf952e5d443f8",
+   "source_file": "benchmarks/corpus/heldout_ar_educational.txt"
+  }
+ ],
+ "items": [
+  {
+   "id": "edu_definition",
+   "document": "decimals",
+   "question": "ما هو الكسر العشري؟",
+   "language": "ar",
+   "type": "definition",
+   "answerable": true,
+   "expected_answer": "عدد يحتوي على فاصلة عشرية تفصل الجزء الصحيح عن الجزء العشري",
+   "answer_keys": [
+    [
+     "فاصلة"
+    ],
+    [
+     "الصحيح"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "الكسر العشري عدد يحتوي على فاصلة عشرية تفصل الجزء الصحيح عن الجزء العشري"
+    }
+   ]
+  },
+  {
+   "id": "edu_convert",
+   "document": "decimals",
+   "question": "كيف نكتب الكسر 7 على 10 في صورة كسر عشري؟",
+   "language": "ar",
+   "type": "factual",
+   "answerable": true,
+   "expected_answer": "0.7",
+   "answer_keys": [
+    [
+     "0.7"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "نكتب 0.7، لأن المقام عشرة يعني منزلة عشرية واحدة"
+    }
+   ]
+  },
+  {
+   "id": "edu_compare",
+   "document": "decimals",
+   "question": "أيهما أكبر 0.6 أم 0.58؟ ولماذا؟",
+   "language": "ar",
+   "type": "comparison",
+   "answerable": true,
+   "expected_answer": "0.6 لأن منزلة الأعشار فيه ستة مقابل خمسة",
+   "answer_keys": [
+    [
+     "0.6"
+    ],
+    [
+     "الأعشار",
+     "أعشار"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "منزلة الأعشار في الأول ستة وفي الثاني خمسة، لذلك فإن 0.6 أكبر من 0.58"
+    }
+   ]
+  },
+  {
+   "id": "edu_mistake",
+   "document": "decimals",
+   "question": "ما الخطأ الشائع عند المقارنة بين الكسور العشرية؟",
+   "language": "ar",
+   "type": "causal",
+   "answerable": true,
+   "expected_answer": "مقارنة عدد الأرقام بعد الفاصلة بدل المنازل",
+   "answer_keys": [
+    [
+     "الأرقام",
+     "أرقام"
+    ],
+    [
+     "المنازل",
+     "منازل"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "لأنهم يقارنون عدد الأرقام بعد الفاصلة بدل أن يقارنوا المنازل"
+    }
+   ]
+  },
+  {
+   "id": "edu_homework",
+   "document": "decimals",
+   "question": "ماذا يفعل الطالب في النشاط المنزلي؟",
+   "language": "ar",
+   "type": "process",
+   "answerable": true,
+   "expected_answer": "يجمع ثلاث فواتير ويكتب أسعارها بالكسور العشرية ثم يحسب مجموعها",
+   "answer_keys": [
+    [
+     "فواتير",
+     "الفواتير"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "يجمع الطالب ثلاث فواتير شراء من المنزل"
+    }
+   ]
+  },
+  {
+   "id": "edu_summary",
+   "document": "decimals",
+   "question": "لخص الدرس",
+   "language": "ar",
+   "type": "summary",
+   "answerable": true,
+   "expected_answer": "قراءة الكسور العشرية وتحويلها ومقارنتها",
+   "answer_keys": [
+    [
+     "فاصلة",
+     "الفاصلة",
+     "الكسر العشري",
+     "الكسور العشرية",
+     "عشري"
+    ],
+    [
+     "مقارنة",
+     "المقارنة",
+     "نقارن",
+     "يقارن"
+    ]
+   ]
+  },
+  {
+   "id": "edu_unanswerable_grade",
+   "document": "decimals",
+   "question": "لأي صف دراسي هذا الدرس؟",
+   "language": "ar",
+   "type": "unanswerable",
+   "answerable": false
+  }
+ ]
+}

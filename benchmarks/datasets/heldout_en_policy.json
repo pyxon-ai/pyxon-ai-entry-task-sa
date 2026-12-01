@@ -1,0 +1,170 @@
+{
+ "dataset": "heldout_en_policy",
+ "version": 1,
+ "split": "held_out",
+ "category": "english_policy",
+ "description": "English public-library device lending policy. HELD-OUT: not used for any tuning.",
+ "verification": "Author-written held-out document (written for this benchmark, never used for tuning); evidence quotes machine-verified by the preflight. Not independently human-verified.",
+ "documents": [
+  {
+   "key": "library",
+   "name": "heldout_en_policy.txt",
+   "sha256": "2c074ca4cb510440b095238493525459eae64f4b22dbb407ad97e2233c503ff8",
+   "source_file": "benchmarks/corpus/heldout_en_policy.txt"
+  }
+ ],
+ "items": [
+  {
+   "id": "en_loan",
+   "document": "library",
+   "question": "How long can a laptop be borrowed?",
+   "language": "en",
+   "type": "factual",
+   "answerable": true,
+   "expected_answer": "Fourteen days",
+   "answer_keys": [
+    [
+     "fourteen",
+     "14"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "Laptops are lent for fourteen days and hotspots for seven days"
+    }
+   ]
+  },
+  {
+   "id": "en_compare",
+   "document": "library",
+   "question": "How do the loan periods for laptops and hotspots differ?",
+   "language": "en",
+   "type": "comparison",
+   "answerable": true,
+   "expected_answer": "Laptops 14 days, hotspots 7 days",
+   "answer_keys": [
+    [
+     "fourteen",
+     "14"
+    ],
+    [
+     "seven",
+     "7"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "Laptops are lent for fourteen days and hotspots for seven days"
+    }
+   ]
+  },
+  {
+   "id": "en_fee_cap",
+   "document": "library",
+   "question": "What is the maximum late fee for a device?",
+   "language": "en",
+   "type": "factual",
+   "answerable": true,
+   "expected_answer": "Thirty dollars",
+   "answer_keys": [
+    [
+     "thirty",
+     "30"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "up to a maximum of thirty dollars"
+    }
+   ]
+  },
+  {
+   "id": "en_book_drop",
+   "document": "library",
+   "question": "Why can't devices be returned to the book drop?",
+   "language": "en",
+   "type": "causal",
+   "answerable": true,
+   "expected_answer": "The drop cannot protect electronics from damage",
+   "answer_keys": [
+    [
+     "damage",
+     "protect"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "because the drop cannot protect electronics from damage"
+    }
+   ]
+  },
+  {
+   "id": "en_minor",
+   "document": "library",
+   "question": "What do borrowers under eighteen need?",
+   "language": "en",
+   "type": "factual",
+   "answerable": true,
+   "expected_answer": "A signed consent form from a parent or guardian",
+   "answer_keys": [
+    [
+     "consent"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "Borrowers under eighteen need a signed consent form from a parent or guardian"
+    }
+   ]
+  },
+  {
+   "id": "en_manager",
+   "document": "library",
+   "question": "Who manages the program?",
+   "language": "en",
+   "type": "entity",
+   "answerable": true,
+   "expected_answer": "Grace Okafor, the digital services coordinator",
+   "answer_keys": [
+    [
+     "Grace"
+    ],
+    [
+     "Okafor"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "The program is managed by Grace Okafor, the digital services coordinator"
+    }
+   ]
+  },
+  {
+   "id": "en_summary",
+   "document": "library",
+   "question": "Summarize the policy",
+   "language": "en",
+   "type": "summary",
+   "answerable": true,
+   "expected_answer": "Free laptop/hotspot loans for residents 16+, with loan periods, late fees and privacy resets",
+   "answer_keys": [
+    [
+     "laptop",
+     "laptops"
+    ],
+    [
+     "hotspot",
+     "hotspots"
+    ]
+   ]
+  },
+  {
+   "id": "en_unanswerable_hours",
+   "document": "library",
+   "question": "What are the library's opening hours?",
+   "language": "en",
+   "type": "unanswerable",
+   "answerable": false
+  }
+ ]
+}

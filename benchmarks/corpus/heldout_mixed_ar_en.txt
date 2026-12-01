@@ -1,0 +1,12 @@
+تقرير مراجعة أداء واجهة Payments API
+
+خلفية
+تعتمد تطبيقات شركة «سنا» للتجارة الإلكترونية على واجهة Payments API لمعالجة عمليات الدفع. وفي شهر يوليو ارتفع متوسط زمن الاستجابة latency من 180 ميلي ثانية إلى 640 ميلي ثانية، وتلقى فريق الدعم أكثر من ثلاثمئة شكوى من العملاء.
+
+التحليل
+تتبع فريق المنصة الطلبات البطيئة باستخدام أداة OpenTelemetry، فتبيّن أن السبب هو استعلام غير مفهرس على جدول transactions بعد أن تجاوز عدد صفوفه أربعين مليون صف. كما وجد الفريق أن ذاكرة التخزين المؤقت Redis كانت تُفرَّغ كل خمس دقائق بسبب إعداد خاطئ للمدة TTL.
+
+الإجراءات المتخذة
+أضاف الفريق فهرسًا مركبًا على العمودين merchant_id وcreated_at، ورفع قيمة TTL إلى ساعة كاملة. وبعد التعديلين انخفض متوسط زمن الاستجابة إلى 150 ميلي ثانية، وهو أقل من الهدف المحدد في اتفاقية مستوى الخدمة SLA البالغ 250 ميلي ثانية.
+
+The incident review was led by Lina Haddad, the platform lead, and the database changes were applied by Omar Nasser during the maintenance window on 14 August. The team agreed to add an automatic alert when p95 latency exceeds 300 ms for more than ten minutes.

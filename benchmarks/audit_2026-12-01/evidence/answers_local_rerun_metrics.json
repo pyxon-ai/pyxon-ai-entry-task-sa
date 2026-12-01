@@ -1,0 +1,999 @@
+{
+ "datasets": [
+  {
+   "dataset": "dev_arabic_literary",
+   "file": "benchmarks\\datasets\\dev_arabic_literary.json",
+   "split": "development",
+   "category": "arabic_literary",
+   "items": 24,
+   "description": "Kamil Kilani children's books (Hindawi PDFs, vocalized Arabic). DEVELOPMENT set: these documents were used while tuning the answerer and intent router, so results here are optimistic."
+  },
+  {
+   "dataset": "dev_informational_ar_en",
+   "file": "benchmarks\\datasets\\dev_informational_ar_en.json",
+   "split": "development",
+   "category": "informational_ar_en",
+   "items": 11,
+   "description": "Two short informational texts (Arabic water-monitoring brief, English observatory brief) written for the previous evaluation round. DEVELOPMENT set: they were used while tuning the local answerer."
+  },
+  {
+   "dataset": "heldout_ar_educational",
+   "file": "benchmarks\\datasets\\heldout_ar_educational.json",
+   "split": "held_out",
+   "category": "arabic_educational",
+   "items": 7,
+   "description": "Arabic primary-math lesson on decimal fractions. HELD-OUT: not used for any tuning."
+  },
+  {
+   "dataset": "heldout_ar_scientific",
+   "file": "benchmarks\\datasets\\heldout_ar_scientific.json",
+   "split": "held_out",
+   "category": "arabic_scientific",
+   "items": 8,
+   "description": "Arabic field-study abstract (date-palm deficit irrigation). HELD-OUT: not used for any tuning."
+  },
+  {
+   "dataset": "heldout_ar_technical",
+   "file": "benchmarks\\datasets\\heldout_ar_technical.json",
+   "split": "held_out",
+   "category": "arabic_technical",
+   "items": 7,
+   "description": "Arabic installation guide for an inventory platform. HELD-OUT: not used for any tuning."
+  },
+  {
+   "dataset": "heldout_ar_vocalized",
+   "file": "benchmarks\\datasets\\heldout_ar_vocalized.json",
+   "split": "held_out",
+   "category": "arabic_fully_vocalized",
+   "items": 7,
+   "description": "Fully vocalized short Arabic story (tests diacritic-insensitive retrieval). HELD-OUT: not used for any tuning."
+  },
+  {
+   "dataset": "heldout_en_policy",
+   "file": "benchmarks\\datasets\\heldout_en_policy.json",
+   "split": "held_out",
+   "category": "english_policy",
+   "items": 8,
+   "description": "English public-library device lending policy. HELD-OUT: not used for any tuning."
+  },
+  {
+   "dataset": "heldout_mixed_ar_en",
+   "file": "benchmarks\\datasets\\heldout_mixed_ar_en.json",
+   "split": "held_out",
+   "category": "mixed_ar_en",
+   "items": 7,
+   "description": "Arabic incident report with embedded English terms and an English paragraph. HELD-OUT: not used for any tuning."
+  }
+ ],
+ "runs": {
+  "isolated_auto": {
+   "status": "valid",
+   "ingested": {
+    "rabbit": "dynamic",
+    "king": "dynamic",
+    "gazelles": "dynamic",
+    "stable": "dynamic",
+    "water_ar": "fixed",
+    "observatory_en": "fixed",
+    "decimals": "fixed",
+    "palm": "fixed",
+    "rafid": "fixed",
+    "courier": "fixed",
+    "library": "fixed",
+    "payments": "fixed"
+   },
+   "metrics": {
+    "items": 79,
+    "retrieval": {
+     "dense": {
+      "mrr": {
+       "mean": 0.5184,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_1": {
+       "mean": 0.3667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_3": {
+       "mean": 0.1778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_3": {
+       "mean": 0.4,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_3": {
+       "mean": 0.5333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_3": {
+       "mean": 0.4097,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_5": {
+       "mean": 0.1333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_5": {
+       "mean": 0.4556,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_5": {
+       "mean": 0.6,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_5": {
+       "mean": 0.4394,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_10": {
+       "mean": 0.1,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_10": {
+       "mean": 0.6778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_10": {
+       "mean": 0.7333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_10": {
+       "mean": 0.5186,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "latency_ms": {
+       "mean": 34.5067,
+       "n": 15,
+       "not_applicable": 0
+      }
+     },
+     "sparse": {
+      "mrr": {
+       "mean": 0.584,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_1": {
+       "mean": 0.4,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_1": {
+       "mean": 0.3222,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_1": {
+       "mean": 0.4,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_1": {
+       "mean": 0.4,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_3": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_3": {
+       "mean": 0.5778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_3": {
+       "mean": 0.7333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_3": {
+       "mean": 0.5019,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_5": {
+       "mean": 0.1867,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_5": {
+       "mean": 0.7111,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_5": {
+       "mean": 0.8667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_5": {
+       "mean": 0.5564,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_10": {
+       "mean": 0.1267,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_10": {
+       "mean": 0.9111,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_10": {
+       "mean": 0.9333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_10": {
+       "mean": 0.6309,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "latency_ms": {
+       "mean": 32.08,
+       "n": 15,
+       "not_applicable": 0
+      }
+     },
+     "hybrid": {
+      "mrr": {
+       "mean": 0.5263,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_1": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_1": {
+       "mean": 0.2,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_1": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_1": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_3": {
+       "mean": 0.2444,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_3": {
+       "mean": 0.5556,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_3": {
+       "mean": 0.7333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_3": {
+       "mean": 0.4459,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_5": {
+       "mean": 0.1867,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_5": {
+       "mean": 0.7111,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_5": {
+       "mean": 0.8667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_5": {
+       "mean": 0.5139,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_10": {
+       "mean": 0.1267,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_10": {
+       "mean": 0.9111,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_10": {
+       "mean": 0.9333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_10": {
+       "mean": 0.587,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "latency_ms": {
+       "mean": 33.2333,
+       "n": 15,
+       "not_applicable": 0
+      }
+     },
+     "hybrid_reranked": {
+      "mrr": {
+       "mean": 0.6633,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_1": {
+       "mean": 0.4,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_3": {
+       "mean": 0.2889,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_3": {
+       "mean": 0.6889,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_3": {
+       "mean": 0.8667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_3": {
+       "mean": 0.5864,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_5": {
+       "mean": 0.2267,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_5": {
+       "mean": 0.8778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_5": {
+       "mean": 1.0,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_5": {
+       "mean": 0.6702,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_10": {
+       "mean": 0.1333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_10": {
+       "mean": 0.9778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_10": {
+       "mean": 1.0,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_10": {
+       "mean": 0.7095,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "latency_ms": {
+       "mean": 48.1,
+       "n": 15,
+       "not_applicable": 0
+      }
+     }
+    },
+    "answers": {
+     "answer_correctness": {
+      "mean": 0.6154,
+      "n": 65,
+      "not_applicable": 0
+     },
+     "grounded_correctness": {
+      "mean": 0.6,
+      "n": 65,
+      "not_applicable": 0
+     },
+     "citation_accuracy": {
+      "mean": 0.9444,
+      "n": 48,
+      "not_applicable": 17
+     },
+     "citation_completeness": {
+      "mean": 0.9479,
+      "n": 48,
+      "not_applicable": 17
+     },
+     "groundedness": {
+      "mean": 0.9804,
+      "n": 45,
+      "not_applicable": 20
+     },
+     "unanswerable_detection": {
+      "mean": 0.9091,
+      "n": 11,
+      "not_applicable": 0
+     },
+     "answer_latency_ms": {
+      "mean": 70.5253,
+      "n": 79,
+      "not_applicable": 0
+     }
+    },
+    "failures": {
+     "ok": 51,
+     "answer_generation_failure": 26,
+     "citation_failure": 1,
+     "retrieval_failure": 1
+    },
+    "by_group": {
+     "dataset=dev_arabic_literary": {
+      "items": 24,
+      "answer_correctness": {
+       "mean": 0.6667,
+       "n": 18,
+       "not_applicable": 0
+      },
+      "grounded_correctness": {
+       "mean": 0.6111,
+       "n": 18,
+       "not_applicable": 0
+      },
+      "citation_accuracy": {
+       "mean": 0.8222,
+       "n": 15,
+       "not_applicable": 3
+      },
+      "citation_completeness": {
+       "mean": 0.8333,
+       "n": 15,
+       "not_applicable": 3
+      },
+      "groundedness": {
+       "mean": 0.97,
+       "n": 13,
+       "not_applicable": 5
+      },
+      "unanswerable_detection": {
+       "mean": 1.0,
+       "n": 3,
+       "not_applicable": 0
+      },
+      "answer_latency_ms": {
+       "mean": 113.1958,
+       "n": 24,
+       "not_applicable": 0
+      }
+     },
+     "dataset=dev_informational_ar_en": {
+      "items": 11,
+      "answer_correctness": {
+       "mean": 0.8889,
+       "n": 9,
+       "not_applicable": 0
+      },
+      "grounded_correctness": {
+       "mean": 0.8889,
+       "n": 9,
+       "not_applicable": 0
+      },
+      "citation_accuracy": {
+       "mean": 1.0,
+       "n": 9,
+       "not_applicable": 0
+      },
+      "citation_completeness": {
+       "mean": 1.0,
+       "n": 9,
+       "not_applicable": 0
+      },
+      "groundedness": {
+       "mean": 1.0,
+       "n": 8,
+       "not_applicable": 1
+      },
+      "unanswerable_detection": {
+       "mean": 1.0,
+       "n": 2,
+       "not_applicable": 0
+      },
+      "answer_latency_ms": {
+       "mean": 39.0727,
+       "n": 11,
+       "not_applicable": 0
+      }
+     },
+     "dataset=heldout_ar_educational": {
+      "items": 7,
+      "answer_correctness": {
+       "mean": 0.5,
+       "n": 6,
+       "not_applicable": 0
+      },
+      "grounded_correctness": {
+       "mean": 0.5,
+       "n": 6,
+       "not_applicable": 0
+      },
+      "citation_accuracy": {
+       "mean": 1.0,
+       "n": 4,
+       "not_applicable": 2
+      },
+      "citation_completeness": {
+       "mean": 1.0,
+       "n": 4,
+       "not_applicable": 2
+      },
+      "groundedness": {
+       "mean": 0.97,
+       "n": 4,
+       "not_applicable": 2
+      },
+      "unanswerable_detection": {
+       "mean": 1.0,
+       "n": 1,
+       "not_applicable": 0
+      },
+      "answer_latency_ms": {
+       "mean": 45.8429,
+       "n": 7,
+       "not_applicable": 0
+      }
+     },
+     "dataset=heldout_ar_scientific": {
+      "items": 8,
+      "answer_correctness": {
+       "mean": 0.4286,
+       "n": 7,
+       "not_applicable": 0
+      },
+      "grounded_correctness": {
+       "mean": 0.4286,
+       "n": 7,
+       "not_applicable": 0
+      },
+      "citation_accuracy": {
+       "mean": 1.0,
+       "n": 3,
+       "not_applicable": 4
+      },
+      "citation_completeness": {
+       "mean": 1.0,
+       "n": 3,
+       "not_applicable": 4
+      },
+      "groundedness": {
+       "mean": 1.0,
+       "n": 3,
+       "not_applicable": 4
+      },
+      "unanswerable_detection": {
+       "mean": 1.0,
+       "n": 1,
+       "not_applicable": 0
+      },
+      "answer_latency_ms": {
+       "mean": 48.4125,
+       "n": 8,
+       "not_applicable": 0
+      }
+     },
+     "dataset=heldout_ar_technical": {
+      "items": 7,
+      "answer_correctness": {
+       "mean": 0.8333,
+       "n": 6,
+       "not_applicable": 0
+      },
+      "grounded_correctness": {
+       "mean": 0.8333,
+       "n": 6,
+       "not_applicable": 0
+      },
+      "citation_accuracy": {
+       "mean": 1.0,
+       "n": 5,
+       "not_applicable": 1
+      },
+      "citation_completeness": {
+       "mean": 1.0,
+       "n": 5,
+       "not_applicable": 1
+      },
+      "groundedness": {
+       "mean": 1.0,
+       "n": 5,
+       "not_applicable": 1
+      },
+      "unanswerable_detection": {
+       "mean": 1.0,
+       "n": 1,
+       "not_applicable": 0
+      },
+      "answer_latency_ms": {
+       "mean": 53.1857,
+       "n": 7,
+       "not_applicable": 0
+      }
+     },
+     "dataset=heldout_ar_vocalized": {
+      "items": 7,
+      "answer_correctness": {
+       "mean": 0.5,
+       "n": 6,
+       "not_applicable": 0
+      },
+      "grounded_correctness": {
+       "mean": 0.5,
+       "n": 6,
+       "not_applicable": 0
+      },
+      "citation_accuracy": {
+       "mean": 1.0,
+       "n": 4,
+       "not_applicable": 2
+      },
+      "citation_completeness": {
+       "mean": 1.0,
+       "n": 4,
+       "not_applicable": 2
+      },
+      "groundedness": {
+       "mean": 0.9375,
+       "n": 4,
+       "not_applicable": 2
+      },
+      "unanswerable_detection": {
+       "mean": 0.0,
+       "n": 1,
+       "not_applicable": 0
+      },
+      "answer_latency_ms": {
+       "mean": 65.8286,
+       "n": 7,
+       "not_applicable": 0
+      }
+     },
+     "dataset=heldout_en_policy": {
+      "items": 8,
+      "answer_correctness": {
+       "mean": 0.5714,
+       "n": 7,
+       "not_applicable": 0
+      },
+      "grounded_correctness": {
+       "mean": 0.5714,
+       "n": 7,
+       "not_applicable": 0
+      },
+      "citation_accuracy": {
+       "mean": 1.0,
+       "n": 4,
+       "not_applicable": 3
+      },
+      "citation_completeness": {
+       "mean": 1.0,
+       "n": 4,
+       "not_applicable": 3
+      },
+      "groundedness": {
+       "mean": 0.976,
+       "n": 5,
+       "not_applicable": 2
+      },
+      "unanswerable_detection": {
+       "mean": 1.0,
+       "n": 1,
+       "not_applicable": 0
+      },
+      "answer_latency_ms": {
+       "mean": 52.575,
+       "n": 8,
+       "not_applicable": 0
+      }
+     },
+     "dataset=heldout_mixed_ar_en": {
+      "items": 7,
+      "answer_correctness": {
+       "mean": 0.3333,
+       "n": 6,
+       "not_applicable": 0
+      },
+      "grounded_correctness": {
+       "mean": 0.3333,
+       "n": 6,
+       "not_applicable": 0
+      },
+      "citation_accuracy": {
+       "mean": 1.0,
+       "n": 4,
+       "not_applicable": 2
+      },
+      "citation_completeness": {
+       "mean": 1.0,
+       "n": 4,
+       "not_applicable": 2
+      },
+      "groundedness": {
+       "mean": 1.0,
+       "n": 3,
+       "not_applicable": 3
+      },
+      "unanswerable_detection": {
+       "mean": 1.0,
+       "n": 1,
+       "not_applicable": 0
+      },
+      "answer_latency_ms": {
+       "mean": 66.1571,
+       "n": 7,
+       "not_applicable": 0
+      }
+     },
+     "split=development": {
+      "items": 35,
+      "answer_correctness": {
+       "mean": 0.7407,
+       "n": 27,
+       "not_applicable": 0
+      },
+      "grounded_correctness": {
+       "mean": 0.7037,
+       "n": 27,
+       "not_applicable": 0
+      },
+      "citation_accuracy": {
+       "mean": 0.8889,
+       "n": 24,
+       "not_applicable": 3
+      },
+      "citation_completeness": {
+       "mean": 0.8958,
+       "n": 24,
+       "not_applicable": 3
+      },
+      "groundedness": {
+       "mean": 0.9814,
+       "n": 21,
+       "not_applicable": 6
+      },
+      "unanswerable_detection": {
+       "mean": 1.0,
+       "n": 5,
+       "not_applicable": 0
+      },
+      "answer_latency_ms": {
+       "mean": 89.9,
+       "n": 35,
+       "not_applicable": 0
+      }
+     },
+     "split=held_out": {
+      "items": 44,
+      "answer_correctness": {
+       "mean": 0.5263,
+       "n": 38,
+       "not_applicable": 0
+      },
+      "grounded_correctness": {
+       "mean": 0.5263,
+       "n": 38,
+       "not_applicable": 0
+      },
+      "citation_accuracy": {
+       "mean": 1.0,
+       "n": 24,
+       "not_applicable": 14
+      },
+      "citation_completeness": {
+       "mean": 1.0,
+       "n": 24,
+       "not_applicable": 14
+      },
+      "groundedness": {
+       "mean": 0.9796,
+       "n": 24,
+       "not_applicable": 14
+      },
+      "unanswerable_detection": {
+       "mean": 0.8333,
+       "n": 6,
+       "not_applicable": 0
+      },
+      "answer_latency_ms": {
+       "mean": 55.1136,
+       "n": 44,
+       "not_applicable": 0
+      }
+     },
+     "language=ar": {
+      "items": 58,
+      "answer_correctness": {
+       "mean": 0.6522,
+       "n": 46,
+       "not_applicable": 0
+      },
+      "grounded_correctness": {
+       "mean": 0.6304,
+       "n": 46,
+       "not_applicable": 0
+      },
+      "citation_accuracy": {
+       "mean": 0.9279,
+       "n": 37,
+       "not_applicable": 9
+      },
+      "citation_completeness": {
+       "mean": 0.9324,
+       "n": 37,
+       "not_applicable": 9
+      },
+      "groundedness": {
+       "mean": 0.9812,
+       "n": 33,
+       "not_applicable": 13
+      },
+      "unanswerable_detection": {
+       "mean": 0.8889,
+       "n": 9,
+       "not_applicable": 0
+      },
+      "answer_latency_ms": {
+       "mean": 79.5345,
+       "n": 58,
+       "not_applicable": 0
+      }
+     },
+     "language=ar-colloquial": {
+      "items": 4,
+      "answer_correctness": {
+       "mean": 0.0,
+       "n": 4,
+       "not_applicable": 0
+      },
+      "grounded_correctness": {
+       "mean": 0.0,
+       "n": 4,
+       "not_applicable": 0
+      },
+      "citation_accuracy": {
+       "mean": null,
+       "n": 0,
+       "not_applicable": 4
+      },
+      "citation_completeness": {
+       "mean": null,
+       "n": 0,
+       "not_applicable": 4
+      },
+      "groundedness": {
+       "mean": 0.86,
+       "n": 1,
+       "not_applicable": 3
+      },
+      "unanswerable_detection": {
+       "mean": null,
+       "n": 0,
+       "not_applicable": 0
+      },
+      "answer_latency_ms": {
+       "mean": 35.25,
+       "n": 4,
+       "not_applicable": 0
+      }
+     },
+     "language=en": {
+      "items": 17,
+      "answer_correctness": {
+       "mean": 0.6667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "grounded_correctness": {
+       "mean": 0.6667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "citation_accuracy": {
+       "mean": 1.0,
+       "n": 11,
+       "not_applicable": 4
+      },
+      "citation_completeness": {
+       "mean": 1.0,
+       "n": 11,
+       "not_applicable": 4
+      },
+      "groundedness": {
+       "mean": 0.9891,
+       "n": 11,
+       "not_applicable": 4
+      },
+      "unanswerable_detection": {
+       "mean": 1.0,
+       "n": 2,
+       "not_applicable": 0
+      },
+      "answer_latency_ms": {
+       "mean": 48.0882,
+       "n": 17,
+       "not_applicable": 0
+      }
+     }
+    }
+   }
+  }
+ }
+}

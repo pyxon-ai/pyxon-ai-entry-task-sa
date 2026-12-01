@@ -1,0 +1,538 @@
+{
+ "document": "gazelles.pdf",
+ "chunks": 87,
+ "runs": [
+  {
+   "config": "p=1",
+   "wall_s": 86.58,
+   "outcome": {
+    "status": "complete",
+    "concepts": 10,
+    "entities": 12,
+    "topics": 6,
+    "questions": 6,
+    "central_idea_support": {
+     "claims": 2,
+     "supported": 2,
+     "ratio": 1.0,
+     "unsupported_claims": [],
+     "evidence_items": 11
+    },
+    "coverage": 1.0,
+    "rejected_items": null
+   },
+   "requests": [
+    {
+     "operation": "section_analysis",
+     "start_s": 0.21,
+     "latency_s": 11.71,
+     "error": null,
+     "prompt_tokens": 9990,
+     "completion_tokens": 1947,
+     "reasoning_tokens": 0,
+     "cached_tokens": 9856,
+     "input_chars": 16483
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 11.93,
+     "latency_s": 12.16,
+     "error": null,
+     "prompt_tokens": 10396,
+     "completion_tokens": 1924,
+     "reasoning_tokens": 0,
+     "cached_tokens": 10240,
+     "input_chars": 17108
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 24.11,
+     "latency_s": 12.63,
+     "error": null,
+     "prompt_tokens": 10215,
+     "completion_tokens": 2123,
+     "reasoning_tokens": 0,
+     "cached_tokens": 10112,
+     "input_chars": 16841
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 36.76,
+     "latency_s": 10.23,
+     "error": null,
+     "prompt_tokens": 9754,
+     "completion_tokens": 1756,
+     "reasoning_tokens": 0,
+     "cached_tokens": 9600,
+     "input_chars": 16116
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 47.01,
+     "latency_s": 15.83,
+     "error": null,
+     "prompt_tokens": 9787,
+     "completion_tokens": 2021,
+     "reasoning_tokens": 0,
+     "cached_tokens": 9600,
+     "input_chars": 16330
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 62.86,
+     "latency_s": 11.5,
+     "error": null,
+     "prompt_tokens": 7628,
+     "completion_tokens": 1917,
+     "reasoning_tokens": 0,
+     "cached_tokens": 7424,
+     "input_chars": 13491
+    },
+    {
+     "operation": "document_merge",
+     "start_s": 74.39,
+     "latency_s": 12.18,
+     "error": null,
+     "prompt_tokens": 7426,
+     "completion_tokens": 2078,
+     "reasoning_tokens": 0,
+     "cached_tokens": 0,
+     "input_chars": 19912
+    }
+   ],
+   "totals": {
+    "prompt_tokens": 65196,
+    "completion_tokens": 13766,
+    "reasoning_tokens": 0,
+    "cached_tokens": 56832
+   }
+  },
+  {
+   "config": "p=2",
+   "wall_s": 47.22,
+   "outcome": {
+    "status": "complete",
+    "concepts": 10,
+    "entities": 12,
+    "topics": 6,
+    "questions": 6,
+    "central_idea_support": {
+     "claims": 2,
+     "supported": 1,
+     "ratio": 0.5,
+     "unsupported_claims": [
+      "وتبرز فيها قيمة الإخلاص في مواجهة الغيرة والخداع والطمع."
+     ],
+     "evidence_items": 14
+    },
+    "coverage": 1.0,
+    "rejected_items": null
+   },
+   "requests": [
+    {
+     "operation": "section_analysis",
+     "start_s": 0.22,
+     "latency_s": 9.99,
+     "error": null,
+     "prompt_tokens": 9990,
+     "completion_tokens": 1455,
+     "reasoning_tokens": 0,
+     "cached_tokens": 9856,
+     "input_chars": 16483
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 0.22,
+     "latency_s": 11.32,
+     "error": null,
+     "prompt_tokens": 10396,
+     "completion_tokens": 1929,
+     "reasoning_tokens": 0,
+     "cached_tokens": 10240,
+     "input_chars": 17108
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 10.21,
+     "latency_s": 12.13,
+     "error": null,
+     "prompt_tokens": 10215,
+     "completion_tokens": 2004,
+     "reasoning_tokens": 0,
+     "cached_tokens": 10112,
+     "input_chars": 16841
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 11.56,
+     "latency_s": 12.05,
+     "error": null,
+     "prompt_tokens": 9754,
+     "completion_tokens": 2072,
+     "reasoning_tokens": 0,
+     "cached_tokens": 9600,
+     "input_chars": 16116
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 22.36,
+     "latency_s": 12.6,
+     "error": null,
+     "prompt_tokens": 9787,
+     "completion_tokens": 1969,
+     "reasoning_tokens": 0,
+     "cached_tokens": 9600,
+     "input_chars": 16330
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 23.63,
+     "latency_s": 11.23,
+     "error": null,
+     "prompt_tokens": 7628,
+     "completion_tokens": 1885,
+     "reasoning_tokens": 0,
+     "cached_tokens": 7424,
+     "input_chars": 13491
+    },
+    {
+     "operation": "document_merge",
+     "start_s": 34.98,
+     "latency_s": 12.24,
+     "error": null,
+     "prompt_tokens": 7481,
+     "completion_tokens": 2088,
+     "reasoning_tokens": 0,
+     "cached_tokens": 0,
+     "input_chars": 19950
+    }
+   ],
+   "totals": {
+    "prompt_tokens": 65251,
+    "completion_tokens": 13402,
+    "reasoning_tokens": 0,
+    "cached_tokens": 56832
+   }
+  },
+  {
+   "config": "p=3",
+   "wall_s": 39.67,
+   "outcome": {
+    "status": "partial",
+    "concepts": 10,
+    "entities": 12,
+    "topics": 6,
+    "questions": 6,
+    "central_idea_support": {
+     "claims": 2,
+     "supported": 0,
+     "ratio": 0.0,
+     "unsupported_claims": [
+      "تدور الحكاية حول اختبار الشقراء عبر الخداع والفقد والضياع، ثم نضجها بالصبر والوفاء حتى تنكشف الحقيقة وتتحقق النجاة والعودة إلى الأمان.",
+      "كما تؤكد أن الطمع والتسرع والخداع يقودان إلى الألم، بينما يقود الصبر والصدق والإخلاص إلى الفرج."
+     ],
+     "evidence_items": 14
+    },
+    "coverage": 1.0,
+    "rejected_items": null
+   },
+   "requests": [
+    {
+     "operation": "section_analysis",
+     "start_s": 0.22,
+     "latency_s": 12.07,
+     "error": null,
+     "prompt_tokens": 10396,
+     "completion_tokens": 1979,
+     "reasoning_tokens": 0,
+     "cached_tokens": 10240,
+     "input_chars": 17108
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 0.22,
+     "latency_s": 14.31,
+     "error": null,
+     "prompt_tokens": 9990,
+     "completion_tokens": 2123,
+     "reasoning_tokens": 0,
+     "cached_tokens": 9856,
+     "input_chars": 16483
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 0.24,
+     "latency_s": 12.77,
+     "error": null,
+     "prompt_tokens": 10215,
+     "completion_tokens": 2054,
+     "reasoning_tokens": 0,
+     "cached_tokens": 10112,
+     "input_chars": 16841
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 12.31,
+     "latency_s": 13.02,
+     "error": null,
+     "prompt_tokens": 9754,
+     "completion_tokens": 2097,
+     "reasoning_tokens": 0,
+     "cached_tokens": 9600,
+     "input_chars": 16116
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 13.03,
+     "latency_s": 11.85,
+     "error": null,
+     "prompt_tokens": 9787,
+     "completion_tokens": 2021,
+     "reasoning_tokens": 0,
+     "cached_tokens": 9600,
+     "input_chars": 16330
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 14.54,
+     "latency_s": 12.24,
+     "error": null,
+     "prompt_tokens": 7628,
+     "completion_tokens": 2054,
+     "reasoning_tokens": 0,
+     "cached_tokens": 7424,
+     "input_chars": 13491
+    },
+    {
+     "operation": "document_merge",
+     "start_s": 26.79,
+     "latency_s": 12.87,
+     "error": null,
+     "prompt_tokens": 7707,
+     "completion_tokens": 2220,
+     "reasoning_tokens": 0,
+     "cached_tokens": 0,
+     "input_chars": 20609
+    }
+   ],
+   "totals": {
+    "prompt_tokens": 65477,
+    "completion_tokens": 14548,
+    "reasoning_tokens": 0,
+    "cached_tokens": 56832
+   }
+  },
+  {
+   "config": "p=4",
+   "wall_s": 39.56,
+   "outcome": {
+    "status": "complete",
+    "concepts": 10,
+    "entities": 12,
+    "topics": 6,
+    "questions": 6,
+    "central_idea_support": {
+     "claims": 2,
+     "supported": 1,
+     "ratio": 0.5,
+     "unsupported_claims": [
+      "تُقدّم الوثيقة حكايةً عن أميرة تواجه الغيرة والخداع والضياع، لكنها تنجو بالصبر والوفاء حتى ينكشف السحر وتتحقق النهاية السعيدة."
+     ],
+     "evidence_items": 12
+    },
+    "coverage": 1.0,
+    "rejected_items": null
+   },
+   "requests": [
+    {
+     "operation": "section_analysis",
+     "start_s": 0.38,
+     "latency_s": 11.36,
+     "error": null,
+     "prompt_tokens": 10396,
+     "completion_tokens": 1878,
+     "reasoning_tokens": 0,
+     "cached_tokens": 10240,
+     "input_chars": 17108
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 0.38,
+     "latency_s": 13.66,
+     "error": null,
+     "prompt_tokens": 9990,
+     "completion_tokens": 1629,
+     "reasoning_tokens": 0,
+     "cached_tokens": 9856,
+     "input_chars": 16483
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 0.45,
+     "latency_s": 12.77,
+     "error": null,
+     "prompt_tokens": 10215,
+     "completion_tokens": 1965,
+     "reasoning_tokens": 0,
+     "cached_tokens": 10112,
+     "input_chars": 16841
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 0.48,
+     "latency_s": 11.74,
+     "error": null,
+     "prompt_tokens": 9754,
+     "completion_tokens": 1990,
+     "reasoning_tokens": 0,
+     "cached_tokens": 9600,
+     "input_chars": 16116
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 11.76,
+     "latency_s": 13.9,
+     "error": null,
+     "prompt_tokens": 9787,
+     "completion_tokens": 2027,
+     "reasoning_tokens": 0,
+     "cached_tokens": 9600,
+     "input_chars": 16330
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 12.24,
+     "latency_s": 10.5,
+     "error": null,
+     "prompt_tokens": 7628,
+     "completion_tokens": 1787,
+     "reasoning_tokens": 0,
+     "cached_tokens": 7424,
+     "input_chars": 13491
+    },
+    {
+     "operation": "document_merge",
+     "start_s": 25.71,
+     "latency_s": 13.85,
+     "error": null,
+     "prompt_tokens": 7474,
+     "completion_tokens": 2169,
+     "reasoning_tokens": 0,
+     "cached_tokens": 0,
+     "input_chars": 19835
+    }
+   ],
+   "totals": {
+    "prompt_tokens": 65244,
+    "completion_tokens": 13445,
+    "reasoning_tokens": 0,
+    "cached_tokens": 56832
+   }
+  },
+  {
+   "config": "p=6",
+   "wall_s": 26.72,
+   "outcome": {
+    "status": "complete",
+    "concepts": 10,
+    "entities": 12,
+    "topics": 6,
+    "questions": 6,
+    "central_idea_support": {
+     "claims": 2,
+     "supported": 2,
+     "ratio": 1.0,
+     "unsupported_claims": [],
+     "evidence_items": 12
+    },
+    "coverage": 1.0,
+    "rejected_items": null
+   },
+   "requests": [
+    {
+     "operation": "section_analysis",
+     "start_s": 0.2,
+     "latency_s": 12.68,
+     "error": null,
+     "prompt_tokens": 9990,
+     "completion_tokens": 1999,
+     "reasoning_tokens": 0,
+     "cached_tokens": 9856,
+     "input_chars": 16483
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 0.21,
+     "latency_s": 11.84,
+     "error": null,
+     "prompt_tokens": 10396,
+     "completion_tokens": 1631,
+     "reasoning_tokens": 0,
+     "cached_tokens": 10240,
+     "input_chars": 17108
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 0.22,
+     "latency_s": 12.54,
+     "error": null,
+     "prompt_tokens": 10215,
+     "completion_tokens": 1952,
+     "reasoning_tokens": 0,
+     "cached_tokens": 10112,
+     "input_chars": 16841
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 0.27,
+     "latency_s": 13.93,
+     "error": null,
+     "prompt_tokens": 9754,
+     "completion_tokens": 2134,
+     "reasoning_tokens": 0,
+     "cached_tokens": 9600,
+     "input_chars": 16116
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 0.3,
+     "latency_s": 11.59,
+     "error": null,
+     "prompt_tokens": 9787,
+     "completion_tokens": 1892,
+     "reasoning_tokens": 0,
+     "cached_tokens": 9600,
+     "input_chars": 16330
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 0.34,
+     "latency_s": 10.83,
+     "error": null,
+     "prompt_tokens": 7628,
+     "completion_tokens": 1709,
+     "reasoning_tokens": 0,
+     "cached_tokens": 7424,
+     "input_chars": 13491
+    },
+    {
+     "operation": "document_merge",
+     "start_s": 14.23,
+     "latency_s": 12.48,
+     "error": null,
+     "prompt_tokens": 7637,
+     "completion_tokens": 2120,
+     "reasoning_tokens": 0,
+     "cached_tokens": 0,
+     "input_chars": 20303
+    }
+   ],
+   "totals": {
+    "prompt_tokens": 65407,
+    "completion_tokens": 13437,
+    "reasoning_tokens": 0,
+    "cached_tokens": 56832
+   }
+  }
+ ]
+}

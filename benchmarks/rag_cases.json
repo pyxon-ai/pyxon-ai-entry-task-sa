@@ -1,0 +1,481 @@
+[
+  {
+    "id": "king_entity_peter",
+    "document_name": "الْمَلِكُ_النَّجَّارُ.pdf",
+    "query": "من هو بطرس الأكبر؟",
+    "category": "entity",
+    "language": "ar",
+    "relevant_terms": [
+      "أعظم قياصرة الروس",
+      "قيصر روسيا العظيم"
+    ],
+    "answer_terms": [
+      "أعظم قياصرة الروس",
+      "نهض بروسيا"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "king_causal_holland",
+    "document_name": "الْمَلِكُ_النَّجَّارُ.pdf",
+    "query": "لماذا ذهب بطرس إلى هولندا؟",
+    "category": "causal",
+    "language": "ar",
+    "relevant_terms": [
+      "لأتعلم صناعة السفن",
+      "ليتعلم فن بناء السفن"
+    ],
+    "answer_terms": [
+      "صناعة السفن",
+      "بناء السفن"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "king_relationship_mikhail",
+    "document_name": "الْمَلِكُ_النَّجَّارُ.pdf",
+    "query": "ما علاقة ميكائيل ببطرس؟",
+    "category": "relationship",
+    "language": "ar",
+    "relevant_terms": [
+      "صديقي ميكائيل",
+      "رفيقي القديم"
+    ],
+    "answer_terms": [
+      "صديق",
+      "رفيق"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "king_unanswerable_birthplace",
+    "document_name": "الْمَلِكُ_النَّجَّارُ.pdf",
+    "query": "أين ولد بطرس الأكبر؟",
+    "category": "unanswerable",
+    "language": "ar",
+    "relevant_terms": [],
+    "answer_terms": [],
+    "answerable": false
+  },
+  {
+    "id": "forest_factual_wife",
+    "document_name": "غِزْلانُ_الغَابَةِ.pdf",
+    "query": "ما اسم زوجة الملك حب الرمان؟",
+    "category": "factual",
+    "language": "ar",
+    "relevant_terms": [
+      "الملكة لؤلؤة",
+      "زوجه الملكة لؤلؤة"
+    ],
+    "answer_terms": [
+      "لؤلؤة"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "forest_causal_remarriage",
+    "document_name": "غِزْلانُ_الغَابَةِ.pdf",
+    "query": "لماذا وافق الملك حب الرمان على الزواج مرة أخرى؟",
+    "category": "causal",
+    "language": "ar",
+    "relevant_terms": [
+      "نزولا على إرادة شعبه",
+      "تحقيقا لرغبته"
+    ],
+    "answer_terms": [
+      "إرادة شعبه",
+      "رغبة شعبه"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "rabbit_factual_crop",
+    "document_name": "الْأَرْنَبُ_الذَكِيُّ.pdf",
+    "query": "ماذا كان يزرع الذئب في حديقته؟",
+    "category": "factual",
+    "language": "ar",
+    "relevant_terms": [
+      "كثيرا من الكرنب",
+      "الكرنب اللذيذ"
+    ],
+    "answer_terms": [
+      "الكرنب"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "rabbit_causal_tracks",
+    "document_name": "الْأَرْنَبُ_الذَكِيُّ.pdf",
+    "query": "كيف عرف الذئب أن الأرنب دخل الحديقة؟",
+    "category": "causal",
+    "language": "ar",
+    "relevant_terms": [
+      "آثار أقدام الأرنب"
+    ],
+    "answer_terms": [
+      "آثار",
+      "أقدام"
+    ],
+    "answer_match": "all",
+    "answerable": true
+  },
+  {
+    "id": "rabbit_unanswerable_father",
+    "document_name": "الْأَرْنَبُ_الذَكِيُّ.pdf",
+    "query": "ما اسم والد الأرنب؟",
+    "category": "unanswerable",
+    "language": "ar",
+    "relevant_terms": [],
+    "answer_terms": [],
+    "answerable": false
+  },
+  {
+    "id": "unseen_ar_entity_lead",
+    "document_name": "eval_unseen_ar.txt",
+    "query": "من يقود مبادرة مرصد المياه؟",
+    "category": "entity",
+    "language": "ar",
+    "relevant_terms": [
+      "الدكتورة سلمى الراشد"
+    ],
+    "answer_terms": [
+      "سلمى الراشد"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "unseen_ar_causal_start",
+    "document_name": "eval_unseen_ar.txt",
+    "query": "لماذا بدأ مشروع مرصد المياه؟",
+    "category": "causal",
+    "language": "ar",
+    "relevant_terms": [
+      "انخفاض مخزون الخزان الرئيسي"
+    ],
+    "answer_terms": [
+      "انخفاض",
+      "مخزون"
+    ],
+    "answer_match": "all",
+    "answerable": true
+  },
+  {
+    "id": "unseen_ar_relationship_omar",
+    "document_name": "eval_unseen_ar.txt",
+    "query": "ما علاقة عمر السالم بالدكتورة سلمى؟",
+    "category": "relationship",
+    "language": "ar",
+    "relevant_terms": [
+      "تراجع الدكتورة سلمى التقارير الأسبوعية مع المهندس عمر السالم"
+    ],
+    "answer_terms": [
+      "صيانة الحساسات",
+      "التقارير الأسبوعية"
+    ],
+    "answer_match": "all",
+    "answerable": true
+  },
+  {
+    "id": "unseen_ar_unanswerable_cost",
+    "document_name": "eval_unseen_ar.txt",
+    "query": "كم بلغت تكلفة مشروع مرصد المياه؟",
+    "category": "unanswerable",
+    "language": "ar",
+    "relevant_terms": [],
+    "answer_terms": [],
+    "answerable": false
+  },
+  {
+    "id": "unseen_en_factual_install",
+    "document_name": "eval_unseen_en.txt",
+    "query": "When was the Aurora-7 telescope installed?",
+    "category": "factual",
+    "language": "en",
+    "relevant_terms": [
+      "March 2023"
+    ],
+    "answer_terms": [
+      "March 2023"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "unseen_en_causal_purpose",
+    "document_name": "eval_unseen_en.txt",
+    "query": "Why was the Aurora-7 telescope installed?",
+    "category": "causal",
+    "language": "en",
+    "relevant_terms": [
+      "track near-Earth asteroids"
+    ],
+    "answer_terms": [
+      "near-Earth asteroids"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "unseen_en_relationship_roles",
+    "document_name": "eval_unseen_en.txt",
+    "query": "How do Maya Chen and Daniel Brooks work together?",
+    "category": "relationship",
+    "language": "en",
+    "relevant_terms": [
+      "Daniel calibrates",
+      "Maya reviews"
+    ],
+    "answer_terms": [
+      "calibrates",
+      "reviews"
+    ],
+    "answer_match": "all",
+    "answerable": true
+  },
+  {
+    "id": "unseen_en_unanswerable_price",
+    "document_name": "eval_unseen_en.txt",
+    "query": "What was the purchase price of Aurora-7?",
+    "category": "unanswerable",
+    "language": "en",
+    "relevant_terms": [],
+    "answer_terms": [],
+    "answerable": false
+  },
+  {
+    "id": "rabbit_who",
+    "document_name": "الْأَرْنَبُ_الذَكِيُّ.pdf",
+    "query": "من هو الأرنب في القصة؟",
+    "category": "entity_description",
+    "language": "ar",
+    "relevant_terms": [
+      "جاره الأرنب",
+      "حيلة الأرنب",
+      "الأرنب الجريء"
+    ],
+    "answer_terms": [
+      "جار",
+      "حيلة",
+      "ذكي"
+    ],
+    "answerable": true,
+    "requires_synthesis": true,
+    "forbidden_terms": [
+      "يعدو إلى بيته",
+      "لطمتك"
+    ]
+  },
+  {
+    "id": "rabbit_meaning",
+    "document_name": "الْأَرْنَبُ_الذَكِيُّ.pdf",
+    "query": "ما المقصود بالأرنب كما ورد في المستند؟",
+    "category": "entity_description",
+    "language": "ar",
+    "relevant_terms": [
+      "جاره الأرنب",
+      "حيلة الأرنب",
+      "الأرنب الجريء"
+    ],
+    "answer_terms": [
+      "جار",
+      "حيلة",
+      "ذكي"
+    ],
+    "answerable": true,
+    "requires_synthesis": true,
+    "forbidden_terms": [
+      "لطمتك",
+      "التزقت"
+    ]
+  },
+  {
+    "id": "rabbit_revenge",
+    "document_name": "الْأَرْنَبُ_الذَكِيُّ.pdf",
+    "query": "لماذا أراد الذئب الانتقام من الأرنب؟",
+    "category": "causal",
+    "language": "ar",
+    "relevant_terms": [
+      "هو الذي دخل حديقته",
+      "اجترأ على دخول حديقته"
+    ],
+    "answer_terms": [
+      "دخل حديقته",
+      "أكل",
+      "اجترأ"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "rabbit_escape",
+    "document_name": "الْأَرْنَبُ_الذَكِيُّ.pdf",
+    "query": "كيف تمكن الأرنب من النجاة؟",
+    "category": "process",
+    "language": "ar",
+    "relevant_terms": [
+      "انخدع الذئب بحيلة الأرنب"
+    ],
+    "answer_terms": [
+      "الشوك"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "rabbit_wolf_return",
+    "document_name": "الْأَرْنَبُ_الذَكِيُّ.pdf",
+    "query": "لماذا عاد الذئب إلى حديقته؟",
+    "category": "causal",
+    "language": "ar",
+    "relevant_terms": [
+      "ليتعهد ما فيها من الكرنب"
+    ],
+    "answer_terms": [
+      "ليتعهد"
+    ],
+    "answerable": true,
+    "forbidden_terms": [
+      "عاد الأرنب"
+    ]
+  },
+  {
+    "id": "rabbit_summary",
+    "document_name": "الْأَرْنَبُ_الذَكِيُّ.pdf",
+    "query": "لخّص القصة.",
+    "category": "summary",
+    "language": "ar",
+    "relevant_terms": [],
+    "answer_terms": [
+      "الكرنب",
+      "الشوك"
+    ],
+    "answer_match": "all",
+    "answerable": true
+  },
+  {
+    "id": "rabbit_central_idea",
+    "document_name": "الْأَرْنَبُ_الذَكِيُّ.pdf",
+    "query": "ما الفكرة المحورية للقصة؟",
+    "category": "central_idea",
+    "language": "ar",
+    "relevant_terms": [],
+    "answer_terms": [
+      "حيلة",
+      "ذكاء",
+      "دهاء",
+      "فطنة",
+      "عاقبة",
+      "الذكي"
+    ],
+    "answerable": true,
+    "requires_synthesis": true
+  },
+  {
+    "id": "rabbit_unanswerable_age",
+    "document_name": "الْأَرْنَبُ_الذَكِيُّ.pdf",
+    "query": "كم يبلغ عمر الأرنب؟",
+    "category": "unanswerable",
+    "language": "ar",
+    "relevant_terms": [],
+    "answer_terms": [],
+    "answerable": false
+  },
+  {
+    "id": "unseen_ar_who_omar",
+    "document_name": "eval_unseen_ar.txt",
+    "query": "من هو عمر السالم؟",
+    "category": "entity_description",
+    "language": "ar",
+    "relevant_terms": [
+      "المسؤول عن صيانة الحساسات"
+    ],
+    "answer_terms": [
+      "صيانة الحساسات"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "unseen_ar_meaning_initiative",
+    "document_name": "eval_unseen_ar.txt",
+    "query": "ما المقصود بمرصد المياه؟",
+    "category": "entity_description",
+    "language": "ar",
+    "relevant_terms": [
+      "لمراقبة استهلاك المياه"
+    ],
+    "answer_terms": [
+      "مراقبة استهلاك المياه"
+    ],
+    "answerable": true,
+    "requires_synthesis": true
+  },
+  {
+    "id": "unseen_ar_causal_sensors",
+    "document_name": "eval_unseen_ar.txt",
+    "query": "لماذا ثبت الفريق اثني عشر حساسا؟",
+    "category": "causal",
+    "language": "ar",
+    "relevant_terms": [
+      "انخفاض مخزون الخزان الرئيسي"
+    ],
+    "answer_terms": [
+      "انخفاض"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "unseen_en_who_daniel",
+    "document_name": "eval_unseen_en.txt",
+    "query": "Who is Daniel Brooks?",
+    "category": "entity_description",
+    "language": "en",
+    "relevant_terms": [
+      "operations engineer Daniel Brooks"
+    ],
+    "answer_terms": [
+      "operations engineer",
+      "calibrates"
+    ],
+    "answerable": true,
+    "requires_synthesis": true
+  },
+  {
+    "id": "unseen_en_frequency",
+    "document_name": "eval_unseen_en.txt",
+    "query": "How often does the telescope capture an image?",
+    "category": "quantity",
+    "language": "en",
+    "relevant_terms": [
+      "every forty seconds"
+    ],
+    "answer_terms": [
+      "forty seconds"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "unseen_en_storage",
+    "document_name": "eval_unseen_en.txt",
+    "query": "Where are raw images kept?",
+    "category": "location",
+    "language": "en",
+    "relevant_terms": [
+      "object storage"
+    ],
+    "answer_terms": [
+      "object storage"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "unseen_en_main_idea",
+    "document_name": "eval_unseen_en.txt",
+    "query": "What is the main idea of the document?",
+    "category": "central_idea",
+    "language": "en",
+    "relevant_terms": [],
+    "answer_terms": [
+      "asteroid",
+      "Aurora-7",
+      "telescope"
+    ],
+    "answerable": true,
+    "requires_synthesis": true
+  }
+]

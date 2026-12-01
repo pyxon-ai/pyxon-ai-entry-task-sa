@@ -1,0 +1,23 @@
+{
+ "legacy_stored_display_text": {
+  "pages": 154,
+  "flagged": 154,
+  "median_score": 0.283,
+  "min_score": 0.0,
+  "max_score": 0.656
+ },
+ "raw_pymupdf_get_text": {
+  "pages": 164,
+  "flagged": 164,
+  "median_score": 0.316,
+  "min_score": 0.0,
+  "max_score": 0.837
+ },
+ "glyph_layout": {
+  "pages": 164,
+  "flagged": 0,
+  "median_score": 1.0,
+  "min_score": 0.871,
+  "max_score": 1.0
+ }
+}

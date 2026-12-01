@@ -1,0 +1,111 @@
+{
+ "document": "gazelles.pdf",
+ "chunks": 87,
+ "runs": [
+  {
+   "config": "p=6,effort=low",
+   "wall_s": 32.4,
+   "outcome": {
+    "status": "complete",
+    "concepts": 10,
+    "entities": 12,
+    "topics": 6,
+    "questions": 6,
+    "central_idea_support": {
+     "claims": 2,
+     "supported": 2,
+     "ratio": 1.0,
+     "unsupported_claims": [],
+     "evidence_items": 14
+    },
+    "coverage": 1.0,
+    "rejected_items": null
+   },
+   "requests": [
+    {
+     "operation": "section_analysis",
+     "start_s": 0.21,
+     "latency_s": 14.13,
+     "error": null,
+     "prompt_tokens": 9990,
+     "completion_tokens": 2138,
+     "reasoning_tokens": 7,
+     "cached_tokens": 0,
+     "input_chars": 16483
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 0.21,
+     "latency_s": 14.15,
+     "error": null,
+     "prompt_tokens": 10396,
+     "completion_tokens": 2077,
+     "reasoning_tokens": 62,
+     "cached_tokens": 0,
+     "input_chars": 17108
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 0.22,
+     "latency_s": 12.3,
+     "error": null,
+     "prompt_tokens": 7628,
+     "completion_tokens": 1801,
+     "reasoning_tokens": 22,
+     "cached_tokens": 0,
+     "input_chars": 13491
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 0.22,
+     "latency_s": 12.83,
+     "error": null,
+     "prompt_tokens": 9787,
+     "completion_tokens": 1912,
+     "reasoning_tokens": 26,
+     "cached_tokens": 0,
+     "input_chars": 16330
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 0.22,
+     "latency_s": 13.11,
+     "error": null,
+     "prompt_tokens": 10215,
+     "completion_tokens": 2004,
+     "reasoning_tokens": 19,
+     "cached_tokens": 0,
+     "input_chars": 16841
+    },
+    {
+     "operation": "section_analysis",
+     "start_s": 0.22,
+     "latency_s": 13.12,
+     "error": null,
+     "prompt_tokens": 9754,
+     "completion_tokens": 1953,
+     "reasoning_tokens": 4,
+     "cached_tokens": 0,
+     "input_chars": 16116
+    },
+    {
+     "operation": "document_merge",
+     "start_s": 14.38,
+     "latency_s": 18.02,
+     "error": null,
+     "prompt_tokens": 7337,
+     "completion_tokens": 2932,
+     "reasoning_tokens": 106,
+     "cached_tokens": 0,
+     "input_chars": 19516
+    }
+   ],
+   "totals": {
+    "prompt_tokens": 65107,
+    "completion_tokens": 14817,
+    "reasoning_tokens": 246,
+    "cached_tokens": 0
+   }
+  }
+ ]
+}

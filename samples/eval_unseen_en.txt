@@ -1,0 +1,8 @@
+Northbridge Observatory Project Brief
+
+Northbridge Observatory installed the Aurora-7 telescope in March 2023. Dr. Maya Chen leads the project with operations engineer Daniel Brooks.
+
+The telescope was installed to track near-Earth asteroids and measure changes in their brightness. It captures an image every forty seconds during clear nights. Processed measurements are stored in PostgreSQL, while raw images are kept in object storage.
+
+Daniel calibrates the telescope before each observing session, and Maya reviews the resulting reports every Friday. The project does not use Qdrant, and this document does not state the telescope's purchase price.
+

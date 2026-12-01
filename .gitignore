@@ -1,0 +1,16 @@
+.env
+.venv/
+.venv_incomplete/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.py[cod]
+data/*.db
+data/qdrant/
+data/uploads/
+.streamlit/secrets.toml
+streamlit.*.log
+
+data/qdrant.backup-*/

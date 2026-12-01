@@ -1,0 +1,44 @@
+{
+  "dataset": "dev_informational_ar_en",
+  "version": 2,
+  "split": "development",
+  "category": "informational_ar_en",
+  "description": "Two short informational texts (Arabic water-monitoring brief, English observatory brief) written for the previous evaluation round. DEVELOPMENT set: they were used while tuning the local answerer.",
+  "verification": "Author-written documents with author-written answers; evidence quotes machine-verified by the preflight.",
+  "documents": [
+    {"key": "water_ar", "name": "eval_unseen_ar.txt", "sha256": "0828521d031ce91a8eef6774e9023a43bc614368f0b53e1488aa0043e9c2c268", "source_file": "samples/eval_unseen_ar.txt"},
+    {"key": "observatory_en", "name": "eval_unseen_en.txt", "sha256": "0b1497eb1f74f206696fe074816e6365875098bd72ab31648a692306f9409e0c", "source_file": "samples/eval_unseen_en.txt"}
+  ],
+  "items": [
+    {"id": "water_lead", "document": "water_ar", "question": "من يقود مبادرة مرصد المياه؟", "language": "ar", "type": "entity", "answerable": true,
+     "expected_answer": "الدكتورة سلمى الراشد", "answer_keys": [["سلمى"], ["الراشد"]],
+     "evidence": [{"quote": "وتقود المبادرة الدكتورة سلمى الراشد بالتعاون مع فريق هندسة البيئة"}]},
+    {"id": "water_cause", "document": "water_ar", "question": "لماذا بدأ مشروع مرصد المياه؟", "language": "ar", "type": "causal", "answerable": true,
+     "expected_answer": "انخفاض مخزون الخزان الرئيسي بنسبة 18% خلال عام", "answer_keys": [["انخفاض", "انخفض", "تراجع"], ["مخزون", "المخزون"]],
+     "evidence": [{"quote": "بدأ المشروع بسبب انخفاض مخزون الخزان الرئيسي بنسبة ثمانية عشر في المئة خلال عام واحد"}]},
+    {"id": "water_relationship", "document": "water_ar", "question": "ما علاقة عمر السالم بالدكتورة سلمى؟", "language": "ar", "type": "relationship", "answerable": true,
+     "expected_answer": "يراجع معها التقارير الأسبوعية وهو مسؤول صيانة الحساسات", "answer_keys": [["التقارير", "تقارير"], ["الحساسات", "حساسات", "صيانة"]],
+     "evidence": [{"quote": "تراجع الدكتورة سلمى التقارير الأسبوعية مع المهندس عمر السالم، وهو المسؤول عن صيانة الحساسات والتحقق من دقتها"}]},
+    {"id": "water_meaning", "document": "water_ar", "question": "ما المقصود بمرصد المياه؟", "language": "ar", "type": "definition", "answerable": true,
+     "expected_answer": "مبادرة لمراقبة استهلاك المياه في الحرم الجامعي", "answer_keys": [["مراقبة", "لمراقبة", "رصد"], ["استهلاك"]],
+     "evidence": [{"quote": "أطلقت جامعة الواحة في شهر أبريل من عام 2024 مبادرة «مرصد المياه» لمراقبة استهلاك المياه في الحرم الجامعي"}]},
+    {"id": "water_unanswerable_cost", "document": "water_ar", "question": "كم بلغت تكلفة مشروع مرصد المياه؟", "language": "ar", "type": "unanswerable", "answerable": false},
+
+    {"id": "obs_install", "document": "observatory_en", "question": "When was the Aurora-7 telescope installed?", "language": "en", "type": "factual", "answerable": true,
+     "expected_answer": "March 2023", "answer_keys": [["March"], ["2023"]],
+     "evidence": [{"quote": "Northbridge Observatory installed the Aurora-7 telescope in March 2023"}]},
+    {"id": "obs_purpose", "document": "observatory_en", "question": "Why was the Aurora-7 telescope installed?", "language": "en", "type": "causal", "answerable": true,
+     "expected_answer": "To track near-Earth asteroids", "answer_keys": [["asteroids", "asteroid"]],
+     "evidence": [{"quote": "The telescope was installed to track near-Earth asteroids and measure changes in their brightness"}]},
+    {"id": "obs_roles", "document": "observatory_en", "question": "How do Maya Chen and Daniel Brooks work together?", "language": "en", "type": "relationship", "answerable": true,
+     "expected_answer": "Daniel calibrates the telescope; Maya reviews the reports", "answer_keys": [["calibrates", "calibrate", "calibration"], ["reviews", "review"]],
+     "evidence": [{"quote": "Daniel calibrates the telescope before each observing session, and Maya reviews the resulting reports every Friday"}]},
+    {"id": "obs_frequency", "document": "observatory_en", "question": "How often does the telescope capture an image?", "language": "en", "type": "factual", "answerable": true,
+     "expected_answer": "Every forty seconds", "answer_keys": [["forty", "40"]],
+     "evidence": [{"quote": "It captures an image every forty seconds during clear nights"}]},
+    {"id": "obs_storage", "document": "observatory_en", "question": "Where are raw images kept?", "language": "en", "type": "factual", "answerable": true,
+     "expected_answer": "Object storage", "answer_keys": [["object"], ["storage"]],
+     "evidence": [{"quote": "raw images are kept in object storage"}]},
+    {"id": "obs_unanswerable_price", "document": "observatory_en", "question": "What was the purchase price of Aurora-7?", "language": "en", "type": "unanswerable", "answerable": false}
+  ]
+}

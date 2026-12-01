@@ -1,0 +1,67 @@
+{
+ "backend": "cloud",
+ "api_key_configured": true,
+ "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "embedding_dimension": 384,
+ "collection": "document_chunks",
+ "connection_latency_ms": 95.1,
+ "connected": true,
+ "collection_exists": true,
+ "vector_size": 384,
+ "distance": "Cosine",
+ "dimension_match": true,
+ "vector_count": 364,
+ "sql_documents": 7,
+ "sql_chunks": 364,
+ "missing_vectors": 0,
+ "orphaned_vectors": 0,
+ "stale_vectors": 0,
+ "payload_mismatches": 0,
+ "duplicate_payload_chunk_ids": 0,
+ "examples": {
+  "missing": [],
+  "orphaned": [],
+  "stale": [],
+  "mismatched": [],
+  "duplicates": []
+ },
+ "sync_status": "synchronized",
+ "search_test": {
+  "ran": true,
+  "probe_chunk_id": "a2a21212-f38a-5da8-8d95-69d1cc7b736b",
+  "embedding_ms": 116.8,
+  "qdrant_search_ms": 110.8,
+  "hits": [
+   {
+    "chunk_id": "a2a21212-f38a-5da8-8d95-69d1cc7b736b",
+    "score": 1.0,
+    "in_sql": true
+   },
+   {
+    "chunk_id": "129aeee2-07a0-57f6-af33-0eecefd3e4ae",
+    "score": 0.6233,
+    "in_sql": true
+   },
+   {
+    "chunk_id": "b85619f0-4305-54a0-a9fb-1d4253983730",
+    "score": 0.6233,
+    "in_sql": true
+   },
+   {
+    "chunk_id": "dac6b25f-4adb-5b8b-8c91-4426aa184e28",
+    "score": 0.6194,
+    "in_sql": true
+   },
+   {
+    "chunk_id": "bb26a4a7-6024-5e8d-a6e6-6fae1858e8e6",
+    "score": 0.6194,
+    "in_sql": true
+   }
+  ],
+  "all_hits_in_sql": true,
+  "self_retrieved_rank": 1,
+  "probe_point_found": true,
+  "stored_vector_dimension": 384,
+  "passed": true
+ }
+}

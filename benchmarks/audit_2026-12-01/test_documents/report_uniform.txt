@@ -1,0 +1,49 @@
+Weekly Warehouse Report
+
+Week 1: the warehouse shipped 1207 parcels, received 905 parcels and recorded 1 damaged items. Average dispatch time was 31 minutes and staff attendance was 94 percent.
+
+Week 2: the warehouse shipped 1214 parcels, received 910 parcels and recorded 2 damaged items. Average dispatch time was 32 minutes and staff attendance was 93 percent.
+
+Week 3: the warehouse shipped 1221 parcels, received 915 parcels and recorded 3 damaged items. Average dispatch time was 33 minutes and staff attendance was 95 percent.
+
+Week 4: the warehouse shipped 1228 parcels, received 920 parcels and recorded 0 damaged items. Average dispatch time was 34 minutes and staff attendance was 94 percent.
+
+Week 5: the warehouse shipped 1235 parcels, received 925 parcels and recorded 1 damaged items. Average dispatch time was 35 minutes and staff attendance was 93 percent.
+
+Week 6: the warehouse shipped 1242 parcels, received 930 parcels and recorded 2 damaged items. Average dispatch time was 30 minutes and staff attendance was 95 percent.
+
+Week 7: the warehouse shipped 1249 parcels, received 935 parcels and recorded 3 damaged items. Average dispatch time was 31 minutes and staff attendance was 94 percent.
+
+Week 8: the warehouse shipped 1256 parcels, received 940 parcels and recorded 0 damaged items. Average dispatch time was 32 minutes and staff attendance was 93 percent.
+
+Week 9: the warehouse shipped 1263 parcels, received 945 parcels and recorded 1 damaged items. Average dispatch time was 33 minutes and staff attendance was 95 percent.
+
+Week 10: the warehouse shipped 1270 parcels, received 950 parcels and recorded 2 damaged items. Average dispatch time was 34 minutes and staff attendance was 94 percent.
+
+Week 11: the warehouse shipped 1277 parcels, received 955 parcels and recorded 3 damaged items. Average dispatch time was 35 minutes and staff attendance was 93 percent.
+
+Week 12: the warehouse shipped 1284 parcels, received 960 parcels and recorded 0 damaged items. Average dispatch time was 30 minutes and staff attendance was 95 percent.
+
+Week 13: the warehouse shipped 1291 parcels, received 965 parcels and recorded 1 damaged items. Average dispatch time was 31 minutes and staff attendance was 94 percent.
+
+Week 14: the warehouse shipped 1298 parcels, received 970 parcels and recorded 2 damaged items. Average dispatch time was 32 minutes and staff attendance was 93 percent.
+
+Week 15: the warehouse shipped 1305 parcels, received 975 parcels and recorded 3 damaged items. Average dispatch time was 33 minutes and staff attendance was 95 percent.
+
+Week 16: the warehouse shipped 1312 parcels, received 980 parcels and recorded 0 damaged items. Average dispatch time was 34 minutes and staff attendance was 94 percent.
+
+Week 17: the warehouse shipped 1319 parcels, received 985 parcels and recorded 1 damaged items. Average dispatch time was 35 minutes and staff attendance was 93 percent.
+
+Week 18: the warehouse shipped 1326 parcels, received 990 parcels and recorded 2 damaged items. Average dispatch time was 30 minutes and staff attendance was 95 percent.
+
+Week 19: the warehouse shipped 1333 parcels, received 995 parcels and recorded 3 damaged items. Average dispatch time was 31 minutes and staff attendance was 94 percent.
+
+Week 20: the warehouse shipped 1340 parcels, received 1000 parcels and recorded 0 damaged items. Average dispatch time was 32 minutes and staff attendance was 93 percent.
+
+Week 21: the warehouse shipped 1347 parcels, received 1005 parcels and recorded 1 damaged items. Average dispatch time was 33 minutes and staff attendance was 95 percent.
+
+Week 22: the warehouse shipped 1354 parcels, received 1010 parcels and recorded 2 damaged items. Average dispatch time was 34 minutes and staff attendance was 94 percent.
+
+Week 23: the warehouse shipped 1361 parcels, received 1015 parcels and recorded 3 damaged items. Average dispatch time was 35 minutes and staff attendance was 93 percent.
+
+Week 24: the warehouse shipped 1368 parcels, received 1020 parcels and recorded 0 damaged items. Average dispatch time was 30 minutes and staff attendance was 95 percent.

@@ -1,0 +1,149 @@
+{
+ "dataset": "heldout_ar_vocalized",
+ "version": 1,
+ "split": "held_out",
+ "category": "arabic_fully_vocalized",
+ "description": "Fully vocalized short Arabic story (tests diacritic-insensitive retrieval). HELD-OUT: not used for any tuning.",
+ "verification": "Author-written held-out document (written for this benchmark, never used for tuning); evidence quotes machine-verified by the preflight. Not independently human-verified.",
+ "documents": [
+  {
+   "key": "courier",
+   "name": "heldout_ar_vocalized.txt",
+   "sha256": "67da9f3b6dc6d966dfcc16539484419baefd65e51ac61ca8405e663f4288455f",
+   "source_file": "benchmarks/corpus/heldout_ar_vocalized.txt"
+  }
+ ],
+ "items": [
+  {
+   "id": "voc_name",
+   "document": "courier",
+   "question": "ما اسم الساعي؟",
+   "language": "ar",
+   "type": "entity",
+   "answerable": true,
+   "expected_answer": "سالم",
+   "answer_keys": [
+    [
+     "سالم",
+     "سالِمٌ",
+     "سالما"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "ساعٍ اسْمُهُ «سالِمٌ»"
+    }
+   ]
+  },
+  {
+   "id": "voc_frequency",
+   "document": "courier",
+   "question": "كم مرة يحمل الساعي الرسائل في الأسبوع؟",
+   "language": "ar",
+   "type": "factual",
+   "answerable": true,
+   "expected_answer": "مرتين",
+   "answer_keys": [
+    [
+     "مرتين",
+     "مرتان",
+     "2"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "يَحْمِلُ الرَّسائِلَ بَيْنَ القَرْيَةِ والمَدِينَةِ مَرَّتَيْنِ في الأُسْبُوعِ"
+    }
+   ]
+  },
+  {
+   "id": "voc_why_trust",
+   "document": "courier",
+   "question": "لماذا كان الناس يثقون بسالم؟",
+   "language": "ar",
+   "type": "causal",
+   "answerable": true,
+   "expected_answer": "لأنه لم يضيع رسالة قط منذ عشرين سنة",
+   "answer_keys": [
+    [
+     "يضيع",
+     "يضيّع",
+     "يُضَيِّعْ",
+     "ضيع"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "لِأَنَّهُ لَمْ يُضَيِّعْ رِسالَةً قَطُّ مُنْذُ عِشْرِينَ سَنَةً"
+    }
+   ]
+  },
+  {
+   "id": "voc_why_go",
+   "document": "courier",
+   "question": "لماذا رفض سالم البقاء في الخان؟",
+   "language": "ar",
+   "type": "causal",
+   "answerable": true,
+   "expected_answer": "لأن في حقيبته دواء لطفل مريض لا يحتمل الانتظار",
+   "answer_keys": [
+    [
+     "دواء",
+     "الدواء"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "في حَقِيبَتِي دَواءٌ لِطِفْلٍ مَرِيضٍ"
+    }
+   ]
+  },
+  {
+   "id": "voc_gift",
+   "document": "courier",
+   "question": "ماذا أهدت أم الطفل لسالم؟",
+   "language": "ar",
+   "type": "factual",
+   "answerable": true,
+   "expected_answer": "معطفًا من الصوف",
+   "answer_keys": [
+    [
+     "معطف",
+     "معطفا",
+     "معطفًا"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "وَأَهْدَتْهُ أُمُّهُ مِعْطَفًا مِنَ الصُّوفِ"
+    }
+   ]
+  },
+  {
+   "id": "voc_central",
+   "document": "courier",
+   "question": "ما المغزى من القصة؟",
+   "language": "ar",
+   "type": "central_idea",
+   "answerable": true,
+   "expected_answer": "الأمانة تظهر في الأوقات الصعبة",
+   "answer_keys": [
+    [
+     "الأمانة",
+     "أمانة",
+     "الامانة",
+     "أمين",
+     "الأمين"
+    ]
+   ]
+  },
+  {
+   "id": "voc_unanswerable_village",
+   "document": "courier",
+   "question": "ما اسم القرية التي يعيش فيها سالم؟",
+   "language": "ar",
+   "type": "unanswerable",
+   "answerable": false
+  }
+ ]
+}

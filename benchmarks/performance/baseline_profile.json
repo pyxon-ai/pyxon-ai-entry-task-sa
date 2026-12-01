@@ -1,0 +1,390 @@
+{
+ "label": "baseline",
+ "document": "gazelles.pdf",
+ "model": "gpt-5.4-mini",
+ "model_load_s": 25.9,
+ "total_ingest_s": 49.33,
+ "stages": {
+  "extraction": {
+   "status": "ok",
+   "ms": 4556.1
+  },
+  "text_validation": {
+   "status": "warning",
+   "unresolved_pages": [
+    1
+   ]
+  },
+  "structure": {
+   "status": "ok",
+   "ms": 823.1
+  },
+  "chunking": {
+   "status": "ok",
+   "ms": 73.9,
+   "chunks": 87
+  },
+  "sql_storage": {
+   "status": "ok",
+   "ms": 123.9
+  },
+  "vector_indexing": {
+   "status": "ok",
+   "ms": 4119.2
+  },
+  "semantic_analysis": {
+   "status": "complete",
+   "cache": "miss",
+   "ms": 38724.4
+  },
+  "final_validation": {
+   "status": "ok",
+   "sql_chunks": 87,
+   "vector_points": 87,
+   "expected_chunks": 87
+  }
+ },
+ "embedding_s": 9.28,
+ "qdrant_upsert_s": 2.43,
+ "pages": 66,
+ "chunks": 87,
+ "semantic_status": "complete",
+ "coverage": {
+  "content_chars": 88142,
+  "excluded_chunks": 1,
+  "excluded_publisher_lines": 0,
+  "sections": 6,
+  "analysed_sections": 6,
+  "failed_sections": [],
+  "section_errors": {},
+  "analysed_char_ratio": 1.0,
+  "section_chars_budget": 16000
+ },
+ "concepts": 10,
+ "entities": 12,
+ "topics": 6,
+ "suggested_questions": 6,
+ "central_idea_support": {
+  "claims": 2,
+  "supported": 1,
+  "ratio": 0.5,
+  "unsupported_claims": [
+   "تقدّم الوثيقة حكايةً عن الخداع والاختبار والمعاناة التي تمر بها «الشقراء» حتى تنكشف الحقيقة ويأتي الجزاء السعيد."
+  ],
+  "evidence_items": 18
+ },
+ "requests": [
+  {
+   "operation": "section_analysis",
+   "start_s": 10.86,
+   "end_s": 23.71,
+   "latency_s": 12.85,
+   "attempts": 1,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 10396,
+   "completion_tokens": 1939,
+   "cached_tokens": 10240,
+   "input_chars": 17108,
+   "thread": "ThreadPoolExecutor-2_1"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 10.86,
+   "end_s": 24.36,
+   "latency_s": 13.5,
+   "attempts": 2,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 20386,
+   "completion_tokens": 4019,
+   "cached_tokens": 20096,
+   "input_chars": 16483,
+   "thread": "ThreadPoolExecutor-2_0"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 10.86,
+   "end_s": 24.56,
+   "latency_s": 13.7,
+   "attempts": 3,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 30601,
+   "completion_tokens": 6143,
+   "cached_tokens": 26880,
+   "input_chars": 16841,
+   "thread": "ThreadPoolExecutor-2_2"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 23.73,
+   "end_s": 35.91,
+   "latency_s": 12.18,
+   "attempts": 4,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 39746,
+   "completion_tokens": 8134,
+   "cached_tokens": 35840,
+   "input_chars": 16116,
+   "thread": "ThreadPoolExecutor-2_1"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 24.37,
+   "end_s": 35.34,
+   "latency_s": 10.97,
+   "attempts": 2,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 20002,
+   "completion_tokens": 3975,
+   "cached_tokens": 16384,
+   "input_chars": 16330,
+   "thread": "ThreadPoolExecutor-2_0"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 24.59,
+   "end_s": 36.1,
+   "latency_s": 11.51,
+   "attempts": 3,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 27169,
+   "completion_tokens": 5880,
+   "cached_tokens": 19200,
+   "input_chars": 13491,
+   "thread": "ThreadPoolExecutor-2_2"
+  },
+  {
+   "operation": "document_merge",
+   "start_s": 36.13,
+   "end_s": 49.19,
+   "latency_s": 13.07,
+   "attempts": 1,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 7707,
+   "completion_tokens": 2231,
+   "cached_tokens": 0,
+   "input_chars": 20557,
+   "thread": "MainThread"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 59.56,
+   "end_s": 69.91,
+   "latency_s": 10.34,
+   "attempts": 1,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 10396,
+   "completion_tokens": 1843,
+   "cached_tokens": 10240,
+   "input_chars": 17108,
+   "thread": "ThreadPoolExecutor-3_1"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 59.56,
+   "end_s": 70.69,
+   "latency_s": 11.13,
+   "attempts": 2,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 20386,
+   "completion_tokens": 3748,
+   "cached_tokens": 20096,
+   "input_chars": 16483,
+   "thread": "ThreadPoolExecutor-3_0"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 59.59,
+   "end_s": 71.16,
+   "latency_s": 11.57,
+   "attempts": 3,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 30601,
+   "completion_tokens": 5637,
+   "cached_tokens": 30208,
+   "input_chars": 16841,
+   "thread": "ThreadPoolExecutor-3_2"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 69.93,
+   "end_s": 80.79,
+   "latency_s": 10.86,
+   "attempts": 3,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 29959,
+   "completion_tokens": 5614,
+   "cached_tokens": 29568,
+   "input_chars": 16116,
+   "thread": "ThreadPoolExecutor-3_1"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 70.7,
+   "end_s": 82.4,
+   "latency_s": 11.7,
+   "attempts": 3,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 29756,
+   "completion_tokens": 5732,
+   "cached_tokens": 29312,
+   "input_chars": 16330,
+   "thread": "ThreadPoolExecutor-3_0"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 71.17,
+   "end_s": 103.96,
+   "latency_s": 32.79,
+   "attempts": 3,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 27169,
+   "completion_tokens": 5835,
+   "cached_tokens": 26624,
+   "input_chars": 13491,
+   "thread": "ThreadPoolExecutor-3_2"
+  },
+  {
+   "operation": "document_merge",
+   "start_s": 103.98,
+   "end_s": 115.08,
+   "latency_s": 11.1,
+   "attempts": 1,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 7390,
+   "completion_tokens": 1966,
+   "cached_tokens": 0,
+   "input_chars": 19839,
+   "thread": "MainThread"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 123.77,
+   "end_s": 135.02,
+   "latency_s": 11.25,
+   "attempts": 1,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 10396,
+   "completion_tokens": 1908,
+   "cached_tokens": 10240,
+   "input_chars": 17108,
+   "thread": "ThreadPoolExecutor-4_1"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 123.77,
+   "end_s": 136.47,
+   "latency_s": 12.7,
+   "attempts": 3,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 30601,
+   "completion_tokens": 5693,
+   "cached_tokens": 30208,
+   "input_chars": 16483,
+   "thread": "ThreadPoolExecutor-4_0"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 123.78,
+   "end_s": 135.44,
+   "latency_s": 11.66,
+   "attempts": 2,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 20611,
+   "completion_tokens": 3862,
+   "cached_tokens": 20352,
+   "input_chars": 16841,
+   "thread": "ThreadPoolExecutor-4_2"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 135.05,
+   "end_s": 146.2,
+   "latency_s": 11.15,
+   "attempts": 3,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 29959,
+   "completion_tokens": 5624,
+   "cached_tokens": 29568,
+   "input_chars": 16116,
+   "thread": "ThreadPoolExecutor-4_1"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 135.46,
+   "end_s": 146.88,
+   "latency_s": 11.42,
+   "attempts": 3,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 29531,
+   "completion_tokens": 5653,
+   "cached_tokens": 29056,
+   "input_chars": 16330,
+   "thread": "ThreadPoolExecutor-4_2"
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 136.48,
+   "end_s": 148.55,
+   "latency_s": 12.06,
+   "attempts": 3,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 27169,
+   "completion_tokens": 5907,
+   "cached_tokens": 26624,
+   "input_chars": 13491,
+   "thread": "ThreadPoolExecutor-4_0"
+  },
+  {
+   "operation": "document_merge",
+   "start_s": 148.57,
+   "end_s": 162.08,
+   "latency_s": 13.51,
+   "attempts": 1,
+   "ok": true,
+   "errors": [],
+   "prompt_tokens": 7527,
+   "completion_tokens": 2127,
+   "cached_tokens": 0,
+   "input_chars": 20022,
+   "thread": "MainThread"
+  }
+ ],
+ "request_totals": {
+  "count": 21,
+  "attempts": 48,
+  "prompt_tokens": 467458,
+  "completion_tokens": 93470,
+  "cached_tokens": 420736
+ },
+ "reopen_runs": [
+  {
+   "seconds": 65.83,
+   "requests": 7
+  },
+  {
+   "seconds": 47.02,
+   "requests": 7
+  }
+ ],
+ "peak_rss_mb": 605.9
+}

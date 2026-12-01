@@ -1,0 +1,23 @@
+Add Arabic-aware document parser and hybrid RAG system
+
+Implements the Pyxon AI entry task: PDF/DOC/DOCX/TXT ingestion with
+Arabic glyph-layout reconstruction and harakat preservation, automatic
+fixed/dynamic chunking, SQLite (FTS5) + Qdrant storage with
+synchronization health checks, hybrid retrieval with reranking, grounded
+LLM answers with validated citations, a Streamlit RTL UI, and a
+dataset-driven benchmark suite (retrieval, answers, chunking, OCR,
+performance, memory, scalability).
+
+Final-round fixes:
+- Report time to retrieval readiness, semantic-analysis time and total
+  time separately, with per-stage timings, cache status and processing
+  states.
+- Route cause phrasings ("ما الأسباب التي أدت إلى", "what led to") to
+  causal QA; pass every retrieved source (up to 12) to the answer model;
+  add the passages before the located event to causal answer context.
+- Classify benchmark failures by the production retrieval mode and report
+  other-mode misses as warnings.
+- Add chunking-quality, benchmark-breakdown and repeated performance
+  scripts, and the final benchmark, performance and security reports.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

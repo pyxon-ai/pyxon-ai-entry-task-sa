@@ -1,0 +1,2 @@
+skip   الْأَرْنَبُ_الذَكِيُّ.pdf (2e58cc61): already at parser-5-glyph-layout|extraction-2-adaptive|arabic-4|structure-1|chunker-6-spans|semantic-3|classifier-3|intent-2|retrieval-2
+skip   فِي_الْإِصْطَبْلِ.pdf (970a1333): already at parser-5-glyph-layout|extraction-2-adaptive|arabic-4|structure-1|chunker-6-spans|semantic-3|classifier-3|intent-2|retrieval-2
