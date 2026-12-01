@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pyxon-document-rag"
+version = "0.1.0"
+description = "Arabic-aware intelligent document parser and hybrid RAG retrieval system"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "PyMuPDF>=1.24,<2",
+  "rapidfuzz>=3.6,<4",
+  "python-docx>=1.1,<2",
+  "charset-normalizer>=3.3,<4",
+  "numpy>=1.26,<3",
+  "qdrant-client>=1.12,<2",
+  "sentence-transformers>=3.3,<6",
+  "streamlit>=1.40,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "pytest-cov>=5,<8", "ruff>=0.8,<1"]
+ocr-nuqta = ["nuqta-ocr>=0.3,<0.4"]
+benchmark = ["pypdf>=5,<8", "pdfplumber>=0.11,<0.12", "psutil>=5.9,<8"]
+ocr-paddle = ["paddleocr>=3,<4", "paddlepaddle>=3,<4"]
+ocr-falcon = [
+  "torch>=2.5,<3",
+  "transformers>=4.49,<5",
+  "accelerate>=1,<2",
+  "Pillow>=10,<13",
+  "einops>=0.8,<1",
+]
+ocr-qari = [
+  "torch>=2.5,<3",
+  "transformers>=4.49,<5",
+  "accelerate>=1,<2",
+  "Pillow>=10,<13",
+  "qwen-vl-utils>=0.0.10,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pyxon_parser"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "live: calls the real configured provider (SEMANTIC_*); skipped unless RUN_LIVE_TESTS=1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+

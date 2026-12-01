@@ -1,0 +1,247 @@
+{
+  "environment": {
+    "python": "3.11.15",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu_logical": 12,
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "inference": "CPU (sentence-transformers)",
+    "antiword_available": true
+  },
+  "cold_start": {
+    "model_load_s": 27.04,
+    "rss_before_model_mb": 23.3,
+    "rss_after_model_mb": 1210.4
+  },
+  "steps": [
+    {
+      "step": "1 document",
+      "documents_added": 1,
+      "pages_added": 0,
+      "chunks_added": 1,
+      "wall_s": 0.16,
+      "documents_per_s": 6.21,
+      "chunks_per_s": 6.2,
+      "stage_ms_totals": {
+        "extraction": 3,
+        "structure": 27,
+        "chunking": 1,
+        "sql_storage": 15,
+        "vector_indexing": 104
+      },
+      "peak_rss_mb": 1216.4,
+      "rss_after_mb": 1216.5,
+      "total_documents": 1,
+      "total_vectors": 1,
+      "sqlite_mb": 0.07,
+      "qdrant_mb": 0.01,
+      "latency_dense": {
+        "p50_ms": 50.5,
+        "p95_ms": 65.9,
+        "mean_ms": 54.3
+      },
+      "latency_sparse": {
+        "p50_ms": 41.2,
+        "p95_ms": 66.6,
+        "mean_ms": 45.1
+      },
+      "latency_hybrid_rerank": {
+        "p50_ms": 41.2,
+        "p95_ms": 56.8,
+        "mean_ms": 44.1
+      },
+      "chunk_coherence": {
+        "chunks": 1,
+        "boundary_score": 1.0,
+        "mean_chars": 1036,
+        "p10_chars": 1036,
+        "p90_chars": 1036,
+        "fragment_ratio": 0.0
+      }
+    },
+    {
+      "step": "all bundled samples + corpus (15 more)",
+      "documents_added": 15,
+      "pages_added": 3,
+      "chunks_added": 18,
+      "wall_s": 2.89,
+      "documents_per_s": 5.18,
+      "chunks_per_s": 6.2,
+      "stage_ms_totals": {
+        "extraction": 1032,
+        "structure": 214,
+        "chunking": 14,
+        "sql_storage": 208,
+        "vector_indexing": 1282
+      },
+      "peak_rss_mb": 1260.7,
+      "rss_after_mb": 1255.8,
+      "total_documents": 16,
+      "total_vectors": 19,
+      "sqlite_mb": 0.75,
+      "qdrant_mb": 0.09,
+      "latency_dense": {
+        "p50_ms": 31.4,
+        "p95_ms": 46.5,
+        "mean_ms": 35.4
+      },
+      "latency_sparse": {
+        "p50_ms": 30.0,
+        "p95_ms": 38.3,
+        "mean_ms": 30.7
+      },
+      "latency_hybrid_rerank": {
+        "p50_ms": 40.8,
+        "p95_ms": 45.3,
+        "mean_ms": 41.4
+      },
+      "chunk_coherence": {
+        "chunks": 19,
+        "boundary_score": 0.895,
+        "mean_chars": 693,
+        "p10_chars": 360,
+        "p90_chars": 1073,
+        "fragment_ratio": 0.053
+      }
+    },
+    {
+      "step": "grow to ~1000 vectors (+40 synthetic)",
+      "documents_added": 40,
+      "pages_added": 0,
+      "chunks_added": 962,
+      "wall_s": 61.47,
+      "documents_per_s": 0.65,
+      "chunks_per_s": 15.7,
+      "stage_ms_totals": {
+        "extraction": 981,
+        "structure": 8935,
+        "chunking": 652,
+        "sql_storage": 944,
+        "vector_indexing": 48339
+      },
+      "peak_rss_mb": 1353.5,
+      "rss_after_mb": 666.9,
+      "total_documents": 56,
+      "total_vectors": 981,
+      "sqlite_mb": 7.17,
+      "qdrant_mb": 3.93,
+      "latency_dense": {
+        "p50_ms": 41.7,
+        "p95_ms": 56.7,
+        "mean_ms": 44.6
+      },
+      "latency_sparse": {
+        "p50_ms": 33.6,
+        "p95_ms": 36.9,
+        "mean_ms": 33.2
+      },
+      "latency_hybrid_rerank": {
+        "p50_ms": 54.9,
+        "p95_ms": 62.5,
+        "mean_ms": 53.4
+      },
+      "chunk_coherence": {
+        "chunks": 981,
+        "boundary_score": 0.996,
+        "mean_chars": 666,
+        "p10_chars": 556,
+        "p90_chars": 787,
+        "fragment_ratio": 0.003
+      }
+    },
+    {
+      "step": "grow to ~2000 vectors (+41 synthetic)",
+      "documents_added": 41,
+      "pages_added": 0,
+      "chunks_added": 987,
+      "wall_s": 62.73,
+      "documents_per_s": 0.65,
+      "chunks_per_s": 15.7,
+      "stage_ms_totals": {
+        "extraction": 944,
+        "structure": 8650,
+        "chunking": 649,
+        "sql_storage": 1070,
+        "vector_indexing": 49073
+      },
+      "peak_rss_mb": 640.3,
+      "rss_after_mb": 347.1,
+      "total_documents": 97,
+      "total_vectors": 1968,
+      "sqlite_mb": 13.78,
+      "qdrant_mb": 7.88,
+      "latency_dense": {
+        "p50_ms": 42.1,
+        "p95_ms": 51.6,
+        "mean_ms": 43.3
+      },
+      "latency_sparse": {
+        "p50_ms": 44.3,
+        "p95_ms": 64.0,
+        "mean_ms": 48.0
+      },
+      "latency_hybrid_rerank": {
+        "p50_ms": 61.6,
+        "p95_ms": 80.8,
+        "mean_ms": 63.0
+      },
+      "chunk_coherence": {
+        "chunks": 1968,
+        "boundary_score": 0.996,
+        "mean_chars": 667,
+        "p10_chars": 554,
+        "p90_chars": 784,
+        "fragment_ratio": 0.003
+      }
+    },
+    {
+      "step": "grow to ~4000 vectors (+82 synthetic)",
+      "documents_added": 82,
+      "pages_added": 0,
+      "chunks_added": 1972,
+      "wall_s": 115.33,
+      "documents_per_s": 0.71,
+      "chunks_per_s": 17.1,
+      "stage_ms_totals": {
+        "extraction": 1527,
+        "structure": 13924,
+        "chunking": 1066,
+        "sql_storage": 1971,
+        "vector_indexing": 90885
+      },
+      "peak_rss_mb": 345.2,
+      "rss_after_mb": 300.9,
+      "total_documents": 179,
+      "total_vectors": 3940,
+      "sqlite_mb": 27.01,
+      "qdrant_mb": 15.77,
+      "latency_dense": {
+        "p50_ms": 47.4,
+        "p95_ms": 55.5,
+        "mean_ms": 47.3
+      },
+      "latency_sparse": {
+        "p50_ms": 44.8,
+        "p95_ms": 64.7,
+        "mean_ms": 47.6
+      },
+      "latency_hybrid_rerank": {
+        "p50_ms": 70.8,
+        "p95_ms": 79.8,
+        "mean_ms": 69.7
+      },
+      "chunk_coherence": {
+        "chunks": 3940,
+        "boundary_score": 0.997,
+        "mean_chars": 668,
+        "p10_chars": 557,
+        "p90_chars": 789,
+        "fragment_ratio": 0.003
+      }
+    }
+  ],
+  "reopen_at_final_size": {
+    "vectors": 3940,
+    "seconds": 0.54
+  },
+  "notes": "RSS includes the embedding model. Synthetic reports are sentence samples of the bundled corpus: they measure scale behaviour, not answer quality."
+}

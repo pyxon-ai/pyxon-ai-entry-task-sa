@@ -1,0 +1,8 @@
+Vector Storage
+
+Qdrant is used as the vector database for dense semantic retrieval. SQLite stores document metadata and provides FTS5 BM25 keyword search.
+
+Hybrid Retrieval
+
+Dense and sparse rankings are combined with Reciprocal Rank Fusion. The approach captures semantic similarity while retaining exact keyword matching.
+

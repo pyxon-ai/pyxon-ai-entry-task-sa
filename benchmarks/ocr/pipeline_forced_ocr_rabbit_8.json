@@ -1,0 +1,179 @@
+{
+ "description": "End-to-end ingest of الأرنب الذكي with Nuqta 0.8B forced on physical page 8 (born-digital page), CPU, 300 DPI, via DocumentPipeline.ingest(force_ocr_pages=(8,))",
+ "pipeline_version": "parser-5-glyph-layout|extraction-2-adaptive|arabic-4|structure-1|chunker-7-spans|semantic-3|classifier-3|intent-2|retrieval-2",
+ "ocr_processed_pages": [
+  8
+ ],
+ "provenance_validation": {
+  "chunks": 12,
+  "spans_checked": 55,
+  "span_errors": [],
+  "page_bound_errors": [],
+  "content_pages": 10,
+  "uncovered_content_pages": [],
+  "geometry_checked_blocks": 51,
+  "geometry_failed_blocks": [],
+  "valid": true
+ },
+ "page": {
+  "extraction_engine": "nuqta-0.8b",
+  "raw_native_text": "اﻷَْرْﻧَﺐ ُاﻟﺬَﻛِﻲﱡ\n.ٍْﻓَﻠَﻢ ْﻳَﺮُدﱠﻋَﻠَﻴْﻪ ِاﻟﺘﱢﻤْﺜَﺎل ُﺗَﺤِﻴﱠﺘَﻪُ، وَﻟَﻢ ْﻳُﺠِﺒْﻪ ُﺑِﴚَْء\nَﻓَﻌَﺠِﺐ َاﻷَْرْﻧَﺐ ُﻣِﻦ َﺳُﻜﺎﺗِﻪِ، وَﺣَﻴﱠﺎه ُﻣَﺮﱠة ًﺛَﺎﻧِﻴَﺔً. وَﻟَﻜِﻦ ِاﻟﺘﱢﻤْﺜَﺎل ُﻟَﻢ ْﻳُﺮُدﱠﻋَﻠَﻴْﻪ ِﺗَﺤِﻴﱠﺘَﻪُ، وَﻟَﻢ\nﻳَﻨْﻄِﻖ ُﺑِﻜَﻠِﻤَﺔ ٍوَاﺣِﺪَةٍ.ﻓَﺰَاد َﻋَﺠَﺐ ُاﻷَْرْﻧَﺐ ِﻣِﻦ ْﺻَﻤْﺘِﻪ ِ)أَيْ:ﺳُﻜَﺎﺗِﻪِ(، وَﻗَﺎل َﻟَﻪ ُﻏَﺎﺿِﺒًﺎ. »ﻛَﻴْﻒ\nأُﺣَﻴﱢﻴﻚ َﻓَﻼﺗَﺮُدﱠ اﻟﺘﱠﺤِﻴﱠﺔ َﻋَﲆ َﻣَﻦ ْﻳُﺤَﻴﱢﻴﻚَ؟«\nوَﻟَﻜِﻦ ِاﻟﺘﱢﻤْﺜَﺎل ُﻟَﻢ ْﻳَﺮُدﱠﻋَﻠَﻴْﻪ ِأَﻳْﻀًﺎ!\n8\n",
+  "reconstructed_native_text": "الْأَرْنَبُ الذَكِيُّ\nفَلَمْ يَرُدَّ عَلَيْهِ التِّمْثَالُ تَحِيَّتَهُ، وَلَمْ يُجِبْهُ بِشَيْءٍ.\nفَعَجِبَ الْأَرْنَبُ مِنَ سُكاتِهِ، وَحَيَّاهُ مَرَّةً ثَانِيَةً. وَلَكِنِ التِّمْثَالُ لَمْ يُرُدَّ عَلَيْهِ تَحِيَّتَهُ، وَلَمْ يَنْطِقُ بِكَلِمَةٍ وَاحِدَةٍ. فَزَادَ عَجَبُ الْأَرْنَبِ مِنْ صَمْتِهِ (أَيْ: سُكَاتِهِ)، وَقَالَ لَهُ غَاضِبًا. «كَيْفَ أُحَيِّيكَ فَلا تَرُدَّ التَّحِيَّةَ عَلَى مَنْ يُحَيِّيكَ؟»\nوَلَكِنِ التِّمْثَالُ لَمْ يَرُدَّ عَلَيْهِ أَيْضًا!\n8",
+  "raw_ocr_text": "الْأَرْنَبُ الذَكِيُّ فَلَمْ يَرُدَّ عَلَيْهِ التِّمْثَالُ تَحِيَّتَهُ، وَلَمْ يُجِبْهُ بِشَيْءٍ. فَعَجِبَ الْأَرْنَبُ مِنَ سُكاتِهِ، وَحَيَّاهُ مَرَّةً ثَانِيَةً. وَلَكِنِ التِّمْثَالُ لَمْ يُرُدَّ عَلَيْهِ تَحِيَّتَهُ، وَلَمْ يَنْطِقُ بِكَلِمَةٍ وَاحِدَةٍ. فَزَادَ عَجَبُ الْأَرْنَبِ مِنْ صَمْتِهِ (أَيْ: سُكَاتِهِ)، وَقَالَ لَهُ غَاضِبًا. «كَيْفَ أُحَيِّيكَ فَلا تَرُدَّ التَّحِيَّةَ عَلَى مَنْ يُحَيِّيكَ؟» وَلَكِنِ التِّمْثَالُ لَمْ يَرُدَّ عَلَيْهِ أَيْضًا! ٨",
+  "display_text": "الْأَرْنَبُ الذَكِيُّ\nفَلَمْ يَرُدَّ عَلَيْهِ التِّمْثَالُ تَحِيَّتَهُ، وَلَمْ يُجِبْهُ بِشَيْءٍ.\nفَعَجِبَ الْأَرْنَبُ مِنَ سُكاتِهِ، وَحَيَّاهُ مَرَّةً ثَانِيَةً. وَلَكِنِ التِّمْثَالُ لَمْ يُرُدَّ عَلَيْهِ تَحِيَّتَهُ، وَلَمْ يَنْطِقُ بِكَلِمَةٍ وَاحِدَةٍ. فَزَادَ عَجَبُ الْأَرْنَبِ مِنْ صَمْتِهِ (أَيْ: سُكَاتِهِ)، وَقَالَ لَهُ غَاضِبًا. «كَيْفَ أُحَيِّيكَ فَلا تَرُدَّ التَّحِيَّةَ عَلَى مَنْ يُحَيِّيكَ؟»\nوَلَكِنِ التِّمْثَالُ لَمْ يَرُدَّ عَلَيْهِ أَيْضًا!\n٨",
+  "retrieval_normalized_text": "الارنب الذكي فلم يرد عليه التمثال تحيته، ولم يجبه بشيء. فعجب الارنب من سكاته، وحياه مرة ثانية. ولكن التمثال لم يرد عليه تحيته، ولم ينطق بكلمة واحدة. فزاد عجب الارنب من صمته (اي: سكاته)، وقال له غاضبا. «كيف احييك فلا ترد التحية علي من يحييك؟» ولكن التمثال لم يرد عليه ايضا! ٨"
+ },
+ "page_metadata": {
+  "blocks": [
+   {
+    "kind": "header",
+    "bbox": [
+     204.55,
+     32.45,
+     246.89,
+     43.52
+    ],
+    "span": {
+     "page": 8,
+     "start": 0,
+     "end": 21,
+     "field": "display_text"
+    },
+    "reasons": [
+     "repeats in margin on >=2 pages"
+    ]
+   },
+   {
+    "kind": "body_paragraph",
+    "bbox": [
+     201.58,
+     213.59,
+     374.51,
+     226.67
+    ],
+    "span": {
+     "page": 8,
+     "start": 22,
+     "end": 97,
+     "field": "display_text"
+    },
+    "reasons": []
+   },
+   {
+    "kind": "body_paragraph",
+    "bbox": [
+     56.8,
+     231.47,
+     394.64,
+     282.77
+    ],
+    "span": {
+     "page": 8,
+     "start": 98,
+     "end": 410,
+     "field": "display_text"
+    },
+    "reasons": []
+   },
+   {
+    "kind": "body_paragraph",
+    "bbox": [
+     251.12,
+     287.25,
+     374.51,
+     300.34
+    ],
+    "span": {
+     "page": 8,
+     "start": 411,
+     "end": 463,
+     "field": "display_text"
+    },
+    "reasons": []
+   },
+   {
+    "kind": "page_number",
+    "bbox": [
+     223.06,
+     559.99,
+     228.38,
+     571.06
+    ],
+    "span": {
+     "page": 8,
+     "start": 464,
+     "end": 465,
+     "field": "display_text"
+    },
+    "reasons": [
+     "digits only",
+     "page margin"
+    ]
+   }
+  ],
+  "ocr_candidate": false,
+  "blank": false,
+  "failed": false,
+  "unresolved": false,
+  "extraction": {
+   "extraction_engine": "nuqta-0.8b",
+   "selection_reason": "فُرض OCR لهذه الصفحة.",
+   "fallback_reason": null,
+   "quality_signals": {
+    "text_length": 465.0,
+    "arabic_letter_ratio": 1.0,
+    "replacement_character_ratio": 0.0,
+    "word_initial_mark_ratio": 0.0,
+    "orthographic_violation_ratio": 0.0,
+    "single_letter_token_ratio": 0.0,
+    "long_token_ratio": 0.0,
+    "routing_quality_score": 1.0
+   },
+   "warnings": [],
+   "unresolved": false,
+   "agreement_error_vs_native": 0.0036496350364963502,
+   "candidates": {
+    "native-glyph-layout": {
+     "text": "الْأَرْنَبُ الذَكِيُّ\nفَلَمْ يَرُدَّ عَلَيْهِ التِّمْثَالُ تَحِيَّتَهُ، وَلَمْ يُجِبْهُ بِشَيْءٍ.\nفَعَجِبَ الْأَرْنَبُ مِنَ سُكاتِهِ، وَحَيَّاهُ مَرَّةً ثَانِيَةً. وَلَكِنِ التِّمْثَالُ لَمْ يُرُدَّ عَلَيْهِ تَحِيَّتَهُ، وَلَمْ يَنْطِقُ بِكَلِمَةٍ وَاحِدَةٍ. فَزَادَ عَجَبُ الْأَرْنَبِ مِنْ صَمْتِهِ (أَيْ: سُكَاتِهِ)، وَقَالَ لَهُ غَاضِبًا. «كَيْفَ أُحَيِّيكَ فَلا تَرُدَّ التَّحِيَّةَ عَلَى مَنْ يُحَيِّيكَ؟»\nوَلَكِنِ التِّمْثَالُ لَمْ يَرُدَّ عَلَيْهِ أَيْضًا!\n8",
+     "quality_signals": {
+      "text_length": 465.0,
+      "arabic_letter_ratio": 1.0,
+      "replacement_character_ratio": 0.0,
+      "word_initial_mark_ratio": 0.0,
+      "orthographic_violation_ratio": 0.0,
+      "single_letter_token_ratio": 0.0,
+      "long_token_ratio": 0.0,
+      "routing_quality_score": 1.0
+     },
+     "warnings": [],
+     "elapsed_ms": 4.775299923494458,
+     "engine_version": "PyMuPDF 1.28.2"
+    },
+    "nuqta-0.8b": {
+     "text": "الْأَرْنَبُ الذَكِيُّ فَلَمْ يَرُدَّ عَلَيْهِ التِّمْثَالُ تَحِيَّتَهُ، وَلَمْ يُجِبْهُ بِشَيْءٍ. فَعَجِبَ الْأَرْنَبُ مِنَ سُكاتِهِ، وَحَيَّاهُ مَرَّةً ثَانِيَةً. وَلَكِنِ التِّمْثَالُ لَمْ يُرُدَّ عَلَيْهِ تَحِيَّتَهُ، وَلَمْ يَنْطِقُ بِكَلِمَةٍ وَاحِدَةٍ. فَزَادَ عَجَبُ الْأَرْنَبِ مِنْ صَمْتِهِ (أَيْ: سُكَاتِهِ)، وَقَالَ لَهُ غَاضِبًا. «كَيْفَ أُحَيِّيكَ فَلا تَرُدَّ التَّحِيَّةَ عَلَى مَنْ يُحَيِّيكَ؟» وَلَكِنِ التِّمْثَالُ لَمْ يَرُدَّ عَلَيْهِ أَيْضًا! ٨",
+     "quality_signals": {
+      "text_length": 465.0,
+      "arabic_letter_ratio": 1.0,
+      "replacement_character_ratio": 0.0,
+      "word_initial_mark_ratio": 0.0,
+      "orthographic_violation_ratio": 0.0,
+      "single_letter_token_ratio": 0.0,
+      "long_token_ratio": 0.0,
+      "routing_quality_score": 1.0
+     },
+     "warnings": [],
+     "elapsed_ms": 109366.85290001333,
+     "agreement_error_vs_native": 0.0036496350364963502,
+     "page_number": 8,
+     "dpi": 300,
+     "model": "SalahALHaismawi/Nuqta-Arabic-OCR-0.8B",
+     "mode": "as-written",
+     "device": "cpu",
+     "looped": false,
+     "loop_fallback": false
+    }
+   },
+   "dpi": 300
+  }
+ }
+}

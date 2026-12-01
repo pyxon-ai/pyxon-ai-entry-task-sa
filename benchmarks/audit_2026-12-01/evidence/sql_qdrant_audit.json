@@ -1,0 +1,291 @@
+{
+ "reopen_ms": 23996.0,
+ "after_restart": {
+  "vector_count": 368,
+  "sql_chunks": 368,
+  "sql_documents": 31,
+  "sync_status": "synchronized",
+  "vector_size": 384,
+  "distance": "Cosine",
+  "search_test": {
+   "passed": true,
+   "self_retrieved_rank": 1,
+   "all_hits_in_sql": true,
+   "qdrant_search_ms": 3.1,
+   "probe_document": "en_lecture7.pdf"
+  }
+ },
+ "diacritic_queries": [
+  {
+   "vocalized_dense_top_doc_ok": false,
+   "vocalized_dense_top_chunk": "0098a002",
+   "vocalized_sparse_top_doc_ok": true,
+   "vocalized_sparse_top_chunk": "38ad1f60",
+   "vocalized_hybrid_top_doc_ok": false,
+   "vocalized_hybrid_top_chunk": "43ec205d",
+   "plain_dense_top_doc_ok": false,
+   "plain_dense_top_chunk": "c1d192c2",
+   "plain_sparse_top_doc_ok": true,
+   "plain_sparse_top_chunk": "38ad1f60",
+   "plain_hybrid_top_doc_ok": true,
+   "plain_hybrid_top_chunk": "38ad1f60",
+   "stored_text_keeps_harakat": true,
+   "query": "ماذا اشترى سليم من السوق؟"
+  },
+  {
+   "vocalized_dense_top_doc_ok": false,
+   "vocalized_dense_top_chunk": "0098a002",
+   "vocalized_sparse_top_doc_ok": false,
+   "vocalized_sparse_top_chunk": "d80fffcf",
+   "vocalized_hybrid_top_doc_ok": true,
+   "vocalized_hybrid_top_chunk": "38ad1f60",
+   "plain_dense_top_doc_ok": false,
+   "plain_dense_top_chunk": "0098a002",
+   "plain_sparse_top_doc_ok": false,
+   "plain_sparse_top_chunk": "d80fffcf",
+   "plain_hybrid_top_doc_ok": false,
+   "plain_hybrid_top_chunk": "d80fffcf",
+   "stored_text_keeps_harakat": true,
+   "query": "كتاب النجوم"
+  }
+ ],
+ "sql": {
+  "tables": [
+   "chunks",
+   "chunks_fts",
+   "document_pages",
+   "documents",
+   "semantic_analyses"
+  ],
+  "indexes": [
+   "sqlite_autoindex_chunks_1",
+   "sqlite_autoindex_chunks_2",
+   "sqlite_autoindex_document_pages_1",
+   "sqlite_autoindex_documents_1",
+   "sqlite_autoindex_documents_2",
+   "sqlite_autoindex_semantic_analyses_1"
+  ],
+  "foreign_keys_chunks": [
+   {
+    "id": 0,
+    "seq": 0,
+    "table": "documents",
+    "from": "document_id",
+    "to": "id",
+    "on_update": "NO ACTION",
+    "on_delete": "CASCADE",
+    "match": "NONE"
+   }
+  ],
+  "foreign_keys_pages": [
+   {
+    "id": 0,
+    "seq": 0,
+    "table": "documents",
+    "from": "document_id",
+    "to": "id",
+    "on_update": "NO ACTION",
+    "on_delete": "CASCADE",
+    "match": "NONE"
+   }
+  ],
+  "integrity_check": [
+   {
+    "integrity_check": "ok"
+   }
+  ],
+  "fk_violations": [],
+  "documents_by_language": [
+   {
+    "language": "ar",
+    "n": 17
+   },
+   {
+    "language": "other",
+    "n": 14
+   }
+  ],
+  "documents_by_media_type": [
+   {
+    "media_type": "application/pdf",
+    "n": 15
+   },
+   {
+    "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "n": 7
+   },
+   {
+    "media_type": "text/plain",
+    "n": 9
+   }
+  ],
+  "documents_by_semantic_type": [
+   {
+    "document_type": "general_article",
+    "n": 8
+   },
+   {
+    "document_type": "literary_story",
+    "n": 15
+   },
+   {
+    "document_type": "technical_documentation",
+    "n": 8
+   }
+  ],
+  "strategy_stats": [
+   {
+    "chunk_strategy": "dynamic",
+    "docs": 12,
+    "chunks": 335,
+    "avg_chars": 938.0
+   },
+   {
+    "chunk_strategy": "fixed",
+    "docs": 19,
+    "chunks": 33,
+    "avg_chars": 1060.0
+   }
+  ],
+  "chunks_of_one_document": [
+   {
+    "position": 0,
+    "page_start": 3,
+    "page_end": 4,
+    "section": null,
+    "chars": 730
+   },
+   {
+    "position": 1,
+    "page_start": 5,
+    "page_end": 5,
+    "section": "الْأَرْنَبُ الذَكِيُّ › (1) حَدِيقَةُ الذِّئْبِ",
+    "chars": 351
+   },
+   {
+    "position": 2,
+    "page_start": 5,
+    "page_end": 5,
+    "section": "الْأَرْنَبُ الذَكِيُّ › (2) الْأَرْنَبُ فِيْ حَدِيْقَةِ الْذِّئْبُ",
+    "chars": 321
+   },
+   {
+    "position": 3,
+    "page_start": 6,
+    "page_end": 6,
+    "section": "الْأَرْنَبُ الذَكِيُّ › (3) عَوْدَةُ الذِّئْبِ إلََى حَدِيقَتِهِ",
+    "chars": 760
+   },
+   {
+    "position": 4,
+    "page_start": 7,
+    "page_end": 7,
+    "section": "الْأَرْنَبُ الذَكِيُّ › (4) تِمثالُ الصَّبِيِّ",
+    "chars": 603
+   }
+  ],
+  "chunks_on_page_7_of_king": [
+   {
+    "position": 1,
+    "page_start": 7,
+    "page_end": 7
+   }
+  ],
+  "chunks_in_section": [
+   {
+    "n": 1,
+    "section": "حدود الاستخدام Rate limits"
+   },
+   {
+    "n": 1,
+    "section": "دليل استخدام واجهة Orchid API"
+   }
+  ],
+  "document_metadata_sample": [
+   {
+    "name": "reg_rabbit.pdf",
+    "pdf_pages": 14,
+    "parse_ms": 268.19670002441853,
+    "pipeline_version": "parser-5-glyph-layout|extraction-2-adaptive|arabic-4|structure-1|chunker-7-spans|semantic-3|classifier-3|intent-2|retrieval-2"
+   }
+  ],
+  "page_rows": [
+   {
+    "n": 373
+   }
+  ],
+  "documents_columns": [
+   "id",
+   "name",
+   "sha256",
+   "media_type",
+   "language",
+   "chunk_strategy",
+   "strategy_reasons",
+   "key_concepts",
+   "semantic_summary",
+   "document_metadata",
+   "pipeline_version",
+   "source_content",
+   "created_at"
+  ],
+  "chunks_columns": [
+   "id",
+   "document_id",
+   "position",
+   "text",
+   "normalized_text",
+   "page_start",
+   "page_end",
+   "section",
+   "metadata"
+  ],
+  "pages_columns": [
+   "document_id",
+   "page_number",
+   "raw_text",
+   "display_text",
+   "retrieval_text",
+   "raw_native_text",
+   "raw_ocr_text",
+   "validated_display_text",
+   "retrieval_normalized_text",
+   "extraction_engine",
+   "metadata",
+   "reconstructed_native_text"
+  ]
+ },
+ "duplicate_upload": {
+  "before(vectors,chunks,docs)": [
+   368,
+   368,
+   31
+  ],
+  "after_two_reuploads": [
+   368,
+   368,
+   31
+  ],
+  "same_chunk_ids": true,
+  "sync_status": "synchronized",
+  "renamed_same_bytes": {
+   "document_id_same": true,
+   "docs_after": 31,
+   "stored_name": "renamed_copy.txt"
+  }
+ },
+ "qdrant_failure_after_sql": {
+  "raised": "IngestionError at stage vector_indexing",
+  "sql_document_kept": true,
+  "missing_vectors_detected": 1,
+  "sync_status": "out_of_sync",
+  "after_retry": {
+   "missing_vectors": 0,
+   "sync_status": "synchronized"
+  }
+ },
+ "existing_doc_untouched": true,
+ "delete_document_api": {
+  "sql_delete_method": false
+ }
+}

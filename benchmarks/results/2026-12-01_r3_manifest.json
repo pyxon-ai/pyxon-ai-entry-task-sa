@@ -1,0 +1,84 @@
+{
+ "run_id_prefix": "2026-12-01_r3",
+ "git": {
+  "branch": "arabic-rag-solution",
+  "base_commit": "84f6fd571e4176f056b1dde01aad0c438bbac561",
+  "working_tree": "uncommitted changes (implementation files are untracked)"
+ },
+ "configuration": {
+  "EMBEDDING_MODEL": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "SEMANTIC_MODEL": "gpt-5.4-mini",
+  "SEMANTIC_PARALLEL_REQUESTS": "(default)",
+  "SEMANTIC_BACKOFF_SECONDS": "(default)",
+  "CHUNK_TARGET_CHARS": "(default)",
+  "CHUNK_OVERLAP_CHARS": "(default)",
+  "CHUNK_MIN_CHARS": "(default)",
+  "OCR_PROVIDER": "native",
+  "CAUSAL_CONTEXT_SPAN": "(default)"
+ },
+ "chunker_defaults": {
+  "target_chars": 1400,
+  "overlap_chars": 180,
+  "min_chars": 360
+ },
+ "datasets": {
+  "benchmarks/datasets/dev_arabic_literary.json": {
+   "sha256": "2b097b7d7c7072045db909908a89752ecdcb389a78cfdeadd748a630a665e5f9",
+   "items": 24,
+   "split": "development"
+  },
+  "benchmarks/datasets/dev_informational_ar_en.json": {
+   "sha256": "770533e2acec99e5161921021b26f39f2c0df09954d8a4ca49bba2cec93c4df2",
+   "items": 11,
+   "split": "development"
+  },
+  "benchmarks/datasets/heldout_ar_educational.json": {
+   "sha256": "097e28f90f10c03f69ff6c6f34b37cae794ae401614fa3d2f2974bc1bfb48e6d",
+   "items": 7,
+   "split": "held_out"
+  },
+  "benchmarks/datasets/heldout_ar_scientific.json": {
+   "sha256": "96dc58bf4489b59bc75e4ca07c1313ef0162fd8bbed42c1a35c7859548092982",
+   "items": 8,
+   "split": "held_out"
+  },
+  "benchmarks/datasets/heldout_ar_technical.json": {
+   "sha256": "df502126bc8fb10f5955ae6ae40b5c06b87aa23f50dadf52f0df0b5f45177aef",
+   "items": 7,
+   "split": "held_out"
+  },
+  "benchmarks/datasets/heldout_ar_vocalized.json": {
+   "sha256": "14004eb633e25e4565094bf2c45bfd4fc8622df2ea3db8349c10be0ee22fca6c",
+   "items": 7,
+   "split": "held_out"
+  },
+  "benchmarks/datasets/heldout_en_policy.json": {
+   "sha256": "52ca458fef354874ff946fed9161e9e8a9789e6ad9152cde60e52785f479c4c0",
+   "items": 8,
+   "split": "held_out"
+  },
+  "benchmarks/datasets/heldout_mixed_ar_en.json": {
+   "sha256": "9a3a3a79c77506914d5141f3f589fe5fa64117324fc9a2cb3b18a1a60f6e5a65",
+   "items": 7,
+   "split": "held_out"
+  }
+ },
+ "corpus_files": {
+  "benchmarks/corpus/heldout_ar_educational.txt": "815eb8538e29d35c4d547acec65223b2cde6fdcdf67e40b07e1bf952e5d443f8",
+  "benchmarks/corpus/heldout_ar_scientific.txt": "c309e0db3dd4bb3cbeeb3110821b4e724dc58983c476d75119c2b551c931784e",
+  "benchmarks/corpus/heldout_ar_technical.txt": "2a3c28d3061dc6d709d63e44e81e6119df7fdf31ec638e14c9d0b0fdf523eefc",
+  "benchmarks/corpus/heldout_ar_vocalized.txt": "67da9f3b6dc6d966dfcc16539484419baefd65e51ac61ca8405e663f4288455f",
+  "benchmarks/corpus/heldout_en_policy.txt": "2c074ca4cb510440b095238493525459eae64f4b22dbb407ad97e2233c503ff8",
+  "benchmarks/corpus/heldout_mixed_ar_en.txt": "7c3562d558cbb59b329d6168d659b2eacfe6de481a32c6a13a235d855f12f700"
+ },
+ "development_documents": "four Hindawi books referenced by sha256 in dev_arabic_literary.json; not redistributed; read from the local application database",
+ "software": {
+  "python": "3.11.15",
+  "pymupdf": "1.28.2",
+  "python-docx": "1.2.0",
+  "qdrant-client": "1.20.0",
+  "sentence-transformers": "5.7.0",
+  "torch": "2.15.0",
+  "streamlit": "1.67.0"
+ }
+}

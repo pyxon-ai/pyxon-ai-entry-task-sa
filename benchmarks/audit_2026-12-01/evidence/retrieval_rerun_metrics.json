@@ -1,0 +1,1258 @@
+{
+ "datasets": [
+  {
+   "dataset": "dev_arabic_literary",
+   "file": "benchmarks\\datasets\\dev_arabic_literary.json",
+   "split": "development",
+   "category": "arabic_literary",
+   "items": 24,
+   "description": "Kamil Kilani children's books (Hindawi PDFs, vocalized Arabic). DEVELOPMENT set: these documents were used while tuning the answerer and intent router, so results here are optimistic."
+  },
+  {
+   "dataset": "dev_informational_ar_en",
+   "file": "benchmarks\\datasets\\dev_informational_ar_en.json",
+   "split": "development",
+   "category": "informational_ar_en",
+   "items": 11,
+   "description": "Two short informational texts (Arabic water-monitoring brief, English observatory brief) written for the previous evaluation round. DEVELOPMENT set: they were used while tuning the local answerer."
+  },
+  {
+   "dataset": "heldout_ar_educational",
+   "file": "benchmarks\\datasets\\heldout_ar_educational.json",
+   "split": "held_out",
+   "category": "arabic_educational",
+   "items": 7,
+   "description": "Arabic primary-math lesson on decimal fractions. HELD-OUT: not used for any tuning."
+  },
+  {
+   "dataset": "heldout_ar_scientific",
+   "file": "benchmarks\\datasets\\heldout_ar_scientific.json",
+   "split": "held_out",
+   "category": "arabic_scientific",
+   "items": 8,
+   "description": "Arabic field-study abstract (date-palm deficit irrigation). HELD-OUT: not used for any tuning."
+  },
+  {
+   "dataset": "heldout_ar_technical",
+   "file": "benchmarks\\datasets\\heldout_ar_technical.json",
+   "split": "held_out",
+   "category": "arabic_technical",
+   "items": 7,
+   "description": "Arabic installation guide for an inventory platform. HELD-OUT: not used for any tuning."
+  },
+  {
+   "dataset": "heldout_ar_vocalized",
+   "file": "benchmarks\\datasets\\heldout_ar_vocalized.json",
+   "split": "held_out",
+   "category": "arabic_fully_vocalized",
+   "items": 7,
+   "description": "Fully vocalized short Arabic story (tests diacritic-insensitive retrieval). HELD-OUT: not used for any tuning."
+  },
+  {
+   "dataset": "heldout_en_policy",
+   "file": "benchmarks\\datasets\\heldout_en_policy.json",
+   "split": "held_out",
+   "category": "english_policy",
+   "items": 8,
+   "description": "English public-library device lending policy. HELD-OUT: not used for any tuning."
+  },
+  {
+   "dataset": "heldout_mixed_ar_en",
+   "file": "benchmarks\\datasets\\heldout_mixed_ar_en.json",
+   "split": "held_out",
+   "category": "mixed_ar_en",
+   "items": 7,
+   "description": "Arabic incident report with embedded English terms and an English paragraph. HELD-OUT: not used for any tuning."
+  }
+ ],
+ "runs": {
+  "isolated_fixed": {
+   "status": "valid",
+   "ingested": {
+    "rabbit": "fixed",
+    "king": "fixed",
+    "gazelles": "fixed",
+    "stable": "fixed",
+    "water_ar": "fixed",
+    "observatory_en": "fixed",
+    "decimals": "fixed",
+    "palm": "fixed",
+    "rafid": "fixed",
+    "courier": "fixed",
+    "library": "fixed",
+    "payments": "fixed"
+   },
+   "metrics": {
+    "items": 79,
+    "retrieval": {
+     "dense": {
+      "mrr": {
+       "mean": 0.2951,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_1": {
+       "mean": 0.0667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_1": {
+       "mean": 0.0667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_1": {
+       "mean": 0.0667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_1": {
+       "mean": 0.0667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_3": {
+       "mean": 0.2444,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_3": {
+       "mean": 0.3889,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_3": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_3": {
+       "mean": 0.2924,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_5": {
+       "mean": 0.2,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_5": {
+       "mean": 0.5667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_5": {
+       "mean": 0.6,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_5": {
+       "mean": 0.3738,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_10": {
+       "mean": 0.1067,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_10": {
+       "mean": 0.5889,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_10": {
+       "mean": 0.6667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_10": {
+       "mean": 0.3843,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "latency_ms": {
+       "mean": 29.0,
+       "n": 15,
+       "not_applicable": 0
+      }
+     },
+     "sparse": {
+      "mrr": {
+       "mean": 0.5411,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_1": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_1": {
+       "mean": 0.2333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_1": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_1": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_3": {
+       "mean": 0.2889,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_3": {
+       "mean": 0.5667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_3": {
+       "mean": 0.7333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_3": {
+       "mean": 0.482,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_5": {
+       "mean": 0.2267,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_5": {
+       "mean": 0.7111,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_5": {
+       "mean": 0.8667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_5": {
+       "mean": 0.5521,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_10": {
+       "mean": 0.1333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_10": {
+       "mean": 0.8333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_10": {
+       "mean": 0.9333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_10": {
+       "mean": 0.5999,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "latency_ms": {
+       "mean": 30.2133,
+       "n": 15,
+       "not_applicable": 0
+      }
+     },
+     "hybrid": {
+      "mrr": {
+       "mean": 0.4562,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_1": {
+       "mean": 0.2,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_1": {
+       "mean": 0.1333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_1": {
+       "mean": 0.2,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_1": {
+       "mean": 0.2,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_3": {
+       "mean": 0.2889,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_3": {
+       "mean": 0.4778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_3": {
+       "mean": 0.6,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_3": {
+       "mean": 0.4004,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_5": {
+       "mean": 0.24,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_5": {
+       "mean": 0.7222,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_5": {
+       "mean": 0.8,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_5": {
+       "mean": 0.5092,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_10": {
+       "mean": 0.1333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_10": {
+       "mean": 0.7778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_10": {
+       "mean": 0.8667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_10": {
+       "mean": 0.5327,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "latency_ms": {
+       "mean": 30.5267,
+       "n": 15,
+       "not_applicable": 0
+      }
+     },
+     "hybrid_reranked": {
+      "mrr": {
+       "mean": 0.5544,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_1": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_1": {
+       "mean": 0.2333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_1": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_1": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_3": {
+       "mean": 0.3111,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_3": {
+       "mean": 0.6222,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_3": {
+       "mean": 0.8,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_3": {
+       "mean": 0.5098,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_5": {
+       "mean": 0.28,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_5": {
+       "mean": 0.8889,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_5": {
+       "mean": 1.0,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_5": {
+       "mean": 0.6368,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_10": {
+       "mean": 0.1533,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_10": {
+       "mean": 0.9444,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_10": {
+       "mean": 1.0,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_10": {
+       "mean": 0.6596,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "latency_ms": {
+       "mean": 44.92,
+       "n": 15,
+       "not_applicable": 0
+      }
+     }
+    },
+    "answers": null,
+    "failures": {
+     "ok": 77,
+     "retrieval_failure": 2
+    },
+    "by_group": {}
+   }
+  },
+  "isolated_dynamic": {
+   "status": "valid",
+   "ingested": {
+    "rabbit": "dynamic",
+    "king": "dynamic",
+    "gazelles": "dynamic",
+    "stable": "dynamic",
+    "water_ar": "dynamic",
+    "observatory_en": "dynamic",
+    "decimals": "dynamic",
+    "palm": "dynamic",
+    "rafid": "dynamic",
+    "courier": "dynamic",
+    "library": "dynamic",
+    "payments": "dynamic"
+   },
+   "metrics": {
+    "items": 79,
+    "retrieval": {
+     "dense": {
+      "mrr": {
+       "mean": 0.5184,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_1": {
+       "mean": 0.3667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_3": {
+       "mean": 0.1778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_3": {
+       "mean": 0.4,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_3": {
+       "mean": 0.5333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_3": {
+       "mean": 0.4097,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_5": {
+       "mean": 0.1333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_5": {
+       "mean": 0.4556,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_5": {
+       "mean": 0.6,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_5": {
+       "mean": 0.4394,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_10": {
+       "mean": 0.1,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_10": {
+       "mean": 0.6778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_10": {
+       "mean": 0.7333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_10": {
+       "mean": 0.5186,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "latency_ms": {
+       "mean": 61.3,
+       "n": 15,
+       "not_applicable": 0
+      }
+     },
+     "sparse": {
+      "mrr": {
+       "mean": 0.584,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_1": {
+       "mean": 0.4,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_1": {
+       "mean": 0.3222,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_1": {
+       "mean": 0.4,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_1": {
+       "mean": 0.4,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_3": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_3": {
+       "mean": 0.5778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_3": {
+       "mean": 0.7333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_3": {
+       "mean": 0.5019,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_5": {
+       "mean": 0.1867,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_5": {
+       "mean": 0.7111,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_5": {
+       "mean": 0.8667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_5": {
+       "mean": 0.5564,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_10": {
+       "mean": 0.1267,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_10": {
+       "mean": 0.9111,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_10": {
+       "mean": 0.9333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_10": {
+       "mean": 0.6309,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "latency_ms": {
+       "mean": 58.8733,
+       "n": 15,
+       "not_applicable": 0
+      }
+     },
+     "hybrid": {
+      "mrr": {
+       "mean": 0.5263,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_1": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_1": {
+       "mean": 0.2,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_1": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_1": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_3": {
+       "mean": 0.2444,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_3": {
+       "mean": 0.5556,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_3": {
+       "mean": 0.7333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_3": {
+       "mean": 0.4459,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_5": {
+       "mean": 0.1867,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_5": {
+       "mean": 0.7111,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_5": {
+       "mean": 0.8667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_5": {
+       "mean": 0.5139,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_10": {
+       "mean": 0.1267,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_10": {
+       "mean": 0.9111,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_10": {
+       "mean": 0.9333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_10": {
+       "mean": 0.587,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "latency_ms": {
+       "mean": 59.88,
+       "n": 15,
+       "not_applicable": 0
+      }
+     },
+     "hybrid_reranked": {
+      "mrr": {
+       "mean": 0.6633,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_1": {
+       "mean": 0.4,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_3": {
+       "mean": 0.2889,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_3": {
+       "mean": 0.6889,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_3": {
+       "mean": 0.8667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_3": {
+       "mean": 0.5864,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_5": {
+       "mean": 0.2267,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_5": {
+       "mean": 0.8778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_5": {
+       "mean": 1.0,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_5": {
+       "mean": 0.6702,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_10": {
+       "mean": 0.1333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_10": {
+       "mean": 0.9778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_10": {
+       "mean": 1.0,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_10": {
+       "mean": 0.7095,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "latency_ms": {
+       "mean": 84.8267,
+       "n": 15,
+       "not_applicable": 0
+      }
+     }
+    },
+    "answers": null,
+    "failures": {
+     "ok": 78,
+     "retrieval_failure": 1
+    },
+    "by_group": {}
+   }
+  },
+  "isolated_auto": {
+   "status": "valid",
+   "ingested": {
+    "rabbit": "dynamic",
+    "king": "dynamic",
+    "gazelles": "dynamic",
+    "stable": "dynamic",
+    "water_ar": "fixed",
+    "observatory_en": "fixed",
+    "decimals": "fixed",
+    "palm": "fixed",
+    "rafid": "fixed",
+    "courier": "fixed",
+    "library": "fixed",
+    "payments": "fixed"
+   },
+   "metrics": {
+    "items": 79,
+    "retrieval": {
+     "dense": {
+      "mrr": {
+       "mean": 0.5184,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_1": {
+       "mean": 0.3667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_3": {
+       "mean": 0.1778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_3": {
+       "mean": 0.4,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_3": {
+       "mean": 0.5333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_3": {
+       "mean": 0.4097,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_5": {
+       "mean": 0.1333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_5": {
+       "mean": 0.4556,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_5": {
+       "mean": 0.6,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_5": {
+       "mean": 0.4394,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_10": {
+       "mean": 0.1,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_10": {
+       "mean": 0.6778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_10": {
+       "mean": 0.7333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_10": {
+       "mean": 0.5186,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "latency_ms": {
+       "mean": 55.56,
+       "n": 15,
+       "not_applicable": 0
+      }
+     },
+     "sparse": {
+      "mrr": {
+       "mean": 0.584,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_1": {
+       "mean": 0.4,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_1": {
+       "mean": 0.3222,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_1": {
+       "mean": 0.4,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_1": {
+       "mean": 0.4,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_3": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_3": {
+       "mean": 0.5778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_3": {
+       "mean": 0.7333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_3": {
+       "mean": 0.5019,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_5": {
+       "mean": 0.1867,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_5": {
+       "mean": 0.7111,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_5": {
+       "mean": 0.8667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_5": {
+       "mean": 0.5564,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_10": {
+       "mean": 0.1267,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_10": {
+       "mean": 0.9111,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_10": {
+       "mean": 0.9333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_10": {
+       "mean": 0.6309,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "latency_ms": {
+       "mean": 54.04,
+       "n": 15,
+       "not_applicable": 0
+      }
+     },
+     "hybrid": {
+      "mrr": {
+       "mean": 0.5263,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_1": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_1": {
+       "mean": 0.2,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_1": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_1": {
+       "mean": 0.2667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_3": {
+       "mean": 0.2444,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_3": {
+       "mean": 0.5556,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_3": {
+       "mean": 0.7333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_3": {
+       "mean": 0.4459,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_5": {
+       "mean": 0.1867,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_5": {
+       "mean": 0.7111,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_5": {
+       "mean": 0.8667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_5": {
+       "mean": 0.5139,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_10": {
+       "mean": 0.1267,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_10": {
+       "mean": 0.9111,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_10": {
+       "mean": 0.9333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_10": {
+       "mean": 0.587,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "latency_ms": {
+       "mean": 56.8667,
+       "n": 15,
+       "not_applicable": 0
+      }
+     },
+     "hybrid_reranked": {
+      "mrr": {
+       "mean": 0.6633,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_1": {
+       "mean": 0.4,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_1": {
+       "mean": 0.4667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_3": {
+       "mean": 0.2889,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_3": {
+       "mean": 0.6889,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_3": {
+       "mean": 0.8667,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_3": {
+       "mean": 0.5864,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_5": {
+       "mean": 0.2267,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_5": {
+       "mean": 0.8778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_5": {
+       "mean": 1.0,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_5": {
+       "mean": 0.6702,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "precision_at_10": {
+       "mean": 0.1333,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "recall_at_10": {
+       "mean": 0.9778,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "hit_rate_at_10": {
+       "mean": 1.0,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "ndcg_at_10": {
+       "mean": 0.7095,
+       "n": 15,
+       "not_applicable": 0
+      },
+      "latency_ms": {
+       "mean": 74.8533,
+       "n": 15,
+       "not_applicable": 0
+      }
+     }
+    },
+    "answers": null,
+    "failures": {
+     "ok": 78,
+     "retrieval_failure": 1
+    },
+    "by_group": {}
+   }
+  }
+ }
+}

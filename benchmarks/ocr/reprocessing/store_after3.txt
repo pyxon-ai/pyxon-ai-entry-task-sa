@@ -1,0 +1,5 @@
+{"fall25-cme295-lecture7.pdf": {"version": "","chunks": 80,"vectors": 80,"orphan_vectors": 0,"pages_rows": 0},
+"الْأَرْنَبُ_الذَكِيُّ.pdf": {"version": "parser-5-gly","chunks": 12,"vectors": 12,"orphan_vectors": 0,"pages_rows": 14},
+"الْمَلِكُ_النَّجَّارُ.pdf": {"version": "parser-5-gly","chunks": 24,"vectors": 24,"orphan_vectors": 0,"pages_rows": 26},
+"غِزْلانُ_الغَابَةِ.pdf": {"version": "parser-5-gly","chunks": 94,"vectors": 94,"orphan_vectors": 0,"pages_rows": 66},
+"فِي_الْإِصْطَبْلِ.pdf": {"version": "parser-5-gly","chunks": 159,"vectors": 159,"orphan_vectors": 0,"pages_rows": 100}}total vectors 369

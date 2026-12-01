@@ -1,0 +1,187 @@
+{
+ "label": "after",
+ "document": "gazelles.pdf",
+ "model": "gpt-5.4-mini",
+ "model_load_s": 25.94,
+ "total_ingest_s": 34.57,
+ "stages": {
+  "extraction": {
+   "status": "ok",
+   "ms": 3141.5
+  },
+  "text_validation": {
+   "status": "warning",
+   "unresolved_pages": [
+    1
+   ]
+  },
+  "structure": {
+   "status": "ok",
+   "ms": 718.6
+  },
+  "chunking": {
+   "status": "ok",
+   "ms": 61.0,
+   "chunks": 87
+  },
+  "sql_storage": {
+   "status": "ok",
+   "ms": 129.8
+  },
+  "vector_indexing": {
+   "status": "ok",
+   "ms": 4146.3,
+   "reused_existing_vectors": false
+  },
+  "semantic_analysis": {
+   "status": "complete",
+   "cache": "miss",
+   "ms": 25718.1
+  },
+  "final_validation": {
+   "status": "ok",
+   "sql_chunks": 87,
+   "vector_points": 87,
+   "expected_chunks": 87
+  }
+ },
+ "embedding_s": 3.24,
+ "qdrant_upsert_s": 0.9,
+ "pages": 66,
+ "chunks": 87,
+ "semantic_status": "complete",
+ "coverage": {
+  "content_chars": 88142,
+  "excluded_chunks": 1,
+  "excluded_publisher_lines": 0,
+  "sections": 6,
+  "analysed_sections": 6,
+  "failed_sections": [],
+  "section_errors": {},
+  "analysed_char_ratio": 1.0,
+  "section_chars_budget": 16000
+ },
+ "concepts": 10,
+ "entities": 12,
+ "topics": 6,
+ "suggested_questions": 5,
+ "central_idea_support": {
+  "claims": 2,
+  "supported": 2,
+  "ratio": 1.0,
+  "unsupported_claims": [],
+  "evidence_items": 18
+ },
+ "requests": [
+  {
+   "operation": "section_analysis",
+   "start_s": 9.21,
+   "end_s": 21.68,
+   "latency_s": 12.47,
+   "ok": true,
+   "error": null,
+   "prompt_tokens": 9990,
+   "completion_tokens": 2024,
+   "reasoning_tokens": 0,
+   "cached_tokens": 9856,
+   "input_chars": 16483
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 9.21,
+   "end_s": 21.85,
+   "latency_s": 12.64,
+   "ok": true,
+   "error": null,
+   "prompt_tokens": 10396,
+   "completion_tokens": 2044,
+   "reasoning_tokens": 0,
+   "cached_tokens": 10240,
+   "input_chars": 17108
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 9.24,
+   "end_s": 21.57,
+   "latency_s": 12.33,
+   "ok": true,
+   "error": null,
+   "prompt_tokens": 10215,
+   "completion_tokens": 1870,
+   "reasoning_tokens": 0,
+   "cached_tokens": 10112,
+   "input_chars": 16841
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 9.3,
+   "end_s": 22.34,
+   "latency_s": 13.04,
+   "ok": true,
+   "error": null,
+   "prompt_tokens": 9754,
+   "completion_tokens": 2056,
+   "reasoning_tokens": 0,
+   "cached_tokens": 9600,
+   "input_chars": 16116
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 9.34,
+   "end_s": 21.89,
+   "latency_s": 12.55,
+   "ok": true,
+   "error": null,
+   "prompt_tokens": 9787,
+   "completion_tokens": 1992,
+   "reasoning_tokens": 0,
+   "cached_tokens": 9600,
+   "input_chars": 16330
+  },
+  {
+   "operation": "section_analysis",
+   "start_s": 9.34,
+   "end_s": 21.93,
+   "latency_s": 12.59,
+   "ok": true,
+   "error": null,
+   "prompt_tokens": 7628,
+   "completion_tokens": 2013,
+   "reasoning_tokens": 0,
+   "cached_tokens": 7424,
+   "input_chars": 13491
+  },
+  {
+   "operation": "document_merge",
+   "start_s": 22.37,
+   "end_s": 34.49,
+   "latency_s": 12.13,
+   "ok": true,
+   "error": null,
+   "prompt_tokens": 7769,
+   "completion_tokens": 2141,
+   "reasoning_tokens": 0,
+   "cached_tokens": 0,
+   "input_chars": 20758
+  }
+ ],
+ "request_totals": {
+  "count": 7,
+  "errors": 0,
+  "reasoning_tokens": 0,
+  "prompt_tokens": 65539,
+  "completion_tokens": 14140,
+  "cached_tokens": 56832
+ },
+ "reopen_runs": [
+  {
+   "seconds": 4.04,
+   "requests": 0
+  },
+  {
+   "seconds": 3.85,
+   "requests": 0
+  }
+ ],
+ "peak_rss_mb": 1380.4
+}

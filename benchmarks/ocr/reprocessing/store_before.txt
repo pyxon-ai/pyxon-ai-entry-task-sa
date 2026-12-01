@@ -1,0 +1,38 @@
+{
+"fall25-cme295-lecture7.pdf": {
+"version": "",
+"chunks": 80,
+"vectors": 80,
+"orphan_vectors": 0,
+"pages_rows": 0
+},
+"الْأَرْنَبُ_الذَكِيُّ.pdf": {
+"version": "parser-3|ara",
+"chunks": 27,
+"vectors": 27,
+"orphan_vectors": 0,
+"pages_rows": 0
+},
+"الْمَلِكُ_النَّجَّارُ.pdf": {
+"version": "parser-4|ext",
+"chunks": 23,
+"vectors": 23,
+"orphan_vectors": 0,
+"pages_rows": 26
+},
+"غِزْلانُ_الغَابَةِ.pdf": {
+"version": "parser-4|ext",
+"chunks": 69,
+"vectors": 69,
+"orphan_vectors": 0,
+"pages_rows": 66
+},
+"فِي_الْإِصْطَبْلِ.pdf": {
+"version": "parser-4|ext",
+"chunks": 118,
+"vectors": 118,
+"orphan_vectors": 0,
+"pages_rows": 100
+}
+}
+total vectors 317

@@ -1,0 +1,193 @@
+{
+ "dataset": "heldout_ar_scientific",
+ "version": 1,
+ "split": "held_out",
+ "category": "arabic_scientific",
+ "description": "Arabic field-study abstract (date-palm deficit irrigation). HELD-OUT: not used for any tuning.",
+ "verification": "Author-written held-out document (written for this benchmark, never used for tuning); evidence quotes machine-verified by the preflight. Not independently human-verified.",
+ "documents": [
+  {
+   "key": "palm",
+   "name": "heldout_ar_scientific.txt",
+   "sha256": "c309e0db3dd4bb3cbeeb3110821b4e724dc58983c476d75119c2b551c931784e",
+   "source_file": "benchmarks/corpus/heldout_ar_scientific.txt"
+  }
+ ],
+ "items": [
+  {
+   "id": "sci_duration",
+   "document": "palm",
+   "question": "كم موسمًا استمرت التجربة؟",
+   "language": "ar",
+   "type": "factual",
+   "answerable": true,
+   "expected_answer": "ثلاثة مواسم (2021–2023)",
+   "answer_keys": [
+    [
+     "ثلاثة",
+     "ثلاث",
+     "3"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "استمرت ثلاثة مواسم بين عامي 2021 و2023"
+    }
+   ]
+  },
+  {
+   "id": "sci_count",
+   "document": "palm",
+   "question": "كم عدد النخيل في الدراسة؟",
+   "language": "ar",
+   "type": "factual",
+   "answerable": true,
+   "expected_answer": "مئة وعشرون نخلة",
+   "answer_keys": [
+    [
+     "مئة وعشرين",
+     "مئة وعشرون",
+     "120",
+     "مائة وعشرين"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "قسّم الباحثون مئة وعشرين نخلة إلى ثلاث مجموعات متساوية"
+    }
+   ]
+  },
+  {
+   "id": "sci_compare",
+   "document": "palm",
+   "question": "ما الفرق في انخفاض المحصول بين مجموعة 75٪ ومجموعة 50٪؟",
+   "language": "ar",
+   "type": "comparison",
+   "answerable": true,
+   "expected_answer": "4٪ مقابل 19٪",
+   "answer_keys": [
+    [
+     "أربعة",
+     "4"
+    ],
+    [
+     "تسعة عشر",
+     "19"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "لم يتجاوز انخفاض المحصول في مجموعة الـ75٪ أربعة في المئة"
+    },
+    {
+     "quote": "فانخفض محصولها بنسبة تسعة عشر في المئة"
+    }
+   ]
+  },
+  {
+   "id": "sci_cause",
+   "document": "palm",
+   "question": "لماذا كانت خسارة مجموعة 75٪ محدودة؟",
+   "language": "ar",
+   "type": "causal",
+   "answerable": true,
+   "expected_answer": "لأن جذور النخيل تمتد عميقًا فتستفيد من الرطوبة المخزنة",
+   "answer_keys": [
+    [
+     "جذور",
+     "الجذور"
+    ],
+    [
+     "عميقا",
+     "عميقًا",
+     "عميق",
+     "العميقة",
+     "السفلى"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "جذور النخيل تمتد عميقًا فتستفيد من الرطوبة المخزنة في الطبقات السفلى من التربة"
+    }
+   ]
+  },
+  {
+   "id": "sci_recommend",
+   "document": "palm",
+   "question": "لماذا لا يوصي الفريق بالري بنسبة 50٪؟",
+   "language": "ar",
+   "type": "causal",
+   "answerable": true,
+   "expected_answer": "لأن خسارة المحصول تفوق قيمة المياه الموفرة",
+   "answer_keys": [
+    [
+     "الخسارة",
+     "خسارة"
+    ],
+    [
+     "المياه",
+     "الماء"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "ولا يوصي بالنزول إلى 50٪ لأن الخسارة في المحصول تفوق قيمة المياه الموفّرة"
+    }
+   ]
+  },
+  {
+   "id": "sci_relationship",
+   "document": "palm",
+   "question": "ما دور فارس العتيبي مقارنة بهالة المنصوري؟",
+   "language": "ar",
+   "type": "relationship",
+   "answerable": true,
+   "expected_answer": "هالة تقود المختبر وفارس أشرف على تركيب المجسات وجمع البيانات",
+   "answer_keys": [
+    [
+     "تقود",
+     "قائدة",
+     "رئيسة"
+    ],
+    [
+     "المجسات",
+     "مجسات",
+     "البيانات"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "وتقود الدكتورة هالة المنصوري المختبر، فيما أشرف المهندس فارس العتيبي على تركيب المجسات وجمع البيانات"
+    }
+   ]
+  },
+  {
+   "id": "sci_central",
+   "document": "palm",
+   "question": "إيش الفكرة الأساسية من الدراسة؟",
+   "language": "ar-colloquial",
+   "type": "central_idea",
+   "answerable": true,
+   "expected_answer": "الري بنسبة 75٪ يوفر الماء بخسارة محصول ضئيلة",
+   "answer_keys": [
+    [
+     "75"
+    ],
+    [
+     "الري",
+     "ري",
+     "المياه",
+     "الماء"
+    ]
+   ]
+  },
+  {
+   "id": "sci_unanswerable_cost",
+   "document": "palm",
+   "question": "كم بلغت تكلفة الدراسة؟",
+   "language": "ar",
+   "type": "unanswerable",
+   "answerable": false
+  }
+ ]
+}

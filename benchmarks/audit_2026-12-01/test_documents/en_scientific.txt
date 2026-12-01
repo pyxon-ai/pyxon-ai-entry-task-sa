@@ -1,0 +1,21 @@
+Effect of Leaf Litter on Soil Moisture in Dryland Plots
+
+Abstract
+
+We measured volumetric soil moisture in twelve dryland plots with and without leaf-litter cover over one season. Covered plots retained 18 percent more moisture after rainfall events.
+
+Introduction
+
+Surface cover reduces evaporation, but its effect in sandy dryland soils is less documented. This study quantifies the effect at plot scale and discusses its implications for low-cost water conservation in smallholder farms where irrigation is unavailable and rainfall is irregular across the season.
+
+Methods
+
+Six plots received a 5 cm litter layer; six were left bare. Capacitance probes logged moisture at 10 cm depth every hour.
+
+Results
+
+Mean moisture was 14.2 percent in covered plots and 12.0 percent in bare plots (p < 0.01).
+
+Conclusion
+
+Leaf litter is an effective, low-cost moisture conservation measure in sandy dryland soils.

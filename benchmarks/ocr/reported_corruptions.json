@@ -1,0 +1,72 @@
+[
+ {
+  "corrupted": "ÇáİÕáÇáËÇäí",
+  "expected": "ÇáİÕá ÇáËÇäí",
+  "corrupted_form_in_legacy_index": true,
+  "expected_in_new": 15,
+  "corrupted_in_new": false
+ },
+ {
+  "corrupted": "ÃóäÃóãöÑíóÊå",
+  "expected": "Ãä ÃãíÑÊå",
+  "corrupted_form_in_legacy_index": true,
+  "expected_in_new": 1,
+  "corrupted_in_new": false
+ },
+ {
+  "corrupted": "ÊäÌæãäúÃóÎØÇÑöÇáÛÇÈÉö",
+  "expected": "ÊäÌæ ãä ÃÎØÇÑ ÇáÛÇÈÉ",
+  "corrupted_form_in_legacy_index": true,
+  "expected_in_new": 1,
+  "corrupted_in_new": false
+ },
+ {
+  "corrupted": "ÃóãöÑíóÉ",
+  "expected": "ÃãíÑÉ",
+  "corrupted_form_in_legacy_index": true,
+  "expected_in_new": 38,
+  "corrupted_in_new": false
+ },
+ {
+  "corrupted": "äÕöÑíğÇ",
+  "expected": "äÕíÑÇ",
+  "corrupted_form_in_legacy_index": true,
+  "expected_in_new": 1,
+  "corrupted_in_new": false
+ },
+ {
+  "corrupted": "ÇáÎóÑíöú",
+  "expected": "ÇáÎíÑ",
+  "corrupted_form_in_legacy_index": true,
+  "expected_in_new": 4,
+  "corrupted_in_new": false
+ },
+ {
+  "corrupted": "ßÈöÑíóÉ",
+  "expected": "ßÈíÑÉ",
+  "corrupted_form_in_legacy_index": true,
+  "expected_in_new": 10,
+  "corrupted_in_new": false
+ },
+ {
+  "corrupted": "ÓÇÚÊóäíöú",
+  "expected": "ÓÇÚÊíä",
+  "corrupted_form_in_legacy_index": true,
+  "expected_in_new": 1,
+  "corrupted_in_new": false
+ },
+ {
+  "corrupted": "ÇáãÓßöäíõ",
+  "expected": "ÇáãÓßíä",
+  "corrupted_form_in_legacy_index": true,
+  "expected_in_new": 12,
+  "corrupted_in_new": false
+ },
+ {
+  "corrupted": "ÃóÈæÒöíÇÏ",
+  "expected": "ÃÈæ ÒíÇÏ",
+  "corrupted_form_in_legacy_index": true,
+  "expected_in_new": 10,
+  "corrupted_in_new": false
+ }
+]

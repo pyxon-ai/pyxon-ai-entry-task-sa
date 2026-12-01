@@ -1,0 +1,17 @@
+Orchid Message Queue - Operator Guide
+
+1. Installation
+
+Orchid ships as a single static binary. Copy the binary to /usr/local/bin and create the data directory /var/lib/orchid owned by the orchid service user.
+
+2. Configuration
+
+The broker reads orchid.toml at start-up. The retention_hours setting controls how long acknowledged messages are kept; the default is 72 hours.
+
+Setting | Default | Meaning
+retention_hours | 72 | Hours acknowledged messages are kept
+max_partitions | 64 | Upper bound on partitions per topic
+
+3. Troubleshooting
+
+If consumers stall, check the lag metric orchid_consumer_lag. A lag above 10,000 messages usually means a consumer crashed without releasing its lease.

@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: pyxon-document-rag
+    runtime: docker
+    # The embedding model + PyMuPDF + Streamlit need ~1.2-1.6 GB RSS while
+    # indexing; the free 512 MB plan is killed by the OOM reaper. "standard" is 2 GB.
+    plan: standard
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: EMBEDDING_MODEL
+        value: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+      - key: SEMANTIC_BLOCK_PRIVATE_HOSTS
+        value: "1"
+      # Public demo safeguards: visitors only see their own uploads + samples,
+      # OCR is limited to native extraction and server-paid LLM calls are capped
+      # per session and per day (after which the app falls back to local mode).
+      - key: DEMO_MODE
+        value: "1"
+      # Both caps count actual model requests and are enforced before each request.
+      - key: DEMO_MAX_SERVER_LLM_CALLS
+        value: "30"
+      # Shared by all visitors over a rolling 24 h (a reload starts a new session).
+      - key: DEMO_MAX_SERVER_LLM_CALLS_PER_DAY
+        value: "500"
+      # Secrets are set in the Render dashboard, never in this file:
+      - key: SEMANTIC_API_KEY
+        sync: false
+      - key: SEMANTIC_MODEL
+        sync: false
+      - key: SEMANTIC_BASE_URL
+        sync: false
+      - key: QDRANT_URL
+        sync: false
+      - key: QDRANT_API_KEY
+        sync: false

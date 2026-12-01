@@ -1,0 +1,156 @@
+{
+ "dataset": "heldout_ar_technical",
+ "version": 1,
+ "split": "held_out",
+ "category": "arabic_technical",
+ "description": "Arabic installation guide for an inventory platform. HELD-OUT: not used for any tuning.",
+ "verification": "Author-written held-out document (written for this benchmark, never used for tuning); evidence quotes machine-verified by the preflight. Not independently human-verified.",
+ "documents": [
+  {
+   "key": "rafid",
+   "name": "heldout_ar_technical.txt",
+   "sha256": "2a3c28d3061dc6d709d63e44e81e6119df7fdf31ec638e14c9d0b0fdf523eefc",
+   "source_file": "benchmarks/corpus/heldout_ar_technical.txt"
+  }
+ ],
+ "items": [
+  {
+   "id": "tech_db",
+   "document": "rafid",
+   "question": "ما قاعدة البيانات المطلوبة لمنصة رافد؟",
+   "language": "ar",
+   "type": "factual",
+   "answerable": true,
+   "expected_answer": "PostgreSQL 14 أو أحدث",
+   "answer_keys": [
+    [
+     "PostgreSQL"
+    ],
+    [
+     "14"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "قاعدة بيانات PostgreSQL بالإصدار 14 أو أحدث"
+    }
+   ]
+  },
+  {
+   "id": "tech_mysql",
+   "document": "rafid",
+   "question": "هل تدعم المنصة MySQL؟",
+   "language": "ar",
+   "type": "factual",
+   "answerable": true,
+   "expected_answer": "لا",
+   "answer_keys": [
+    [
+     "لا",
+     "لا تدعم"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "ولا تدعم المنصة قواعد بيانات MySQL في إصدارها الحالي"
+    }
+   ]
+  },
+  {
+   "id": "tech_init",
+   "document": "rafid",
+   "question": "ما الأمر الذي ينشئ الجداول؟",
+   "language": "ar",
+   "type": "factual",
+   "answerable": true,
+   "expected_answer": "rafid init",
+   "answer_keys": [
+    [
+     "init"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "شغّل أمر التهيئة rafid init لإنشاء الجداول"
+    }
+   ]
+  },
+  {
+   "id": "tech_backup",
+   "document": "rafid",
+   "question": "كم نسخة احتياطية تحتفظ بها المنصة وكل كم تُنشأ؟",
+   "language": "ar",
+   "type": "factual",
+   "answerable": true,
+   "expected_answer": "14 نسخة، كل 6 ساعات",
+   "answer_keys": [
+    [
+     "أربع عشرة",
+     "14",
+     "أربعة عشر"
+    ],
+    [
+     "ست",
+     "6",
+     "ستة"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "تنشئ المنصة نسخة احتياطية تلقائية من قاعدة البيانات كل ست ساعات، وتحتفظ بآخر أربع عشرة نسخة"
+    }
+   ]
+  },
+  {
+   "id": "tech_backup_why",
+   "document": "rafid",
+   "question": "لماذا يُنصح بنقل النسخ الاحتياطية إلى خادم آخر؟",
+   "language": "ar",
+   "type": "causal",
+   "answerable": true,
+   "expected_answer": "لأن تعطل القرص الرئيسي يتلف النسخ المحفوظة عليه",
+   "answer_keys": [
+    [
+     "القرص",
+     "قرص"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "لأن تعطل القرص الرئيسي يتلف النسخ المحفوظة عليه مع البيانات"
+    }
+   ]
+  },
+  {
+   "id": "tech_slow",
+   "document": "rafid",
+   "question": "وش أسوي إذا كانت الصفحات بطيئة؟",
+   "language": "ar-colloquial",
+   "type": "process",
+   "answerable": true,
+   "expected_answer": "زد قيمة workers من اثنين إلى أربعة",
+   "answer_keys": [
+    [
+     "workers"
+    ],
+    [
+     "أربعة",
+     "4"
+    ]
+   ],
+   "evidence": [
+    {
+     "quote": "وإذا كانت الصفحات بطيئة فزد قيمة workers في ملف الإعدادات من اثنين إلى أربعة"
+    }
+   ]
+  },
+  {
+   "id": "tech_unanswerable_price",
+   "document": "rafid",
+   "question": "كم سعر ترخيص منصة رافد؟",
+   "language": "ar",
+   "type": "unanswerable",
+   "answerable": false
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+# Streamlit Community Cloud installs from this file (pyproject.toml is the source of truth).
+# CPU-only PyTorch: the default wheel pulls ~3 GB of CUDA libraries a CPU host never uses.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+PyMuPDF>=1.24,<2
+rapidfuzz>=3.6,<4
+python-docx>=1.1,<2
+charset-normalizer>=3.3,<4
+numpy>=1.26,<3
+qdrant-client>=1.12,<2
+sentence-transformers>=3.3,<6
+streamlit>=1.40,<2

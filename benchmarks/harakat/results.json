@@ -1,0 +1,471 @@
+{
+ "reference": {
+  "file": "benchmarks/harakat/reference_ar_vocalized.txt",
+  "provenance": "source text of the generated test documents (reference by construction for extraction); written by an AI assistant, vocalization not reviewed by a human linguist",
+  "characters": 917,
+  "marks": 343
+ },
+ "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "extraction": {
+  "txt": {
+   "cer_with_diacritics": 0.0,
+   "cer_without_diacritics": 0.0,
+   "wer_with_diacritics": 0.0,
+   "wer_without_diacritics": 0.0,
+   "word_boundary_precision": 1.0,
+   "word_boundary_recall": 1.0,
+   "der": 0.0,
+   "mark_recall": 1.0,
+   "mark_precision": 1.0,
+   "mark_f1": 1.0,
+   "invented_marks_per_100_letters": 0.0,
+   "misattached_marks": 0.0,
+   "detached_marks": 0.0,
+   "duplicate_marks": 0.0,
+   "combining_order_violations": 0.0,
+   "missing_text_rate": 0.0,
+   "hallucinated_text_rate": 0.0,
+   "reading_order_error": 0.0,
+   "reference_chars": 915.0,
+   "hypothesis_chars": 915.0,
+   "reference_marks": 343.0,
+   "extracted_marks": 343.0
+  },
+  "docx": {
+   "cer_with_diacritics": 0.0,
+   "cer_without_diacritics": 0.0,
+   "wer_with_diacritics": 0.0,
+   "wer_without_diacritics": 0.0,
+   "word_boundary_precision": 1.0,
+   "word_boundary_recall": 1.0,
+   "der": 0.0,
+   "mark_recall": 1.0,
+   "mark_precision": 1.0,
+   "mark_f1": 1.0,
+   "invented_marks_per_100_letters": 0.0,
+   "misattached_marks": 0.0,
+   "detached_marks": 0.0,
+   "duplicate_marks": 0.0,
+   "combining_order_violations": 0.0,
+   "missing_text_rate": 0.0,
+   "hallucinated_text_rate": 0.0,
+   "reading_order_error": 0.0,
+   "reference_chars": 915.0,
+   "hypothesis_chars": 915.0,
+   "reference_marks": 343.0,
+   "extracted_marks": 343.0
+  },
+  "doc": {
+   "cer_with_diacritics": 0.0,
+   "cer_without_diacritics": 0.0,
+   "wer_with_diacritics": 0.0,
+   "wer_without_diacritics": 0.0,
+   "word_boundary_precision": 1.0,
+   "word_boundary_recall": 1.0,
+   "der": 0.0,
+   "mark_recall": 1.0,
+   "mark_precision": 1.0,
+   "mark_f1": 1.0,
+   "invented_marks_per_100_letters": 0.0,
+   "misattached_marks": 0.0,
+   "detached_marks": 0.0,
+   "duplicate_marks": 0.0,
+   "combining_order_violations": 0.0,
+   "missing_text_rate": 0.0,
+   "hallucinated_text_rate": 0.0,
+   "reading_order_error": 0.0,
+   "reference_chars": 915.0,
+   "hypothesis_chars": 915.0,
+   "reference_marks": 343.0,
+   "extracted_marks": 343.0
+  },
+  "pdf": {
+   "cer_with_diacritics": 0.072131,
+   "cer_without_diacritics": 0.094406,
+   "wer_with_diacritics": 0.303922,
+   "wer_without_diacritics": 0.303922,
+   "word_boundary_precision": 0.815534,
+   "word_boundary_recall": 0.831683,
+   "der": 0.002217,
+   "mark_recall": 0.997024,
+   "mark_precision": 0.997024,
+   "mark_f1": 0.997024,
+   "invented_marks_per_100_letters": 0.221729,
+   "misattached_marks": 0.0,
+   "detached_marks": 0.0,
+   "duplicate_marks": 0.0,
+   "combining_order_violations": 0.0,
+   "missing_text_rate": 0.235294,
+   "hallucinated_text_rate": 0.25,
+   "reading_order_error": 0.038462,
+   "reference_chars": 915.0,
+   "hypothesis_chars": 917.0,
+   "reference_marks": 343.0,
+   "extracted_marks": 343.0
+  }
+ },
+ "round_trip": {
+  "fixed": {
+   "documents": {
+    "ar_vocalized.txt": {
+     "chunks": 5,
+     "text_unchanged_after_restart": true,
+     "sha256_after_restart": "3406262967cdc0b1",
+     "sql_qdrant_ids_equal": true,
+     "nfc_stable": true,
+     "grapheme_issues": {},
+     "display_keeps_all_marks": true,
+     "copy_keeps_all_marks": true,
+     "marks_in_document": 343
+    },
+    "ar_vocalized.docx": {
+     "chunks": 5,
+     "text_unchanged_after_restart": true,
+     "sha256_after_restart": "ff101fed0a58ced8",
+     "sql_qdrant_ids_equal": true,
+     "nfc_stable": true,
+     "grapheme_issues": {},
+     "display_keeps_all_marks": true,
+     "copy_keeps_all_marks": true,
+     "marks_in_document": 343
+    },
+    "ar_vocalized.doc": {
+     "chunks": 5,
+     "text_unchanged_after_restart": true,
+     "sha256_after_restart": "29f342c2c4d113af",
+     "sql_qdrant_ids_equal": true,
+     "nfc_stable": true,
+     "grapheme_issues": {},
+     "display_keeps_all_marks": true,
+     "copy_keeps_all_marks": true,
+     "marks_in_document": 343
+    },
+    "ar_vocalized.pdf": {
+     "chunks": 5,
+     "text_unchanged_after_restart": true,
+     "sha256_after_restart": "796e2df891106dec",
+     "sql_qdrant_ids_equal": true,
+     "nfc_stable": true,
+     "grapheme_issues": {},
+     "display_keeps_all_marks": true,
+     "copy_keeps_all_marks": true,
+     "marks_in_document": 343
+    },
+    "arabic_harakat.txt": {
+     "chunks": 2,
+     "text_unchanged_after_restart": true,
+     "sha256_after_restart": "8f5c5b75e4b1e029",
+     "sql_qdrant_ids_equal": true,
+     "nfc_stable": true,
+     "grapheme_issues": {},
+     "display_keeps_all_marks": true,
+     "copy_keeps_all_marks": true,
+     "marks_in_document": 125
+    }
+   },
+   "retrieval": {
+    "queries_per_form": 39,
+    "spans": 12,
+    "documents_scored": [
+     "ar_vocalized.doc",
+     "ar_vocalized.docx",
+     "ar_vocalized.pdf",
+     "ar_vocalized.txt"
+    ],
+    "dense": {
+     "full": {
+      "mrr": 0.4949,
+      "recall@1": 0.2308,
+      "recall@3": 0.6154,
+      "median_ms": 57.0,
+      "n": 39
+     },
+     "partial": {
+      "mrr": 0.5244,
+      "recall@1": 0.2308,
+      "recall@3": 0.7179,
+      "median_ms": 47.6,
+      "n": 39
+     },
+     "top5_jaccard_full_vs_partial": 1.0,
+     "none": {
+      "mrr": 0.4688,
+      "recall@1": 0.1795,
+      "recall@3": 0.7179,
+      "median_ms": 48.7,
+      "n": 39
+     },
+     "top5_jaccard_full_vs_none": 1.0
+    },
+    "sparse": {
+     "full": {
+      "mrr": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "median_ms": 58.2,
+      "n": 39
+     },
+     "partial": {
+      "mrr": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "median_ms": 49.8,
+      "n": 39
+     },
+     "top5_jaccard_full_vs_partial": 1.0,
+     "none": {
+      "mrr": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "median_ms": 58.8,
+      "n": 39
+     },
+     "top5_jaccard_full_vs_none": 1.0
+    },
+    "hybrid": {
+     "full": {
+      "mrr": 0.8803,
+      "recall@1": 0.7949,
+      "recall@3": 0.9487,
+      "median_ms": 57.1,
+      "n": 39
+     },
+     "partial": {
+      "mrr": 0.9274,
+      "recall@1": 0.8718,
+      "recall@3": 1.0,
+      "median_ms": 45.1,
+      "n": 39
+     },
+     "top5_jaccard_full_vs_partial": 1.0,
+     "none": {
+      "mrr": 0.9274,
+      "recall@1": 0.8718,
+      "recall@3": 1.0,
+      "median_ms": 45.8,
+      "n": 39
+     },
+     "top5_jaccard_full_vs_none": 1.0
+    },
+    "hybrid_rerank": {
+     "full": {
+      "mrr": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "median_ms": 53.1,
+      "n": 39
+     },
+     "partial": {
+      "mrr": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "median_ms": 50.0,
+      "n": 39
+     },
+     "top5_jaccard_full_vs_partial": 1.0,
+     "none": {
+      "mrr": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "median_ms": 48.1,
+      "n": 39
+     },
+     "top5_jaccard_full_vs_none": 1.0
+    }
+   }
+  },
+  "dynamic": {
+   "documents": {
+    "ar_vocalized.txt": {
+     "chunks": 5,
+     "text_unchanged_after_restart": true,
+     "sha256_after_restart": "b9b39a327299f05c",
+     "sql_qdrant_ids_equal": true,
+     "nfc_stable": true,
+     "grapheme_issues": {},
+     "display_keeps_all_marks": true,
+     "copy_keeps_all_marks": true,
+     "marks_in_document": 343
+    },
+    "ar_vocalized.docx": {
+     "chunks": 5,
+     "text_unchanged_after_restart": true,
+     "sha256_after_restart": "3ab27ade404a2ee1",
+     "sql_qdrant_ids_equal": true,
+     "nfc_stable": true,
+     "grapheme_issues": {},
+     "display_keeps_all_marks": true,
+     "copy_keeps_all_marks": true,
+     "marks_in_document": 343
+    },
+    "ar_vocalized.doc": {
+     "chunks": 5,
+     "text_unchanged_after_restart": true,
+     "sha256_after_restart": "e0387f3ccf1c7bf5",
+     "sql_qdrant_ids_equal": true,
+     "nfc_stable": true,
+     "grapheme_issues": {},
+     "display_keeps_all_marks": true,
+     "copy_keeps_all_marks": true,
+     "marks_in_document": 343
+    },
+    "ar_vocalized.pdf": {
+     "chunks": 5,
+     "text_unchanged_after_restart": true,
+     "sha256_after_restart": "f099c5ebc444cd48",
+     "sql_qdrant_ids_equal": true,
+     "nfc_stable": true,
+     "grapheme_issues": {},
+     "display_keeps_all_marks": true,
+     "copy_keeps_all_marks": true,
+     "marks_in_document": 343
+    },
+    "arabic_harakat.txt": {
+     "chunks": 2,
+     "text_unchanged_after_restart": true,
+     "sha256_after_restart": "8f5c5b75e4b1e029",
+     "sql_qdrant_ids_equal": true,
+     "nfc_stable": true,
+     "grapheme_issues": {},
+     "display_keeps_all_marks": true,
+     "copy_keeps_all_marks": true,
+     "marks_in_document": 125
+    }
+   },
+   "retrieval": {
+    "queries_per_form": 42,
+    "spans": 12,
+    "documents_scored": [
+     "ar_vocalized.doc",
+     "ar_vocalized.docx",
+     "ar_vocalized.pdf",
+     "ar_vocalized.txt"
+    ],
+    "dense": {
+     "full": {
+      "mrr": 0.3722,
+      "recall@1": 0.0476,
+      "recall@3": 0.5952,
+      "median_ms": 57.0,
+      "n": 42
+     },
+     "partial": {
+      "mrr": 0.3468,
+      "recall@1": 0.0,
+      "recall@3": 0.7857,
+      "median_ms": 42.5,
+      "n": 42
+     },
+     "top5_jaccard_full_vs_partial": 1.0,
+     "none": {
+      "mrr": 0.3667,
+      "recall@1": 0.0238,
+      "recall@3": 0.7857,
+      "median_ms": 41.9,
+      "n": 42
+     },
+     "top5_jaccard_full_vs_none": 1.0
+    },
+    "sparse": {
+     "full": {
+      "mrr": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "median_ms": 51.2,
+      "n": 42
+     },
+     "partial": {
+      "mrr": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "median_ms": 42.1,
+      "n": 42
+     },
+     "top5_jaccard_full_vs_partial": 1.0,
+     "none": {
+      "mrr": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "median_ms": 39.9,
+      "n": 42
+     },
+     "top5_jaccard_full_vs_none": 1.0
+    },
+    "hybrid": {
+     "full": {
+      "mrr": 0.8413,
+      "recall@1": 0.6905,
+      "recall@3": 1.0,
+      "median_ms": 50.7,
+      "n": 42
+     },
+     "partial": {
+      "mrr": 0.8651,
+      "recall@1": 0.7381,
+      "recall@3": 1.0,
+      "median_ms": 42.1,
+      "n": 42
+     },
+     "top5_jaccard_full_vs_partial": 1.0,
+     "none": {
+      "mrr": 0.869,
+      "recall@1": 0.7381,
+      "recall@3": 1.0,
+      "median_ms": 42.6,
+      "n": 42
+     },
+     "top5_jaccard_full_vs_none": 1.0
+    },
+    "hybrid_rerank": {
+     "full": {
+      "mrr": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "median_ms": 52.6,
+      "n": 42
+     },
+     "partial": {
+      "mrr": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "median_ms": 43.2,
+      "n": 42
+     },
+     "top5_jaccard_full_vs_partial": 1.0,
+     "none": {
+      "mrr": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "median_ms": 43.5,
+      "n": 42
+     },
+     "top5_jaccard_full_vs_none": 1.0
+    }
+   }
+  }
+ },
+ "book_query_variants": {
+  "book": "rabbit.pdf",
+  "chunks": 10,
+  "dense": {
+   "top5_jaccard_full_vs_partial": 0.6667,
+   "top5_jaccard_full_vs_none": 0.6667,
+   "same_top1_all_forms": true
+  },
+  "sparse": {
+   "top5_jaccard_full_vs_partial": 1.0,
+   "top5_jaccard_full_vs_none": 1.0,
+   "same_top1_all_forms": true
+  },
+  "hybrid": {
+   "top5_jaccard_full_vs_partial": 0.6667,
+   "top5_jaccard_full_vs_none": 0.6667,
+   "same_top1_all_forms": true
+  },
+  "hybrid_rerank": {
+   "top5_jaccard_full_vs_partial": 0.6667,
+   "top5_jaccard_full_vs_none": 0.6667,
+   "same_top1_all_forms": true
+  }
+ }
+}
