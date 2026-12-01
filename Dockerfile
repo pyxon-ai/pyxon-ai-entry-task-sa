@@ -8,7 +8,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     STREAMLIT_CLIENT_SHOW_ERROR_DETAILS=false \
     STREAMLIT_BROWSER_GATHER_USAGE_STATS=false \
     HF_HOME=/app/.cache/huggingface \
-    EMBEDDING_MODEL=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+    EMBEDDING_MODEL=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 \
+    SEMANTIC_BLOCK_PRIVATE_HOSTS=1
+# The image is the deployment artifact, so it refuses private/loopback model endpoints by
+# default. Set SEMANTIC_BLOCK_PRIVATE_HOSTS=0 (or allow-list a host) for a local Ollama.
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends antiword curl \

@@ -29,6 +29,31 @@ ever shared, and set them as host secrets (not in `render.yaml`) when deploying.
 | Causal question patterns (`question_analysis.py`) | Regular expressions on normalized questions only, with no nested quantifiers (`.*` once) | No ReDoS risk found |
 | Benchmark and profiling scripts (`scripts/*.py`) | Write only to temporary directories and `benchmarks/results/`. They set `QDRANT_URL=""` so they never reach Qdrant Cloud. They read the application database read-only (`source_content`) | Safe |
 
+### 2.1 Endpoint guard default (fixed in this round)
+
+An automated review flagged that the SSRF guard for the editable model endpoint was **fail-open**:
+it was active only when `SEMANTIC_BLOCK_PRIVATE_HOSTS=1` was set. That variable is in `render.yaml`
+but was not in the Docker image, so a deployment of the image on another host would have run
+unguarded.
+
+**Fix:**
+- The guard is now on whenever `DEMO_MODE=1`.
+- The Docker image sets `SEMANTIC_BLOCK_PRIVATE_HOSTS=1`.
+- An explicit `SEMANTIC_BLOCK_PRIVATE_HOSTS=0` (or `SEMANTIC_ALLOWED_HOSTS`) still allows a local
+  Ollama.
+- The pre-flight resolution uses the scheme's default port (80 for `http`).
+- Link-local addresses (169.254.0.0/16, fe80::/10, which include cloud metadata) are refused
+  **always**, even with the guard off. This applies to both literal hosts and the connected peer,
+  unless the host is explicitly allow-listed.
+- Regression tests: `test_endpoint_guard_is_on_by_default_in_demo_mode` and
+  `test_link_local_metadata_endpoint_is_always_refused`.
+- **Kept:** provider error details may include up to 200 characters of a non-JSON response body.
+  With non-public targets refused, the endpoint is one the user chose and could fetch directly, so
+  this exposes nothing new.
+
+The second part of the suggestion was already in place. The server key is never sent to a
+user-edited endpoint: `app.py` uses it only when the base URL equals the server-configured one.
+
 ## 3. Data handling
 
 - **Qdrant Cloud:** this review only read from it (`database_health`: 7 documents, 364 chunks,

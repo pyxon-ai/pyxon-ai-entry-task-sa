@@ -43,8 +43,19 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         raise urllib.error.URLError("redirects are not followed for model endpoints")
 
 
+_TRUE = {"1", "true", "yes"}
+
+
 def _blocking_private() -> bool:
-    return os.getenv("SEMANTIC_BLOCK_PRIVATE_HOSTS", "").strip() in {"1", "true", "yes"}
+    """Block non-public endpoints when explicitly enabled or in public-demo mode.
+
+    An explicit ``SEMANTIC_BLOCK_PRIVATE_HOSTS=0`` opts out; otherwise ``DEMO_MODE`` turns the
+    guard on, so a public deployment cannot run without it by omission.
+    """
+    explicit = os.getenv("SEMANTIC_BLOCK_PRIVATE_HOSTS", "").strip().lower()
+    if explicit:
+        return explicit in _TRUE
+    return os.getenv("DEMO_MODE", "").strip().lower() in _TRUE
 
 
 def _allowed_hosts() -> set[str]:
@@ -65,13 +76,19 @@ def _non_public(raw_address: str) -> bool:
     )
 
 
+def _link_local(raw_address: str) -> bool:
+    """Link-local (169.254.0.0/16, fe80::/10, incl. cloud metadata) is never a model
+    endpoint, so it is refused even when the private-host guard is off."""
+    return ipaddress.ip_address(raw_address.split("%")[0]).is_link_local
+
+
 def _check_peer(connection: http.client.HTTPConnection) -> None:
     """Validate the address actually connected to (defeats DNS rebinding between
     the pre-flight check and urllib's own resolution)."""
-    if not _blocking_private() or connection.host.rstrip(".").lower() in _allowed_hosts():
+    if connection.host.rstrip(".").lower() in _allowed_hosts():
         return
     peer = connection.sock.getpeername()[0]
-    if _non_public(peer):
+    if _link_local(peer) or (_blocking_private() and _non_public(peer)):
         connection.close()
         raise EndpointNotAllowed("connected to a non-public address")
 
@@ -119,6 +136,12 @@ def check_endpoint(base_url: str) -> None:
     host = (parsed.hostname or "").rstrip(".").lower()
     if parsed.scheme not in {"http", "https"} or not host:
         raise EndpointNotAllowed("unsupported endpoint")
+    try:
+        literal_link_local = _link_local(host.strip("[]"))
+    except ValueError:
+        literal_link_local = False  # a host name: checked at connect time (_check_peer)
+    if literal_link_local and host not in _allowed_hosts():
+        raise EndpointNotAllowed("link-local addresses are never model endpoints")
     allowed = _allowed_hosts()
     if allowed and host not in allowed:
         raise EndpointNotAllowed("host not in SEMANTIC_ALLOWED_HOSTS")
@@ -126,7 +149,9 @@ def check_endpoint(base_url: str) -> None:
         if host in allowed:
             return
         try:
-            infos = socket.getaddrinfo(host, parsed.port or 443)
+            infos = socket.getaddrinfo(
+                host, parsed.port or (443 if parsed.scheme == "https" else 80)
+            )
         except OSError as error:
             raise EndpointNotAllowed("host does not resolve") from error
         if any(_non_public(info[4][0]) for info in infos):

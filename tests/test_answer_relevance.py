@@ -276,3 +276,30 @@ def test_endpoint_guard_checks_the_connected_peer(monkeypatch):
         raise AssertionError("connection to a loopback peer should be refused")
     finally:
         server.server_close()
+
+
+def test_endpoint_guard_is_on_by_default_in_demo_mode(monkeypatch):
+    """A public demo must not depend on remembering SEMANTIC_BLOCK_PRIVATE_HOSTS."""
+    import pytest
+
+    from pyxon_parser.semantic import EndpointNotAllowed, check_endpoint
+
+    monkeypatch.delenv("SEMANTIC_BLOCK_PRIVATE_HOSTS", raising=False)
+    monkeypatch.delenv("SEMANTIC_ALLOWED_HOSTS", raising=False)
+    monkeypatch.setenv("DEMO_MODE", "1")
+    with pytest.raises(EndpointNotAllowed):
+        check_endpoint("http://169.254.169.254/latest")
+    monkeypatch.setenv("SEMANTIC_BLOCK_PRIVATE_HOSTS", "0")  # explicit opt-out
+    check_endpoint("http://127.0.0.1:11434/v1")
+
+
+def test_link_local_metadata_endpoint_is_always_refused(monkeypatch):
+    import pytest
+
+    from pyxon_parser.semantic import EndpointNotAllowed, check_endpoint
+
+    monkeypatch.setenv("SEMANTIC_BLOCK_PRIVATE_HOSTS", "0")
+    monkeypatch.delenv("SEMANTIC_ALLOWED_HOSTS", raising=False)
+    with pytest.raises(EndpointNotAllowed):
+        check_endpoint("http://169.254.169.254/latest")
+    check_endpoint("http://127.0.0.1:11434/v1")  # local Ollama still allowed
