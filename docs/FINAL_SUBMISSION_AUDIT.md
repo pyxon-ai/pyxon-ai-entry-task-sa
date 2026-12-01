@@ -10,7 +10,7 @@
 - [PERFORMANCE_AND_SCALABILITY_REPORT.md](PERFORMANCE_AND_SCALABILITY_REPORT.md)
 - [ARABIC_HARAKAT_COMPLIANCE.md](ARABIC_HARAKAT_COMPLIANCE.md)
 - [SECURITY_REVIEW.md](SECURITY_REVIEW.md)
-- [PR_DESCRIPTION.md](PR_DESCRIPTION.md)
+- [PR_DESCRIPTION.md](PR_DESCRIPTION.md) (in `docs/`)
 
 Every statement below is backed by a command that was run in this round, or by a file in
 `benchmarks/results/2026-12-01_r3_*`.
@@ -118,8 +118,7 @@ All four FAIL items and all three BLOCKED items depend on actions outside the co
   Consider committing only the `2026-12-01_r3_*` set and the files the docs cite.
 - **Book text in benchmark outputs:** answer texts for `dev_arabic_literary` quote short passages
   of third-party Hindawi books. Decide whether to commit them; the metrics do not need them.
-- **Outdated root draft:** the root `PR_DESCRIPTION.md` is an older, shorter draft. `docs/PR_DESCRIPTION.md`
-  is current. Keep one.
+- **Outdated root draft:** removed. `docs/PR_DESCRIPTION.md` is the only PR description.
 - **Uncommitted secrets:** `.env`, the databases and the vector stores are git-ignored.
 
 ## 7. Actions that need your approval
@@ -127,8 +126,8 @@ All four FAIL items and all three BLOCKED items depend on actions outside the co
 | # | Action | Type |
 |---|---|---|
 | 1 | Provide the contact email or phone for the PR | Data you supply |
-| 2 | Create a fork under your GitHub account and push the branch | GitHub write |
-| 3 | Commit (proposed message in `docs/PROPOSED_COMMIT_MESSAGE.txt`) | Local git write |
+| 2 | ~~Create a fork and push the branch~~ Done | GitHub write |
+| 3 | ~~Commit~~ Done | Local git write |
 | 4 | ~~Build and smoke-test the Docker image~~ Done (section 2a) | Local |
 | 5 | Choose a host (e.g. Render, 2 GB plan), set secrets there, and use a separate Qdrant collection for the demo | Deployment, possible cost |
 | 6 | Deploy, verify the URL, and add it to the PR | Deployment |
